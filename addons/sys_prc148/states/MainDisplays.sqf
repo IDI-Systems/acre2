@@ -106,7 +106,7 @@ DFUNC(AlternateDisplay_Render) = {
 
 
             private _cRxStr = format["R = %1", _cRX];
-            private _cTxStr = format["T = %1", _cRX];
+            private _cTxStr = format["T = %1", _cTX];
 
             SET_TEXT(_cRxStr,SMALL_LINE_3,2,10);
             SET_TEXT(_cTxStr,SMALL_LINE_3,15,23);
