@@ -7,7 +7,7 @@
  * 0: Item name <STRING>
  *
  * Return Value:
- * Is base radio <BOOLEAN>
+ * Is base radio <BOOL>
  *
  * Example:
  * _result = ["ACRE_PRC343"] call acre_api_fnc_isBaseRadio;

@@ -6,7 +6,7 @@
  * Arguments:
  * 0: Logic <OBJECT>
  * 1: Units <ARRAY>
- * 2: Activated <BOOLEAN>
+ * 2: Activated <BOOL>
  *
  * Return Value:
  * None

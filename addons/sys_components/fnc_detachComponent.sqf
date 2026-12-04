@@ -8,7 +8,7 @@
  * 1: Connector Index <NUMBER>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * ["ACRE_PRC152_ID_1",0] call acre_sys_components_fnc_detachComponent

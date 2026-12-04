@@ -4,12 +4,13 @@
  * When run locally, it will set the currently carried radios to the selected channels.
  *
  * Arguments:
- * [RadioSetting1, RadioSetting2, ...] <ARRAY>
- *   0: Radio Type (Base Class) <STRING>
- *   1: Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz]) <INTEGER> or <ARRAY>
+ * 0: Radio setting <ARRAY>
+ * - 0: Radio Type (Base Class) <STRING>
+ * - 1: Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz]) <NUMBER or ARRAY>
+ * N: Further radio settings <ARRAY>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _success = [ ["ACRE_PRC343", [2,3]], ["ACRE_PRC152", 3], ["ACRE_PRC77", [31,15]] ] call acre_api_fnc_setupRadios;

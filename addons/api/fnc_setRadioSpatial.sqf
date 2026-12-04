@@ -8,7 +8,7 @@
  * 1: Spatial “LEFT”, “RIGHT” or “CENTER" <STRING>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _success = ["ACRE_PRC148_ID_3", "LEFT" ] call acre_api_fnc_setRadioSpatial;

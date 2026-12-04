@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Author: SilentSpike
+Author: kymckay
 Crawl function headers to produce appropriate documentation of public functions.
 
 Supported header sections:
@@ -11,8 +11,8 @@ Supported header sections:
  - Public (by default function will only be documented if set to "Yes")
 
 EXAMPLES
-    document_functions common --debug
-        Crawl only functions in addons/common and only reports debug messages.
+    document_functions sys_core --debug
+        Crawl only functions in addons/sys_core and only reports debug messages.
 """
 
 import os
@@ -67,6 +67,10 @@ class FunctionFile:
         self.debug = debug
         self.lint_private = lint_private
 
+        for lineNumber, line in enumerate(self.header.splitlines()):
+            if (not (line.startswith(" * ") or line in ["", " *", "/*", "*/", " */"])):
+                self.feedback(f"header formatting on line {lineNumber+1}: ({line})", 1)
+
         # Preemptively cut away the comment characters (and leading/trailing whitespace)
         self.header_text = "\n".join([x[3:].strip() for x in self.header.splitlines()])
 
@@ -107,7 +111,7 @@ class FunctionFile:
 
         # Process example
         if example_raw:
-            self.example = example_raw.strip()
+            self.example = self.process_example(example_raw)
 
         return self.errors
 
@@ -135,7 +139,7 @@ class FunctionFile:
         # Authors are listed on the first line
         authors_text = raw.splitlines()[0]
 
-        # Seperate authors are divided by commas
+        # Separate authors are divided by commas
         return authors_text.split(", ")
 
     def process_description(self, raw):
@@ -160,21 +164,35 @@ class FunctionFile:
             self.feedback("No blank line after arguments list", 1)
 
         arguments = []
+        expectedMainIndex = 0
+        expectedSubIndex = 0
         for argument in lines:
-            valid = re.match(r"^((\d+):\s)?(.+?)\<([\s\w,]+?)\>(\s\(default: (.+)\))?$", argument)
+            valid = re.match(r"^(- ){0,1}(\d+):\s(.+?)\<([\s\w,\<\>]+?)\>( )?(\s\(default: (.+)\))?$", argument)
 
             if valid:
+                arg_isSubIndex = valid.group(1) is not None
                 arg_index = valid.group(2)
                 arg_name = valid.group(3)
                 arg_types = valid.group(4)
-                arg_default = valid.group(6)
+                arg_default = valid.group(7)
                 arg_notes = []
 
-                if arg_index is not None and arg_index != str(len(arguments)):
-                    self.feedback("Argument index {} does not match listed order".format(arg_index), 1)
+                if arg_isSubIndex:
+                    expectedIndex = expectedSubIndex
+                    expectedSubIndex = expectedSubIndex + 1
+                else:
+                    expectedIndex = expectedMainIndex
+                    expectedMainIndex = expectedMainIndex + 1
+                    expectedSubIndex = 0
+
+                if int(arg_index) != expectedIndex:
+                    print(f"line|{argument}|")
+                    self.feedback(f"Argument index {arg_index} does not match listed order {expectedIndex}", 1)
 
                 if arg_default is None:
                     arg_default = ""
+
+                self.validate_argument_type(arg_types)
 
                 arguments.append([arg_index, arg_name, arg_types, arg_default, arg_notes])
             else:
@@ -187,6 +205,45 @@ class FunctionFile:
                     arguments[-1][-1].append(argument)
 
         return arguments
+
+    def validate_argument_type(self, arg_type: str):
+        # Check for bad types
+        bad_types = {
+            # Bad type -> what type to use instead
+            "SCALAR": "NUMBER",
+            "NUMVER": "NUMBER",
+            "BOOLEAN": "BOOL",
+            "POSITION": "ARRAY",
+            "LIST": "ARRAY",
+            "UNIT": "OBJECT",
+        }
+
+        for bad_type, good_type in bad_types.items():
+            if bad_type in arg_type.upper():
+                self.feedback(f"Bad argument type \"{arg_type}\". Use \"{good_type}\" instead of \"{bad_type}\".", 1)
+
+        # Validated brackets < >
+        open_bracket_count = 0
+        close_bracket_count = 0
+        reported_once = False
+        for c in arg_type:
+            if c == "<":
+                open_bracket_count += 1
+
+            if c == ">":
+                close_bracket_count += 1
+
+            if not reported_once and close_bracket_count > open_bracket_count:
+                self.feedback(f"Bad argument type \"{arg_type}\". Type is missing an open angle bracket \"<\".", 1)
+                reported_once = True
+
+        if close_bracket_count != open_bracket_count:
+            self.feedback(f"Bad argument type \"{arg_type}\". Type is missing a close angle bracket \">\".", 1)
+
+        # Validated that types are in upper case
+        filtered_arg_type = arg_type.replace("s", "").replace("or", "").replace("of", "")
+        if not filtered_arg_type.isupper():
+            self.feedback(f"Bad argument type \"{arg_type}\". Type is not in upper case.", 1)
 
     def process_return_value(self, raw):
         return_value = raw.strip()
@@ -204,6 +261,19 @@ class FunctionFile:
             return ["Malformed", ""]
 
         return [return_name, return_types]
+
+    def process_example(self, raw):
+        return_value = raw.strip()
+        if return_value == "None":
+            return return_value
+
+        path_match = re.match(r".*addons[\\/](.+)[\\/](fnc_[^\\/]+)\.sqf$", self.path)
+        expected_func = f"acre_{path_match.group(1)}_{path_match.group(2)}"
+        if (not expected_func.lower() in return_value.lower()) and ((not return_value.startswith("Handled by")) and (not return_value.startswith("Called By"))):
+            self.feedback(f"Malformed example {return_value} should contain func {expected_func}", 2)
+
+        return return_value
+
 
     def document(self, component):
         str_list = []
@@ -228,9 +298,6 @@ class FunctionFile:
         # Example
         str_list.append("__Example__\n\n```sqf\n{}\n```\n\n".format(self.example))
         # Authors - ignore
-        # str_list.append("\n__Authors__\n\n")
-        # for author in self.authors:
-        #     str_list.append("- {}\n".format(author))
         # Horizontal rule
         str_list.append("\n---\n")
 
@@ -255,27 +322,37 @@ class FunctionFile:
             self.errors += 1
 
     def write(self, message, indent=2):
-        to_print = ["  "]*indent
+        to_print = ["  "] * indent
         to_print.append(message)
         print("".join(to_print))
 
 
-def document_functions(components):
-    os.makedirs('../_includes/custom/', exist_ok=True)
+def document_functions(addons_dir, components):
+    errors = 0
+
+    includes_dir = os.path.abspath(os.path.join(addons_dir, '../docs/_includes/custom/'))
+    os.makedirs(includes_dir, exist_ok=True)
+    print("Includes: {}".format(includes_dir))
 
     for component in components:
-        output = os.path.join('../_includes/custom/', 'functions-list-' + component) + ".html"
+        print("  Documenting... functions-list-{}.html".format(component))
+
+        output = os.path.join(includes_dir, 'functions-list-' + component) + ".html"
         with open(output, "w", encoding="utf-8") as file:
             for function in components[component]:
                 file.write(function.document(component))
 
+    return errors
 
-def crawl_dir(directory, debug=False, lint_private=False):
+def getFunctionPath(func):
+    return func.path.casefold()
+
+def crawl_dir(addons_dir, directory, debug=False, lint_private=False):
     components = {}
     errors = 0
 
     for root, dirs, files in os.walk(directory):
-        for file in sorted(files):
+        for file in files:
             if file.endswith(".sqf") and file.startswith("fnc_"):
                 file_path = os.path.join(root, file)
 
@@ -288,15 +365,21 @@ def crawl_dir(directory, debug=False, lint_private=False):
                     errors += function.process_header(debug, lint_private)
 
                     if function.is_public() and not debug:
-                        # Add functions to component key (initalise key if necessary)
-                        component = os.path.basename(os.path.dirname(file_path))
-                        components.setdefault(component, []).append(function)
+                        # Add functions to component key (initialise key if necessary)
+                        component = os.path.basename(root)
+
+                        # Sort functions alphabetically
+                        functions = components.setdefault(component, [])
+                        functions.append(function)
+                        functions.sort(key=getFunctionPath)
 
                         function.feedback("Publicly documented")
                 else:
                     errors += 1
 
-    document_functions(components)
+    if not debug:
+        print()
+        errors += document_functions(addons_dir, components)
 
     if errors != 0:
         print("\n  Unclean!\n    {} errors".format(errors))
@@ -320,12 +403,12 @@ def main():
     args = parser.parse_args()
 
     # Allow calling from anywhere and work our way to addons from this file
-    file_dir = os.path.abspath(__file__)
-    prospective_dir = os.path.abspath(os.path.join(file_dir, '../../../addons/', args.directory))
+    addons_dir = os.path.abspath(os.path.join(__file__, '../../../addons/'))
+    prospective_dir = os.path.abspath(os.path.join(addons_dir, args.directory))
 
     if os.path.isdir(prospective_dir):
         print("Directory: {}".format(prospective_dir))
-        errors = crawl_dir(prospective_dir, args.debug, args.lint_private)
+        errors = crawl_dir(addons_dir, prospective_dir, args.debug, args.lint_private)
         return 0 if errors == 0 else 1
     else:
         print("Invalid directory: {}".format(prospective_dir))

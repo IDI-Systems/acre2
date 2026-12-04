@@ -7,12 +7,12 @@
  * Arguments:
  * 0: Radio Base class <STRING>
  * 1: Preset name <STRING>
- * 2: Channel number <NUMBER>
+ * 2: Channel number <NUMBER or STRING>
  * 3: Field name <STRING>
  * 4: value <ANY>
  *
  * Return Value:
- * Success on setting the channel field data <BOOLEAN>
+ * Success on setting the channel field data <BOOL>
  *
  * Example:
  * ["ACRE_PRC148", "default", 5, "label", "COY"] call acre_api_fnc_setPresetChannelField;

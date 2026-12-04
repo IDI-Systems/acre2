@@ -7,7 +7,7 @@
  * 0: Unit <OBJECT>
  *
  * Return Value:
- * Whether the unit or player has a radio <BOOLEAN>
+ * Whether the unit or player has a radio <BOOL>
  *
  * Example:
  * _hasRadio = [player] call acre_api_fnc_hasRadio;

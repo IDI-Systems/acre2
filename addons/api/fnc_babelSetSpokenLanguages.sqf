@@ -4,7 +4,8 @@
  * Sets the languages that the local player can speak.
  *
  * Arguments:
- * Language IDs <ARRAY>
+ * 0: Language ID <STRING>
+ * N: Further language IDs <STRING>
  *
  * Return Value:
  * Setup successful <BOOL>

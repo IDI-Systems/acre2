@@ -8,7 +8,7 @@
  * 1: Radio base type <STRING>
  *
  * Return Value:
- * Whether the provided item is of the radio base type <BOOLEAN>
+ * Whether the provided item is of the radio base type <BOOL>
  *
  * Example:
  * _ret = ["ACRE_PRC117F_ID_123", "ACRE_PRC117F"] call acre_api_fnc_isKindOf;

@@ -6,7 +6,7 @@
  * Arguments:
  * 0: Vehicle/Unit target of interaction <OBJECT>
  * 1: Unit interacting with target <OBJECT>
- * 2: Relative position of the infantry phone interaction on the vehicle <POSITION> (default: [0, 0, 0])
+ * 2: Relative position of the infantry phone interaction on the vehicle <ARRAY> (default: [0, 0, 0])
  *
  * Return Value:
  * Array of actions <ARRAY>

@@ -6,10 +6,10 @@
  * Arguments:
  * 0: Unque rack ID <STRING>
  * 1: Unit <OBJECT>
- * 2: Vehicle <OBJECT><OPTIONAL> (default: objNull)
+ * 2: Vehicle <OBJECT> (default: objNull)
  *
  * Return Value:
- * Accessible <BOOLEAN>
+ * Accessible <BOOL>
  *
  * Example:
  * ["acre_vrc110_id_1",acre_player] call acre_sys_rack_fnc_isRackAccessible;

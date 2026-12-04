@@ -5,7 +5,7 @@
  * This function can be accessed through the macro HASH_KEYS.
  *
  * Arguments:
- * 0: ACRE 2 Hash <HASH>/<OBJECT>
+ * 0: ACRE 2 Hash <HASH or OBJECT>
  *
  * Return Value:
  * Array of keys inside an ACRE 2 Hash or object <ARRAY>

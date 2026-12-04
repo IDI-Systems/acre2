@@ -7,7 +7,7 @@
  * 0: Rack ID <STRING>
  *
  * Return Value:
- * Removable, true if so <BOOLEAN>
+ * Removable, true if so <BOOL>
  *
  * Example:
  * ["acre_vrc110_id_1"] call acre_sys_rack_fnc_isRadioRemovable

@@ -8,7 +8,7 @@
  * 1: Preset name <STRING>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _success = ["ACRE_PRC152", "default2"] call acre_api_fnc_setPreset;

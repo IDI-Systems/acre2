@@ -4,10 +4,10 @@
  * Pass true or false to set the unit as a “spectator” or not. This will override current alive status, and join the player to dead channel regardless.
  *
  * Arguments:
- * 0: true or false on whether the unit should locally be considered a spectator <BOOLEAN>
+ * 0: true or false on whether the unit should locally be considered a spectator <BOOL>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _ret = [true] call acre_api_fnc_setSpectator;

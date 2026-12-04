@@ -8,7 +8,7 @@
  * 1: Speaker <BOOL>
  *
  * Return Value:
- * Success <BOOLEAN>
+ * Success <BOOL>
  *
  * Example:
  * _success = ["ACRE_PRC148_ID_123", true] call acre_api_fnc_setRadioSpeaker

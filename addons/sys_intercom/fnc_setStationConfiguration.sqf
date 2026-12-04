@@ -9,7 +9,7 @@
  * 2: Intercom network <NUMBER>
  * 3: Intercom functionality <NUMBER>
  * 4: New value <VARIALBE TYPE>
- * 5: Variable name of the vehicle seat the unit is in <STRING><OPTIONAL> (default: "")
+ * 5: Variable name of the vehicle seat the unit is in <STRING> (default: "")
  *
  * Return Value:
  * None

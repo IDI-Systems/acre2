@@ -9,7 +9,7 @@
  * 2: Type of action <NUMBER>
  * 3: Intercom network <NUMBER>
  * 4: Unit giving the infantry phone <OBJECT> (default: objNull)
- * 5: Relative position of the infantry phone interaction on the vehicle <POSITION> (default: [0, 0, 0])
+ * 5: Relative position of the infantry phone interaction on the vehicle <ARRAY> (default: [0, 0, 0])
  *
  * Return Value:
  * None

@@ -8,10 +8,10 @@
  * 1: Parent connector Index <NUMBER>
  * 2: Child component Id - Simple component <STRING>
  * 3: Attributes of connection <HASH>
- * 4: Force - Permits replacing a pre-existing connection <BOOLEAN> (default: false)
+ * 4: Force - Permits replacing a pre-existing connection <BOOL> (default: false)
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * ["ACRE_PRC152_ID_1",0,"ACRE_120CM_VHF_TNC",HASH_CREATE,false] call acre_sys_components_fnc_attachSimpleComponent

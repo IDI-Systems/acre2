@@ -9,10 +9,9 @@
 
 import os
 import sys
-import shutil
 import traceback
 import subprocess as sp
-from github import Github
+from github import Github, Auth
 
 
 TRANSLATIONISSUE = 135
@@ -37,7 +36,8 @@ def main():
     print("Obtaining token ...")
     try:
         token = os.environ["GH_TOKEN"]
-        repo = Github(token).get_repo(REPOPATH)
+        auth = Auth.Token(token)
+        repo = Github(auth=auth).get_repo(REPOPATH)
     except:
         print("Could not obtain token.")
         print(traceback.format_exc())

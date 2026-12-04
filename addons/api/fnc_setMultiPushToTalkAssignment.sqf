@@ -7,7 +7,7 @@
  * 0: Array of radio IDs <ARRAY>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _personalRadio = [“ACRE_PRC343”] call acre_api_fnc_getRadioByType;

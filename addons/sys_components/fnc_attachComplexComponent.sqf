@@ -9,10 +9,10 @@
  * 2: Child component Id <STRING>
  * 3: Child connector Index <NUMBER>
  * 4: Attributes of connection <HASH>
- * 5: Force - Permits replacing a pre-existing connection <BOOLEAN>
+ * 5: Force - Permits replacing a pre-existing connection <BOOL>
  *
  * Return Value:
- * successful <BOOLEAN>
+ * successful <BOOL>
  *
  * Example:
  * ["ACRE_PRC152_ID_1",2,"ACRE_PRC152_ID_2",2,HASH_CREATE,false] call acre_sys_components_fnc_attachComplexComponent

@@ -8,15 +8,15 @@
  * Arguments:
  * 0: Vehicle <OBJECT> (default: objNull)
  * 1: Rack configuration <ARRAY>
- *   0: Base classname of the rack (Without ID) <STRING> (default: "")
- *   1: Rackname - this is diplayed to the user. Ideally short <STRING> (default: "")
- *   2: Rack short name - displayed in GUI information. Max 4 characters <STRING> (default: "")
- *   3: Is mounted radio removable <BOOLEAN> (default: false)
- *   4: Access - Determines who can use the rack <ARRAY> (default: ["inside"])
- *   5: Disabled positions - Blacklist rack use positions <ARRAY> (default: [])
- *   6: Base classname of the mounted radio (Without ID). Empty string for no radio <STRING> (default: "")
- *   7: Components <ARRAY> (default: [])
- *   8: Connected intercoms <ARRAY> (default: [])
+ * - 0: Base classname of the rack (Without ID) <STRING> (default: "")
+ * - 1: Rackname - this is diplayed to the user. Ideally short <STRING> (default: "")
+ * - 2: Rack short name - displayed in GUI information. Max 4 characters <STRING> (default: "")
+ * - 3: Is mounted radio removable <BOOL> (default: false)
+ * - 4: Access - Determines who can use the rack <ARRAY> (default: ["inside"])
+ * - 5: Disabled positions - Blacklist rack use positions <ARRAY> (default: [])
+ * - 6: Base classname of the mounted radio (Without ID). Empty string for no radio <STRING> (default: "")
+ * - 7: Components <ARRAY> (default: [])
+ * - 8: Connected intercoms <ARRAY> (default: [])
  * 2: Force initialisation <BOOL> (default: false)
  * 3: Condition called with argument "_unit". If a longer function is given, it should be precompiled. <CODE> (default: {})
  *
@@ -70,6 +70,7 @@ if (_forceInitialisation) then {
 
 if (!_success) exitWith {
     WARNING_1("Vehicle %1 failed to initialise",_vehicle);
+    false
 };
 
 if (count _rackConfiguration != 9) exitWith {

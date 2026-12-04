@@ -9,7 +9,7 @@
  * 2: Destination preset name <STRING>
  *
  * Return Value:
- * Copy preset successful <BOOLEAN>
+ * Copy preset successful <BOOL>
  *
  * Example:
  * ["ACRE_PRC152", "default2", "balls"] call acre_api_fnc_copyPreset

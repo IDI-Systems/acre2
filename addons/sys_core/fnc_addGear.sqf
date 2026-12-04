@@ -7,7 +7,7 @@
  * Arguments:
  * 0: Unit <OBJECT>
  * 1: Item to be added <STRING>
- * 2: Location where the item will be added: vest, uniform or backpack <STRING><OPTIONAL> (default: "")
+ * 2: Location where the item will be added: vest, uniform or backpack <STRING> (default: "")
  *
  * Return Value:
  * None

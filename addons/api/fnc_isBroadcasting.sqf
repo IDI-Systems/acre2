@@ -7,7 +7,7 @@
  * 0: Unit <OBJECT>
  *
  * Return Value:
- * Broadcasting <BOOLEAN>
+ * Broadcasting <BOOL>
  *
  * Example:
  * _isBroadcasting = [player] call acre_api_fnc_isBroadcasting;

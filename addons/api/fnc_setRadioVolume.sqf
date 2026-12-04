@@ -8,7 +8,7 @@
  * 1: Volume between 0 and 1 <NUMBER>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * ["ACRE_PRC343_ID_1",0.5] call acre_api_fnc_setRadioVolume;
