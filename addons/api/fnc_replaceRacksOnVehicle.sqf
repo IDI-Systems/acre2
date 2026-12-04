@@ -57,7 +57,7 @@ if ([_vehicle] call FUNC(areVehicleRacksInitialized)) then {
         params ["_vehicle"];
         (_vehicle getVariable [QEGVAR(sys_rack,vehicleRacks), []]) isEqualTo []
     }, {
-        params ["_vehicle"];
+        params ["_vehicle", "_condition"];
 
         _vehicle setVariable [QEGVAR(sys_rack,initialized), false, true];
 
@@ -68,7 +68,7 @@ if ([_vehicle] call FUNC(areVehicleRacksInitialized)) then {
         if (!_success) exitWith {
             WARNING_1("Vehicle %1 failed to initialise",_vehicle);
         };
-    }, [_vehicle]] call CBA_fnc_waitUntilAndExecute;
+    }, [_vehicle, _condition]] call CBA_fnc_waitUntilAndExecute;
 };
 
 true
