@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Validate Config
       run: python3 tools/config_style_checker.py
     - name: Check Strings Formatting
@@ -36,7 +36,7 @@ jobs:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Setup Arma 3 Tools
       uses: arma-actions/arma3-tools@master
       if: ${{ env.FTP_SERVER != '' }} # Avoid binarizing on forks (exposed secrets)
@@ -53,7 +53,7 @@ jobs:
     - name: Rename build folder
       run: mv .hemttout/build .hemttout/@acre2
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: acre2-${{ github.sha }}
         path: .hemttout/@*
