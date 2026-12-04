@@ -6,7 +6,7 @@
  * Arguments:
  * 0: Vehicle with intercom <OBJECT>
  * 1: Unit to be checked <OBJECT>
- * 2: Variable name of the vehicle seat the unit is in <STRING><OPTIONAL> (default: "")
+ * 2: Variable name of the vehicle seat the unit is in <STRING> (default: "")
  *
  * Return Value:
  * None

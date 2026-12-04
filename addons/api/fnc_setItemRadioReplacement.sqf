@@ -8,7 +8,7 @@
  * 0: Radio base type <STRING>
  *
  * Return Value:
- * Success <BOOLEAN>
+ * Success <BOOL>
  *
  * Example:
  * ["ACRE_PRC148"] call acre_api_fnc_setItemRadioReplacement;

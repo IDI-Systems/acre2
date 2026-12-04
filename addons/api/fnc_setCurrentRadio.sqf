@@ -7,7 +7,7 @@
  * 0: Radio ID <STRING>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _success = ["ACRE_PRC148_ID_7"] call acre_api_fnc_setCurrentRadio;

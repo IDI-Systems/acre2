@@ -7,7 +7,7 @@
  * 0: Unit <OBJECT>
  *
  * Return Value:
- * Has base radio <BOOLEAN>
+ * Has base radio <BOOL>
  *
  * Example:
  * _result = [player] call acre_api_fnc_hasBaseRadio;

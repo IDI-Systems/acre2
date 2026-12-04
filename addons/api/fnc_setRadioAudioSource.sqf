@@ -12,7 +12,7 @@
  * 1: Audio Source <STRING>
  *
  * Return Value:
- * Success <BOOLEAN>
+ * Success <BOOL>
  *
  * Example:
  * _success = ["ACRE_PRC148_ID_123", "INTAUDIO"] call acre_api_fnc_setRadioAudioSource

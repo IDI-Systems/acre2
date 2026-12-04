@@ -9,7 +9,7 @@
  * 2: Preset data <HASH>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _success = ["ACRE_PRC152", "new_preset", _presetData] call acre_api_fnc_setPresetData;

@@ -8,7 +8,7 @@
  * 0: Unique radio ID <STRING>
  * 1: Vehicle where the radio rack is <OBJECT>
  * 2: Unit <OBJECT>
- * 3: Unique rack ID <STRING><OPTIONAL> (default: "")
+ * 3: Unique rack ID <STRING> (default: "")
  *
  * Return Value:
  * Radio functionality: -1 (Rack disabled), 0 (Not Monitoring), 1 (Receive only), 2 (Transmit only) and 3 (Receive and Transmit) <NUMBER>

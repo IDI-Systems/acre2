@@ -4,7 +4,7 @@
  * Copies one hash to another or creates an ACRE2 hash with the object variables if the input is an object.
  *
  * Arguments:
- * 0: ACRE 2 Hash <HASH>/<OBJECT>
+ * 0: ACRE 2 Hash <HASH or OBJECT>
  *
  * Return Value:
  * ACRE 2 Hash <HASH>

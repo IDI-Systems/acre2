@@ -8,8 +8,8 @@
  * radios that do not interfere, as well as different languages. Call this on all clients.
  *
  * Arguments:
- * 0: Babel - true to set up a unique babel language for each side. <BOOLEAN>
- * 1: Radio - true to set up different frequencies for each side by using different presets. <BOOLEAN>
+ * 0: Babel - true to set up a unique babel language for each side. <BOOL>
+ * 1: Radio - true to set up different frequencies for each side by using different presets. <BOOL>
  *
  * Return Value:
  * None

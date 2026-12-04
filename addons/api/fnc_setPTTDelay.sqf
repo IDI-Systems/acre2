@@ -7,7 +7,7 @@
  * 0: Delay in seconds between 0 and 1. <NUMBER>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _delay = [0.2] call acre_api_fnc_setPTTDelay;

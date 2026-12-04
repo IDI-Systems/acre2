@@ -4,11 +4,11 @@
  * Handles PhysX Ropes to represent "connector wires" for infantry phone, GSA, radio sharing, etc.
  *
  * Arguments:
- * 0: State: true to create rope, false to remove <BOOLEAN>
+ * 0: State: true to create rope, false to remove <BOOL>
  * 1: Type of object to connect to: 0 = Infantry Phone, 1 = GSA, 2 = Shared radio <NUMBER> (default: 0)
  * 2: Vehicle or object the rope starts from <OBJECT> (default: objNull)
  * 3: Unit the rope should be attached to <OBJECT> (default: objNull)
- * 4: Relative position offset for where the rope starts from <POSITION> (default: [0,0,0])
+ * 4: Relative position offset for where the rope starts from <ARRAY> (default: [0,0,0])
  *
  * Return Value:
  * None

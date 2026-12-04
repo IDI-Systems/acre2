@@ -7,7 +7,7 @@
  * 0: Unit <OBJECT>
  *
  * Return Value:
- * Is unit speaking <BOOLEAN>
+ * Is unit speaking <BOOL>
  *
  * Example:
  * _isSpeaking = [player] call acre_api_fnc_isSpeaking;

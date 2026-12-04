@@ -8,7 +8,7 @@
  * 1: Radio base type <STRING>
  *
  * Return Value:
- * Has kind of radio <BOOLEAN>
+ * Has kind of radio <BOOL>
  *
  * Example:
  * _hasRadio = [player, "ACRE_PRC148"] call acre_api_fnc_hasKindOfRadio

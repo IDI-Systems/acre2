@@ -7,7 +7,7 @@
  * 0: Unique DirectPlay ID <NUMBER>
  * 1: Steam player ID <STRING>
  * 2: Profile name of leaving player <STRING>
- * 3: Did JIP <BOOLEAN>
+ * 3: Did JIP <BOOL>
  * 4: Owner ID of leaving client <NUMBER>
  *
  * Return Value:

@@ -8,7 +8,7 @@
  * 1: Base classname of the rack (Without ID) <STRING>
  * 2: Rackname - this is diplayed to the user. Ideally short <STRING>
  * 3: Rack short name - displayed in GUI information. Max 4 characters <STRING>
- * 4: Is mounted radio removable <BOOLEAN> (default: true)
+ * 4: Is mounted radio removable <BOOL> (default: true)
  * 5: Access - Determines who can use the rack <ARRAY> (default: ["inside"])
  * 6: Disabled positions - Blacklist rack use positions <ARRAY> (default: [])
  * 7: Stashed radio - Does the rack start with a radio in it <STRING> (default: "")

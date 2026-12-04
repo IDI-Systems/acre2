@@ -8,7 +8,7 @@
  * 0: Classname <STRING>
  *
  * Return Value:
- * Whether the provided object class name is a radio or not <BOOLEAN>
+ * Whether the provided object class name is a radio or not <BOOL>
  *
  * Example:
  * _isRadio = ["NVGoggles"] call acre_api_fnc_isRadio;

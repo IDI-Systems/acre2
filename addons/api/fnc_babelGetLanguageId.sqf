@@ -7,7 +7,7 @@
  * 0: Language display name <STRING>
  *
  * Return Value:
- * Language ID (or false on bad input) <STRING><BOOL>
+ * Language ID (or false on bad input) <STRING or BOOL>
  *
  * Example:
  * ["English"] call acre_api_fnc_babelGetLanguageId;

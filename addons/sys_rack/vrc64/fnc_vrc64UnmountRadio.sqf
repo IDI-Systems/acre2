@@ -4,7 +4,7 @@
  * Unmounts the given radio from an AN/VRC64 vehicle rack.
  *
  * Arguments:
- * 0: Unique rack ID <STRING> <Unused>
+ * 0: Unique rack ID (unused) <STRING>
  * 1: Event type <STRING> (Unused)
  * 2: Event data with unique radio ID <STRING>
  * 3: Radio data <ARRAY> (Unused)

@@ -8,7 +8,7 @@
  * 1: Unit to be checked <OBJECT>
  * 2: Intercom network <NUMBER>
  * 3: Intercom functionality to be retrieved <STRING>
- * 4: Variable name of the vehicle seat the unit is in <STRING><OPTIONAL> (default: "")
+ * 4: Variable name of the vehicle seat the unit is in <STRING> (default: "")
  *
  * Return Value:
  * Selected functionality state <VARIABLE>

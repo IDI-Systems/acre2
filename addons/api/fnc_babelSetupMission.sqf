@@ -5,9 +5,11 @@
  * An array is provided for each configurable side which specifies the languages that side can speak.
  *
  * Arguments:
- * Array of sides and languages <ARRAY>
- *   0: Side <SIDE>
- *   1: Language display name <STRING>
+ * 0: Side and languages <ARRAY>
+ * - 0: Side <SIDE>
+ * - 1: Language display name <STRING>
+ * - N: Further language display names <STRING>
+ * N: Further sides and languages <ARRAY>
  *
  * Return Value:
  * None

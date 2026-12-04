@@ -6,9 +6,9 @@
  * Arguments:
  * 0: Command <STRING>
  * 1: Parameters <ANY>
- * 2: Threaded call if so uses the following arguments to handle the return (or value of 2 to do fast thread) <BOOL><NUMBER> (optional)
- * 3: Callback code <CODE> (optional)
- * 4: Return arguments <ANY> (optional)
+ * 2: Threaded call if so uses the following arguments to handle the return (or value of 2 to do fast thread) <BOOL or NUMBER> (default: false)
+ * 3: Callback code <CODE> (default: {})
+ * 4: Return arguments <ANY> (default: [])
  *
  * Return Value:
  * Return from call extension (nil when using fast thread) <ANY>

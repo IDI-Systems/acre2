@@ -9,7 +9,7 @@
  * 2: Data <ANY>
  * 3: Radio data <HASH>
  * 4: Event Kind <STRING>
- * 5: Remote <BOOLEAN>
+ * 5: Remote <BOOL>
  *
  * Return Value:
  * None

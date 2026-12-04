@@ -7,7 +7,7 @@
  * None
  *
  * Return Value:
- * All radios on unit are initialized <BOOLEAN>
+ * All radios on unit are initialized <BOOL>
  *
  * Example:
  * _status = [] call acre_api_fnc_isInitialized;

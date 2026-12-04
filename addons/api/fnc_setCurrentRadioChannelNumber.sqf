@@ -7,7 +7,7 @@
  * 0: Channel number <NUMBER>
  *
  * Return Value:
- * Successful <BOOLEAN>
+ * Successful <BOOL>
  *
  * Example:
  * _success = [5] call acre_api_fnc_setCurrentRadioChannelNumber;

@@ -7,7 +7,7 @@
  * None
  *
  * Return Value:
- * AI enabled (or false if setting not ready) <NUMBER><BOOL>
+ * AI enabled (or false if setting not ready) <NUMBER or BOOL>
  *
  * Example:
  * [] call acre_api_fnc_getRevealToAI;
