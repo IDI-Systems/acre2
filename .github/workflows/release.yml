@@ -14,6 +14,9 @@ on:
       label:
         description: 'Label to attach to the archive name (with leading underscore)'
 
+permissions:
+  contents: read
+
 jobs:
   build:
     if: github.repository == 'IDI-Systems/acre2' && ! contains(github.event.head_commit.message, '[ci skip]')
@@ -30,6 +33,8 @@ jobs:
         toolsUrl: ${{ secrets.FTP_SERVER }}/tools/arma3tools.zip
     - name: Setup HEMTT
       uses: arma-actions/hemtt@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Authenticated API requests to avoid rate limits
     - name: Prepare Metadata
       run: |
         echo "VERSION=$(hemtt value project.version)" >> $GITHUB_ENV
@@ -204,6 +209,8 @@ jobs:
     needs: [build, compile]
     if: github.ref == 'refs/heads/release-build'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Create GitHub release draft
     steps:
     - name: Download Artifacts
       uses: actions/download-artifact@v7

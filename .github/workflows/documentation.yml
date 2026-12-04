@@ -5,6 +5,10 @@ on:
     branches:
     - master
 
+permissions:
+  contents: read
+  issues: write # tools/deploy.py updates the translation issue
+
 jobs:
   update:
     runs-on: ubuntu-latest

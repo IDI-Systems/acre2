@@ -6,38 +6,34 @@ on:
     - master
   pull_request:
 
+permissions:
+  contents: read
+  checks: write
+  statuses: write
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout the source code
       uses: actions/checkout@v6
-    - name: Validate SQF
-      run: python3 tools/sqf_validator.py
     - name: Validate Config
       run: python3 tools/config_style_checker.py
-    - name: Validate Headers
-      run: python3 docs/tools/document_functions.py . --debug
     - name: Check Strings Formatting
       run: python3 tools/stringtable_validator.py
     - name: Check Strings Defined
       run: python3 tools/stringtable_checkDefined.py
     - name: Check for BOM
       uses: arma-actions/bom-check@v1
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-    - name: Checkout the source code
-      uses: actions/checkout@v6
-    - name: Lint (sqflint)
-      uses: arma-actions/sqflint@master
-      continue-on-error: true # No failure due to many false-positives
+      with:
+        path: 'addons'
+    - name: Validate function headers
+      run: python3 docs/tools/document_functions.py . --debug
 
   build:
     runs-on: ubuntu-latest
     env:
-      FPT_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
     - name: Checkout the source code
       uses: actions/checkout@v6
@@ -48,6 +44,10 @@ jobs:
         toolsUrl: ${{ secrets.FTP_SERVER }}/tools/arma3tools.zip
     - name: Setup HEMTT
       uses: arma-actions/hemtt@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Authenticated API requests to avoid rate limits
+      with:
+        annotate: true
     - name: Run HEMTT build
       run: hemtt build
     - name: Rename build folder
