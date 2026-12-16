@@ -37,6 +37,7 @@ namespace acre {
                 float32_t search_distance(const float32_t frequency_Hz, const float32_t power_mW);
                 std::map<float32_t, std::map<float32_t, float32_t>> _distance_cache;
                 glm::vec3 _cached_tx_pos;
+                int32_t _cached_search_size = 0;
                 std::vector<glm::vec3> _cached_peaks;
             };
         }
