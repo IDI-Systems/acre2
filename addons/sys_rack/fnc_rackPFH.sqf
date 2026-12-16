@@ -21,9 +21,9 @@
 params ["_param", ""];
 _param params ["_player", "_vehicle"];
 
-// Unit died (eg. body left in a vehicle), continue with the new unit after respawning
-if (!alive _player && {alive player}) then {
-    _player = player;
+// Continue with the new unit after respawning or switching units, the old one can stay in a vehicle (dead or alive)
+if (!(_player in [player, acre_current_player]) && {alive acre_player}) then {
+    _player = acre_player;
     _vehicle = vehicle _player;
     _param set [0, _player];
     _param set [1, _vehicle];
