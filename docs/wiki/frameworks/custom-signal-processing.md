@@ -37,6 +37,16 @@ The provided inputs are a bit lacking as they don't provide the position or any 
 - `acre_sys_signal_fnc_getSignalCore` - This will call ACRE2's default implementation of the signal calculation in C++, with currently selected signal model. It will return Power and Maximum signal strenth (dBm) which can be further adjusted with custom processing.
 
 
+To calculate the signal between two antennas without radios, eg. for a relay or a jammer, use the API function [`acre_api_fnc_calculateSignal`](https://github.com/IDI-Systems/acre2/blob/master/addons/api/fnc_calculateSignal.sqf). The result is passed to a callback, as the calculation runs in the extension:
+
+```sqf
+[60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {
+    params ["_signal"];
+    systemChat format ["Signal at HQ: %1 dBm", _signal];
+}] call acre_api_fnc_calculateSignal;
+```
+
+
 ## Examples
 
 ### Simple calculation
