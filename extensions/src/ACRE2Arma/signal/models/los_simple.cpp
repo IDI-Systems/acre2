@@ -138,6 +138,7 @@ void acre::signal::model::multipath::process(result *const result_, const glm::v
     {
         const std::lock_guard<std::mutex> lock(peak_mutex);
         if ((tx_pos_.x != _cached_tx_pos.x) || (tx_pos_.y != _cached_tx_pos.y)) {
+            _cached_peaks.clear(); // get_peaks_spiral appends
             get_peaks_spiral(tx_pos_.x, tx_pos_.y, search_size, search_size, _cached_peaks);
             _cached_tx_pos = tx_pos_;
         }
