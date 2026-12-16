@@ -21,6 +21,14 @@
 params ["_param", ""];
 _param params ["_player", "_vehicle"];
 
+// Unit died (eg. body left in a vehicle), continue with the new unit after respawning
+if (!alive _player && {alive player}) then {
+    _player = player;
+    _vehicle = vehicle _player;
+    _param set [0, _player];
+    _param set [1, _vehicle];
+};
+
 // Check if the player entered a position with a rack already active in intercom
 if (!isNull objectParent _player) then {
     {
