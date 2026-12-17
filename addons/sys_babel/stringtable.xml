@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACRE">
+    <Package name="sys_babel">
+        <Key ID="STR_ACRE_sys_babel_alphaMax_description">
+            <English>Opacity of the speech bubble of a close speaker. 100% = fully opaque.</English>
+            <German>Deckkraft der Sprechblase eines nahen Sprechers. 100 % = voll deckend.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_alphaMax_displayName">
+            <English>Opacity</English>
+            <German>Deckkraft</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categoryRadio">
+            <English>Babel - Radio Line</English>
+            <German>Babel - Funkzeile</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categoryShared">
+            <English>Babel - Colors and Names</English>
+            <German>Babel - Farben und Namen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categorySpeaker">
+            <English>Babel - Speaker Icons</English>
+            <German>Babel - Sprecher-Icons</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categoryZeus">
+            <English>Babel - Zeus View</English>
+            <German>Babel - Zeus-Ansicht</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorBase_description">
+            <English>Light color of the speaker icons, the radio line and the Zeus tags: bubble of a language you know, text and the active ear of the headset.</English>
+            <German>Helle Farbe der Sprecher-Icons, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du kennst, Text und das aktive Ohr des Headsets.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorBase_displayName">
+            <English>Base color</English>
+            <German>Grundfarbe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorContrast_description">
+            <English>Dark color of the speaker icons, the radio line and the Zeus tags: bubble of a language you don't know, tag, text on the light bubble and the other ear of the headset.</English>
+            <German>Dunkle Farbe der Sprecher-Icons, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du nicht kennst, Schild, Text auf der hellen Sprechblase und das andere Ohr des Headsets.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorContrast_displayName">
+            <English>Contrast color</English>
+            <German>Kontrastfarbe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_enabled_description">
+            <English>Shows a speech bubble above nearby players who speak a language other than the one you currently speak. The louder they speak, the bigger the bubble; it stays for a moment after they stop.</English>
+            <German>Zeigt eine Sprechblase über Spielern in der Nähe, die eine andere Sprache sprechen als die, die du gerade sprichst. Je lauter sie sprechen, desto größer die Blase; sie bleibt noch kurz stehen, wenn sie aufhören.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_enabled_displayName">
+            <English>Enable</English>
+            <German>Aktivieren</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_iconSize_description">
+            <English>Size of the speech bubble of a close speaker at normal voice volume. It gets smaller the farther away the speaker is.</English>
+            <German>Größe der Sprechblase eines nahen Sprechers bei normaler Sprechlautstärke. Je weiter der Sprecher entfernt ist, desto kleiner wird sie.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_iconSize_displayName">
+            <English>Size</English>
+            <German>Größe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_lineOfSight_description">
+            <English>Only shows the icon while you can see the speaker: not through walls, vehicles or terrain. Other people standing in between do not hide it.</English>
+            <German>Zeigt das Icon nur, solange du den Sprecher sehen kannst: nicht durch Wände, Fahrzeuge oder Gelände. Andere Personen dazwischen verdecken es nicht.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_lineOfSight_displayName">
+            <English>Line of sight</English>
+            <German>Sichtlinie</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_ptt">
+            <English>PTT</English>
+            <German>PTT</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHudName_description">
+            <English>Adds the name of the radio to the line, e.g. AN/PRC-152.</English>
+            <German>Ergänzt die Zeile um den Namen des Funkgeräts, z. B. AN/PRC-152.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHudName_displayName">
+            <English>Show radio name</English>
+            <German>Funkgerät-Name anzeigen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHud_description">
+            <English>Shows a line on the left for each of your radios that receives a transmission in a language other than yours: radio, language, ear, channel and PTT key. Works without the speaker icons, too.</English>
+            <German>Zeigt links eine Zeile für jedes deiner Funkgeräte, das eine Übertragung in einer anderen als deiner Sprache empfängt: Funkgerät, Sprache, Ohr, Kanal und PTT-Taste. Funktioniert auch ohne die Sprecher-Icons.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHud_displayName">
+            <English>Enable</English>
+            <German>Aktivieren</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_range_description">
+            <English>Maximum distance in metres at which the icon is shown, for a speaker at normal voice volume. Shorter when they whisper, longer when they shout. The icon fades out towards the edge of the range.</English>
+            <German>Maximale Entfernung in Metern, bis zu der das Icon angezeigt wird, bei normaler Sprechlautstärke. Kürzer beim Flüstern, weiter beim Schreien. Zum Rand der Reichweite hin blendet das Icon aus.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_range_displayName">
+            <English>Range</English>
+            <German>Reichweite</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_showUnknownName_description">
+            <English>Shows the abbreviation of languages you don't understand instead of "?", on the speaker icons and the radio line.</English>
+            <German>Zeigt bei Sprachen, die du nicht verstehst, das Kürzel statt "?", bei den Sprecher-Icons und in der Funkzeile.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_showUnknownName_displayName">
+            <English>Name unknown languages</English>
+            <German>Unbekannte Sprachen benennen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusView_description">
+            <English>While you have the Zeus interface open, shows a small tag next to every player with the language they currently speak, even if they are not talking.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche neben jedem Spieler ein kleines Schild mit der Sprache, die er gerade spricht, auch wenn er nichts sagt.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusView_displayName">
+            <English>Enable</English>
+            <German>Aktivieren</German>
+        </Key>
+    </Package>
+</Project>

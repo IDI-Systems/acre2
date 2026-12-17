@@ -1,0 +1,14 @@
+PREP(draw);
+PREP(drawZeus);
+PREP(getAbbreviation);
+PREP(getIconScale);
+PREP(getIcons);
+PREP(getSight);
+PREP(getZeusIcons);
+PREP(onRadioTransmission);
+PREP(onRemoteStartedSpeaking);
+PREP(onRemoteStoppedSpeaking);
+PREP(publishLanguage);
+PREP(publishVoiceScale);
+PREP(setAbbreviation);
+PREP(updateRadioHud);

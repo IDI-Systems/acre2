@@ -17,3 +17,12 @@ The following code snippet, will take care of unit side switching. It can be use
     };
 }, true] call CBA_fnc_addPlayerEventHandler;
 ```
+
+## Abbreviations
+
+The speech bubbles, the radio line and the Zeus view show the first three letters of the language ID, in upper case. To use something else, set an abbreviation on all clients after adding the language:
+
+```C++
+["pashtu", "Pashtu"] call acre_api_fnc_babelAddLanguageType;
+["pashtu", "PS"] call acre_api_fnc_babelSetLanguageAbbreviation;
+```
