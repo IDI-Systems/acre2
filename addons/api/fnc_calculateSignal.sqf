@@ -35,7 +35,7 @@ params [
     ["_model", -1, [0]]
 ];
 
-if (_frequency <= 0 || {_power <= 0} || {_callback isEqualTo {}}) exitWith {
+if (_frequency <= 0 || {_power <= 0} || _callback isEqualTo {}) exitWith {
     WARNING_1("Invalid frequency, power or callback: %1",_this);
     false
 };
@@ -49,14 +49,14 @@ if (!hasInterface || {!(missionNamespace getVariable ["ACRE_MAP_LOADED", false])
 private _fnc_parseAntenna = {
     params [["_class", "", [""]], ["_position", [], [[]], 3], ["_direction", [], [[]], 3]];
     private _config = configFile >> "CfgAcreComponents" >> _class;
-    if (_class == "" || {getNumber (_config >> "type") != ACRE_COMPONENT_ANTENNA} || {_position isEqualTo []} || {_direction isEqualTo []} || {vectorMagnitude _direction == 0}) exitWith {[]};
+    if (_class == "" || {getNumber (_config >> "type") != ACRE_COMPONENT_ANTENNA} || _position isEqualTo [] || _direction isEqualTo [] || {vectorMagnitude _direction == 0}) exitWith {[]};
     [_position, _direction, configName _config]
 };
 
 private _txData = _transmitter call _fnc_parseAntenna;
 private _rxData = _receiver call _fnc_parseAntenna;
 
-if (_txData isEqualTo [] || {_rxData isEqualTo []}) exitWith {
+if (_txData isEqualTo [] || _rxData isEqualTo []) exitWith {
     WARNING_2("Invalid antenna data: %1 - %2",_transmitter,_receiver);
     false
 };
