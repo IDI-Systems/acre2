@@ -11,7 +11,7 @@ private:
     concurrency::concurrent_unordered_map<std::string, float> paramMap;
 public:
     CSoundMonoEffect() { };
-    ~CSoundMonoEffect() { };
+    virtual ~CSoundMonoEffect() { };
     virtual void process(short *samples, int sampleCount) = 0;
     void setParam(std::string paramName, float value) { paramMap[paramName] = value; };
     float getParam(std::string paramName) {
