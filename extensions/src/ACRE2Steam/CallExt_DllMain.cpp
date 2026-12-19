@@ -162,6 +162,19 @@ inline std::string find_mod_file(const std::string &filename) {
     return path;
 }
 
+// Converts to the system's ANSI code page, which the rest of this file uses for paths.
+std::string to_ansi(const wchar_t *const text) {
+    const int length = WideCharToMultiByte(CP_ACP, 0, text, -1, nullptr, 0, nullptr, nullptr);
+    if (length <= 1) { // Failed or empty
+        return "";
+    }
+
+    std::string result(length, '\0');
+    WideCharToMultiByte(CP_ACP, 0, text, -1, &result[0], length, nullptr, nullptr);
+    result.resize(length - 1); // Remove the terminating null
+    return result;
+}
+
 std::string ReadRegValue(HKEY root, const std::string &key, const std::string &name) {
     HKEY hkey;
     if (RegOpenKeyExA(root, key.c_str(), 0, KEY_READ, &hkey) != ERROR_SUCCESS) {
@@ -324,11 +337,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
             wchar_t *appDataRoaming = nullptr;
             SHGetKnownFolderPath(FOLDERID_RoamingAppData, 0, nullptr, &appDataRoaming);
 
-            std::wstringstream ssAppData;
-            ssAppData << appDataRoaming;
-            const std::wstring ws = ssAppData.str();
-            std::string appData(ws.begin(), ws.end());
-            appData += "\\TS3Client";
+            const std::string appData = to_ansi(appDataRoaming) + "\\TS3Client";
             CoTaskMemFree(appDataRoaming); //Free it up.
 
             /* 32 Bit - Machine */
