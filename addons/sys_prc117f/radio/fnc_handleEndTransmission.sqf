@@ -21,6 +21,7 @@ params ["_radioId", "_eventKind", "_eventData"];
 private _txId = _eventData select 0;
 private _currentTransmissions = SCRATCH_GET(_radioId,"currentTransmissions");
 _currentTransmissions = _currentTransmissions - [_txId];
+SCRATCH_SET(_radioId,"currentTransmissions",_currentTransmissions);
 
 if (_currentTransmissions isEqualTo []) then {
     private _beeped = SCRATCH_GET(_radioId,"hasBeeped");
