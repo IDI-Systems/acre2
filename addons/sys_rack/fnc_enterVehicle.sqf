@@ -55,11 +55,12 @@ if (!_initialized) then {
     };
 };
 
-// Enable the PFH if it is not active (can only be active if the unit is using an external radio before entering the vehicle)
-if (GVAR(rackPFH) == -1) then {
-    GVAR(rackPFH) = [DFUNC(rackPFH), 1, [_unit, _vehicle]] call CBA_fnc_addPerFrameHandler;
-    TRACE_1("rack PFH",GVAR(rackPFH));
+// Always restart the PFH, an active one still uses the previous unit and vehicle (eg. external radio or dead body left in a vehicle)
+if (GVAR(rackPFH) != -1) then {
+    [GVAR(rackPFH)] call CBA_fnc_removePerFrameHandler;
 };
+GVAR(rackPFH) = [DFUNC(rackPFH), 1, [_unit, _vehicle]] call CBA_fnc_addPerFrameHandler;
+TRACE_1("rack PFH",GVAR(rackPFH));
 
 // Re-Use stored radios for the current position
 private _varName = [_vehicle, _unit, QGVAR(usedRacks_%1)] call EFUNC(sys_intercom,getStationVariableName);
