@@ -21,8 +21,8 @@ class CfgWeapons {
             libTextDesc = QUOTE(NAME_BF888S);
         };
 
-        EGVAR(arsenalStats,frequencyMin) = 400;
-        EGVAR(arsenalStats,frequencyMax) = 470;
+        EGVAR(arsenalStats,frequencyMin) = 400e6;
+        EGVAR(arsenalStats,frequencyMax) = 470e6;
         EGVAR(arsenalStats,transmitPower) = 5000;
         EGVAR(arsenalStats,effectiveRange) = "3-5km (2-3km)";
     };
