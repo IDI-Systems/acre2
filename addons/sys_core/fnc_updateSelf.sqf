@@ -31,6 +31,10 @@ if (ACRE_IS_SPECTATOR) then {
 };
 
 private _height = ACRE_LISTENER_POS param [2, 1];
+if (_height < 0 && {!ACRE_IS_SPECTATOR}) then {
+    // Below sea level, but waves can move the water surface even lower
+    _height = _height - ((getPosASL acre_player select 2) - (getPosASLW acre_player select 2));
+};
 if (_height < 0) then {
     ACRE_LISTENER_DIVE = 1;
 } else {
