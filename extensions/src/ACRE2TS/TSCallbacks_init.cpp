@@ -90,6 +90,32 @@ void ts3plugin_currentServerConnectionChanged(uint64 serverConnectionHandlerID) 
     //TRACE("currentServerConnectionChanged %llu (%llu)", (long long unsigned int)serverConnectionHandlerID, (long long unsigned int)ts3Functions.getCurrentServerConnectionHandlerID());
 }
 
+// Returns a connected server tab other than the given one (preferably the selected tab), 0 if there is none.
+static uint64 findOtherConnectedTab(const uint64 id) {
+    const auto isOtherConnected = [id](const uint64 tab) {
+        int status = STATUS_DISCONNECTED;
+        return (tab != 0) && (tab != id) && (ts3Functions.getConnectionStatus(tab, &status) == ERROR_ok) && (status == STATUS_CONNECTION_ESTABLISHED);
+    };
+
+    uint64 connectedTab = ts3Functions.getCurrentServerConnectionHandlerID();
+    if (isOtherConnected(connectedTab)) {
+        return connectedTab;
+    }
+
+    connectedTab = 0;
+    uint64 *tabs = nullptr;
+    if (ts3Functions.getServerConnectionHandlerList(&tabs) == ERROR_ok) {
+        for (size_t i = 0; tabs[i] != 0; ++i) {
+            if (isOtherConnected(tabs[i])) {
+                connectedTab = tabs[i];
+                break;
+            }
+        }
+        ts3Functions.freeMemory(tabs);
+    }
+    return connectedTab;
+}
+
 void ts3plugin_onConnectStatusChangeEvent(uint64 id, int status, unsigned int err) {
 
     if (status == STATUS_CONNECTION_ESTABLISHED) {
@@ -107,6 +133,15 @@ void ts3plugin_onConnectStatusChangeEvent(uint64 id, int status, unsigned int er
             CEngine::getInstance()->getClient()->start(static_cast<acre::id_t>(id));
         }
     } else if (status == STATUS_DISCONNECTED) {
+        // Only stop once no server tab is connected anymore. Closing another tab or failing to connect in it must not stop ACRE2.
+        const uint64 connectedTab = findOtherConnectedTab(id);
+        if (connectedTab != 0) {
+            acre::id_t clientId = 0;
+            ts3Functions.getClientID(connectedTab, (anyID *)&clientId);
+            CEngine::getInstance()->getSelf()->setId(clientId);
+            return;
+        }
+
         if (CEngine::getInstance()->getClient()->getState() != acre::State::stopped  && CEngine::getInstance()->getClient()->getState() != acre::State::stopping) {
             CEngine::getInstance()->getClient()->stop();
         }
