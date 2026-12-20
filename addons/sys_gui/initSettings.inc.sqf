@@ -36,3 +36,29 @@
         };
     }
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(initialVolumeLevel),
+    "LIST",
+    [LSTRING(InitialVolumeLevel_DisplayName), LSTRING(InitialVolumeLevel_Description)],
+    "ACRE2",
+    [
+        [0, 0.25, 0.5, 0.75, 1],
+        [LSTRING(VolumeWhisper), LSTRING(VolumeQuiet), LSTRING(VolumeNormal), LSTRING(VolumeLoud), LSTRING(VolumeShout)],
+        2
+    ],
+    true
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(initialVolumeLevelLeader),
+    "LIST",
+    [LSTRING(InitialVolumeLevelLeader_DisplayName), LSTRING(InitialVolumeLevelLeader_Description)],
+    "ACRE2",
+    [
+        [0, 0.25, 0.5, 0.75, 1],
+        [LSTRING(VolumeWhisper), LSTRING(VolumeQuiet), LSTRING(VolumeNormal), LSTRING(VolumeLoud), LSTRING(VolumeShout)],
+        2
+    ],
+    true
+] call CBA_fnc_addSetting;
