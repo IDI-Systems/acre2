@@ -1,6 +1,6 @@
 #include "script_component.hpp"
 /*
- * Author: 3Mydlo3, jonpas
+ * Author: 3Mydlo3, ACRE2Team
  * Sets the local player's initial direct speech volume level from the settings.
  * Group leaders use their own setting.
  *
