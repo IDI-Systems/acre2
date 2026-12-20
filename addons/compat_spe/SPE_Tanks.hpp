@@ -42,16 +42,16 @@ class SPE_Tank_base: Tank_F {
 
     // American
 class SPE_M10_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", {"turret", {1}}}; // restrict configuration of the radio to only and radio operator (historically correct) and the the commander (for gameplay, even though the radio was in the hull)
         };
     };
 };
 
 class SPE_M18_Hellcat_Base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", "gunner", {"turret", {0,1}}}; // restrict radio configuration to the commander, gunner, and loader, as the radio was in the turret
         };
     };
@@ -62,8 +62,8 @@ class SPE_Sherman_base: SPE_Tank_base {
     acre_infantryPhoneDisableRinging = 1;
     acre_infantryPhonePosition[] = {0, -2.52, 0};
 
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", "gunner", {"turret", {0,1}}}; // commander, gunner, and loader, radio in turret
         };
     };
