@@ -45,6 +45,12 @@
             <Chinesesimp>打开</Chinesesimp>
             <Turkish>Açık</Turkish>
         </Key>
+        <Key ID="STR_ACRE_sys_gui_ShowVehicleInfo_Description">
+            <English>Shows the vehicle info bar with the status of intercoms and racks in the vehicle.</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_ShowVehicleInfo_DisplayName">
+            <English>Show Vehicle Info</English>
+        </Key>
         <Key ID="STR_ACRE_sys_gui_VehicleInfoGrid_Description">
             <English>Status on available Intercoms and Racks in the vehicle.</English>
             <Czech>Stav dostupných interkomů a nosičů ve vozidle.</Czech>
