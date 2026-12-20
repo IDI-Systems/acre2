@@ -18,7 +18,7 @@
 params ["_show"];
 TRACE_1("show vehicle info",_show);
 
-if (_show && {GVAR(showVehicleInfo)}) then {
+if (_show && GVAR(showVehicleInfo)) then {
     (QGVAR(vehicleInfo) call BIS_fnc_rscLayer) cutRsc [QGVAR(vehicleInfo), "PLAIN", 0, false];
 } else {
     (QGVAR(vehicleInfo) call BIS_fnc_rscLayer) cutText ["", "PLAIN"];
