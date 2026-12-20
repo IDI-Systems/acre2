@@ -20,6 +20,24 @@
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(showVehicleInfo),
+    "CHECKBOX",
+    [LSTRING(ShowVehicleInfo_DisplayName), LSTRING(ShowVehicleInfo_Description)],
+    ELSTRING(sys_core,CategoryUI),
+    true,
+    false,
+    {
+        params ["_value"];
+        if (!hasInterface || {isNil "acre_player"} || {isNull acre_player}) exitWith {};
+        if (_value) then {
+            [vehicle acre_player, acre_player] call EFUNC(sys_intercom,updateVehicleInfoText);
+        } else {
+            [false] call FUNC(showVehicleInfo);
+        };
+    }
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(initialVolumeLevel),
     "LIST",
     [LSTRING(InitialVolumeLevel_DisplayName), LSTRING(InitialVolumeLevel_Description)],
