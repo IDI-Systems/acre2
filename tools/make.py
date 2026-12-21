@@ -72,12 +72,11 @@ dssignfile = ""
 prefix = "acre"
 pbo_name_prefix = "acre_"
 signature_blacklist = []
-importantFiles = ["acre_logo_medium_ca.paa", "meta.cpp", "mod.cpp", "LICENSE", "README.md", "acre.dll", "acre_x64.dll", "ACRE2Arma.dll", "ACRE2Arma_x64.dll", "ACRE2Steam.dll", "ACRE2Steam_x64.dll"]
+importantFiles = ["acre_logo_medium_ca.paa", "meta.cpp", "mod.cpp", "LICENSE", "README.md", "acre_x64.dll", "ACRE2Arma_x64.dll", "ACRE2Steam_x64.dll"]
 extrasFiles = ["examples", "Wav2B64.exe"]
-pluginFiles = ["acre2_win32.dll", "acre2_win64.dll"]
+pluginFiles = ["acre2_win64.dll"]
 versionFiles = ["README.md", "extensions\\src\\ACRE2Shared\\version.h", "docs\\_data\\sidebar.yml"]
-extensions32 = ["acre", "Arma2TS", "ACRE2Steam", "ACRE2TS", "Wav2B64"]
-extensions64 = ["acre", "Arma2TS", "ACRE2Steam", "ACRE2TS"]
+extensions = ["acre", "Arma2TS", "ACRE2Steam", "ACRE2TS", "Wav2B64"]
 # be_cred_file expected to be in folder defined by enviorment variable CBA_PUBLISH_CREDENTIALS_PATH
 be_cred_filename = "acre_battleye_creds.json"
 
@@ -330,33 +329,15 @@ def compile_extensions(extensions_root, force_build):
         return
 
     try:
-        # 32-bit
-        if extensions32:
-            # Prepare build dirs
-            vcproj32 = os.path.join(extensions_root,"vcproj")
-            if not os.path.exists(vcproj32):
-                os.mkdir(vcproj32)
-            # Build
-            os.chdir(vcproj32)
-            subprocess.call(["cmake", "..", "-A", "Win32"])
-            print()
-            subprocess.call(get_build_command(extensions32, force_build))
-        else:
-            print("No 32-bit extensions found.")
-
-        # 64-bit
-        if extensions64:
-            # Prepare build dirs
-            vcproj64 = os.path.join(extensions_root,"vcproj64")
-            if not os.path.exists(vcproj64):
-                os.mkdir(vcproj64)
-            # Build
-            os.chdir(vcproj64)
-            subprocess.call(["cmake", "..", "-A", "x64"])
-            print()
-            subprocess.call(get_build_command(extensions64, force_build))
-        else:
-            print("No 64-bit extensions found.")
+        # Prepare build dir
+        vcproj64 = os.path.join(extensions_root,"vcproj64")
+        if not os.path.exists(vcproj64):
+            os.mkdir(vcproj64)
+        # Build
+        os.chdir(vcproj64)
+        subprocess.call(["cmake", "..", "-A", "x64"])
+        print()
+        subprocess.call(get_build_command(extensions, force_build))
     except:
         print_error("COMPILING EXTENSIONS.")
         raise

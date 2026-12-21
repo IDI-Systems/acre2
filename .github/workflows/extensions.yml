@@ -18,18 +18,6 @@ permissions:
 jobs:
   compile:
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-        - arch: x86
-          platform: Win32
-          dir: vcproj
-          targets: acre Arma2TS ACRE2Steam ACRE2TS Wav2B64
-        - arch: x64
-          platform: x64
-          dir: vcproj64
-          targets: acre Arma2TS ACRE2Steam ACRE2TS
     env:
       DXSDK_DIR: "${{ github.workspace }}\\ci\\DXSDK"  # CMake FindDirectX
     steps:
@@ -50,9 +38,9 @@ jobs:
           throw "DirectX SDK checksum mismatch"
         }
         7z x "$env:RUNNER_TEMP\DXSDK_Jun10.exe" DXSDK/Include DXSDK/Lib -oci -y | Out-Null
-        echo "Check DirectX SDK: $(Test-Path .\ci\DXSDK\Include,.\ci\DXSDK\Lib\x86,.\ci\DXSDK\Lib\x64)"
-    - name: Build Extensions (${{ matrix.arch }})
+        echo "Check DirectX SDK: $(Test-Path .\ci\DXSDK\Include,.\ci\DXSDK\Lib\x64)"
+    - name: Build Extensions
       run: |
-        cd extensions\\${{ matrix.dir }}
-        cmake .. -A ${{ matrix.platform }}
-        cmake --build . --config RelWithDebInfo --parallel --target ${{ matrix.targets }}
+        cd extensions\\vcproj64
+        cmake .. -A x64
+        cmake --build . --config RelWithDebInfo --parallel --target acre Arma2TS ACRE2Steam ACRE2TS Wav2B64
