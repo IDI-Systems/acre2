@@ -53,6 +53,8 @@
 #define ZEUS_SIZE_DISTANCE      50
 #define ZEUS_SIZE_MIN           0.5
 #define ZEUS_OPACITY            0.9
+// all languages mode: the full row only up to this distance, beyond it only the current language
+#define ZEUS_ALL_RANGE          60
 // shift on the screen, in UI units per size unit: tag to the right of the head, the player's next language to the right
 // of it, next row of the same vehicle below
 #define ZEUS_OFFSET_X           0.029

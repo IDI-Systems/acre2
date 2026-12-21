@@ -3,7 +3,8 @@
  * Author: Zorn
  * Works out the language tags of the Zeus view, beside each given unit (published by every client with
  * FUNC(publishLanguage)), by the Zeus tags setting:
- * - all languages: a row of tags, the current language first and highlighted, then the others the unit knows,
+ * - all languages: a row of tags, the current language first and highlighted, then the others the unit knows;
+ *   beyond ZEUS_ALL_RANGE from the camera only the current language,
  * - current language: only the highlighted tag of the current language.
  * - A plate beside the head, without a tail - the speech bubble above the head means the unit is talking.
  * - Crew of one vehicle: one row per set of languages, stacked, as the seats are too close together for one each.
@@ -44,13 +45,13 @@ private _icons = [];
     private _languageId = _unit getVariable [QGVAR(languageId), LANGUAGE_NONE];
     if (_languageId == LANGUAGE_NONE) then {continue};
 
-    // current language first
+    private _pos = _unit modelToWorldVisualWorld (_unit selectionPosition ["pilot", "Memory"]);
+
+    // current language first; zoomed out only that one, the rows of players close together would run into each other
     private _row = [_languageId];
-    if (_mode == ZEUS_TAGS_ALL) then {
+    if (_mode == ZEUS_TAGS_ALL && {_pos vectorDistance _cameraPos <= ZEUS_ALL_RANGE}) then {
         _row append ((_unit getVariable [QGVAR(knownLanguages), []]) - [_languageId]);
     };
-
-    private _pos = _unit modelToWorldVisualWorld (_unit selectionPosition ["pilot", "Memory"]);
     private _stack = 0;
 
     private _vehicle = objectParent _unit;

@@ -134,8 +134,8 @@
             <German>Aktuelle Sprache</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_zeusTags_description">
-            <English>While you have the Zeus interface open, shows small tags next to every player, even if they are not talking. All languages: every language they know, the one they currently speak highlighted and first. Current language: only the one they currently speak.</English>
-            <German>Zeigt bei geöffneter Zeus-Oberfläche kleine Schilder neben jedem Spieler, auch wenn er nichts sagt. Alle Sprachen: jede Sprache, die er kennt, die gerade gesprochene hervorgehoben und vorne. Aktuelle Sprache: nur die, die er gerade spricht.</German>
+            <English>While you have the Zeus interface open, shows small tags next to every player, even if they are not talking. All languages: every language they know, the one they currently speak highlighted and first; zoomed out, only the current one. Current language: only the one they currently speak.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche kleine Schilder neben jedem Spieler, auch wenn er nichts sagt. Alle Sprachen: jede Sprache, die er kennt, die gerade gesprochene hervorgehoben und vorne; herausgezoomt nur die aktuelle. Aktuelle Sprache: nur die, die er gerade spricht.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_zeusTags_displayName">
             <English>Language tags</English>
