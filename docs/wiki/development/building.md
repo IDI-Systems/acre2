@@ -128,7 +128,6 @@ You will also need `acre_x64.dll` and `ACRE2Arma_x64.dll` (or `acre.dll` and `AC
 To create a complete build of ACRE2 that you can use without the source files you will need:
 
 - All [C++ requirements](building-extensions)
-- `msbuild` in `PATH` environment variable (usually `C:\Program Files (x86)\MSBuild\14.0\Bin`)
 - Ensure `.hpp` is **NOT** in pboProject's "Exclude From Pbo" list
 
 When the requirements are met:

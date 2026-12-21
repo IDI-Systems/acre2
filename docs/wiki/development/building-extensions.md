@@ -6,7 +6,7 @@ This page describes how you can setup your extensions development environment fo
 
 ## Requirements
 
-- [CMake](https://cmake.org/) (>=v3.x)
+- [CMake](https://cmake.org/) (>=v3.15)
 - [Visual Studio 2017](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) (or higher)
 - [DirectX SDK](https://www.microsoft.com/en-gb/download/details.aspx?id=6812)
 

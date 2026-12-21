@@ -76,8 +76,8 @@ importantFiles = ["acre_logo_medium_ca.paa", "meta.cpp", "mod.cpp", "LICENSE", "
 extrasFiles = ["examples", "Wav2B64.exe"]
 pluginFiles = ["acre2_win32.dll", "acre2_win64.dll"]
 versionFiles = ["README.md", "extensions\\src\\ACRE2Shared\\version.h", "docs\\_data\\sidebar.yml"]
-extensions32 = ["ACRE2Arma\\acre", "ACRE2Arma\\arma2ts", "ACRE2\\ACRE2Steam", "ACRE2\\ACRE2TS", "Extras\\Wav2B64"]
-extensions64 = ["ACRE2Arma\\acre", "ACRE2Arma\\arma2ts", "ACRE2\\ACRE2Steam", "ACRE2\\ACRE2TS"]
+extensions32 = ["acre", "Arma2TS", "ACRE2Steam", "ACRE2TS", "Wav2B64"]
+extensions64 = ["acre", "Arma2TS", "ACRE2Steam", "ACRE2TS"]
 # be_cred_file expected to be in folder defined by enviorment variable CBA_PUBLISH_CREDENTIALS_PATH
 be_cred_filename = "acre_battleye_creds.json"
 
@@ -329,10 +329,6 @@ def compile_extensions(extensions_root, force_build):
         print_error("Failed to find CMake!")
         return
 
-    if shutil.which("msbuild") == None:
-        print_error("Failed to find MSBuild!")
-        return
-
     try:
         # 32-bit
         if extensions32:
@@ -344,8 +340,7 @@ def compile_extensions(extensions_root, force_build):
             os.chdir(vcproj32)
             subprocess.call(["cmake", "..", "-A", "Win32"])
             print()
-            extensions32_cmd = ";".join([ext + ":rebuild" if force_build else ext for ext in extensions32])
-            subprocess.call(["msbuild", get_solution_file(), "/m", "/t:{}".format(extensions32_cmd), "/p:Configuration=RelWithDebInfo"])
+            subprocess.call(get_build_command(extensions32, force_build))
         else:
             print("No 32-bit extensions found.")
 
@@ -359,8 +354,7 @@ def compile_extensions(extensions_root, force_build):
             os.chdir(vcproj64)
             subprocess.call(["cmake", "..", "-A", "x64"])
             print()
-            extensions64_cmd = ";".join([ext + ":rebuild" if force_build else ext for ext in extensions64])
-            subprocess.call(["msbuild", get_solution_file(), "/m", "/t:{}".format(extensions64_cmd), "/p:Configuration=RelWithDebInfo"])
+            subprocess.call(get_build_command(extensions64, force_build))
         else:
             print("No 64-bit extensions found.")
     except:
@@ -370,9 +364,12 @@ def compile_extensions(extensions_root, force_build):
         os.chdir(originalDir)
 
 
-def get_solution_file():
-    # Visual Studio 18 2026 and newer generators write .slnx instead of .sln
-    return "ACRE.slnx" if os.path.exists("ACRE.slnx") else "ACRE.sln"
+def get_build_command(targets, force_build):
+    # Build CMake targets directly, independent of the generator and its solution format
+    command = ["cmake", "--build", ".", "--config", "RelWithDebInfo", "--parallel"]
+    if force_build:
+        command.append("--clean-first")
+    return command + ["--target"] + targets
 
 
 def copy_important_files(source_dir,destination_dir):
