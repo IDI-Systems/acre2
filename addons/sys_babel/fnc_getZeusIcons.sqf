@@ -68,7 +68,7 @@ private _icons = [];
     private _screenPos = worldToScreen ASLToAGL _pos;
     if (_screenPos isEqualTo []) then {continue};
 
-    private _size = ZEUS_SIZE * (sqrt (ZEUS_SIZE_DISTANCE / (_distance max ZEUS_SIZE_DISTANCE)) max ZEUS_SIZE_MIN);
+    private _size = ZEUS_TAG_SIZE(_distance);
     private _alpha = ZEUS_OPACITY * linearConversion [ZEUS_RANGE / 2, ZEUS_RANGE, _distance, 1, 0, true];
     _screenPos params ["_screenX", "_screenY"];
 

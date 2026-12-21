@@ -36,7 +36,7 @@ GVAR(radioHudLineSize)   = 1;
 
 // Zeus view: every client shares its own current and known languages, Zeus sees them next to each player
 [{call FUNC(publishLanguage)}, PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
-addMissionEventHandler ["Draw3D", {call FUNC(drawZeus)}];
+// the tags are drawn by FUNC(draw), before the speech bubbles
 
 // next to ACRE's own Zeus keys, no key by default
 [

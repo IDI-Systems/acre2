@@ -41,8 +41,6 @@
 #define ZEUS_TAGS_OFF           0
 #define ZEUS_TAGS_CURRENT       1
 #define ZEUS_TAGS_ALL           2
-// speech bubble seen from the Zeus camera, which is often far above the ground: never smaller than this
-#define ICON_SIZE_MIN_ZEUS      0.5
 
 // unconscious unit (ACE and vanilla): its player is unaware of what goes on, its voice is muted
 #define IS_UNCONSCIOUS(unit)    (lifeState (unit) == "INCAPACITATED")
@@ -52,6 +50,7 @@
 #define ZEUS_SIZE               0.9
 #define ZEUS_SIZE_DISTANCE      50
 #define ZEUS_SIZE_MIN           0.5
+#define ZEUS_TAG_SIZE(distance) (ZEUS_SIZE * (sqrt (ZEUS_SIZE_DISTANCE / ((distance) max ZEUS_SIZE_DISTANCE)) max ZEUS_SIZE_MIN))
 #define ZEUS_OPACITY            0.9
 // all languages mode: the full row only up to this distance, beyond it only the current language
 #define ZEUS_ALL_RANGE          60

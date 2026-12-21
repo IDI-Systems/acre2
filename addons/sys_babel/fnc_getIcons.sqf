@@ -11,7 +11,7 @@
  * The icon also gets smaller with the distance in metres, whatever the range.
  * No icons while the player is unconscious, and none above an unconscious or muted speaker (ACE mutes through ACRE).
  * With the Zeus interface open (seen from the Zeus camera, also while the own unit is unconscious):
- * - range from the Zeus range setting, line of sight only if walls don't count (setting), icon never tiny,
+ * - range from the Zeus range setting, line of sight only if walls don't count (setting), icon at least as big as a Zeus tag,
  * - every language named, also those the own unit doesn't know,
  * - speakers of the own current language too, if the setting allows it.
  *
@@ -40,7 +40,6 @@ if (!_inZeus && {IS_UNCONSCIOUS(acre_player)}) exitWith {[]};
 
 private _baseRange   = [GVAR(range), GVAR(zeusRange)] select _inZeus;
 private _lineOfSight = [GVAR(lineOfSight), !GVAR(zeusThroughWalls)] select _inZeus;
-private _sizeMin     = [ICON_SIZE_MIN, ICON_SIZE_MIN_ZEUS] select _inZeus;
 private _showOwn     = _inZeus && {GVAR(zeusOwnLanguage)};
 private _nameAll     = _inZeus || {GVAR(showUnknownName)};
 
@@ -92,7 +91,9 @@ private _icons = [];
         linearConversion [VOICE_SCALE_NORMAL, VOICE_SCALE_SHOUT, _voiceScale, 1, ICON_SIZE_SHOUT, true]
     };
     private _distanceSize = (ICON_SIZE_DISTANCE / (_distance max ICON_SIZE_DISTANCE)) ^ ICON_SIZE_FALLOFF;
-    private _size = GVAR(iconSize) * ((_volumeSize * _distanceSize) max _sizeMin);
+    private _size = GVAR(iconSize) * ((_volumeSize * _distanceSize) max ICON_SIZE_MIN);
+    // Zeus: at least as big as a language tag at that distance, which would otherwise cover it
+    if (_inZeus) then {_size = _size max ZEUS_TAG_SIZE(_distance)};
 
     private _isKnown = _languageId in _knownLanguages;
     private _text  = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || _nameAll);

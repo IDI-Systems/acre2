@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: Zorn
- * Draw3D handler: while the Zeus interface is open, draws the language tags next to every player,
- * see FUNC(getZeusIcons).
+ * While the Zeus interface is open, draws the language tags next to every player, see FUNC(getZeusIcons).
+ * Called by the Draw3D handler FUNC(draw) before the speech bubbles, so these are drawn on top.
  *
  * Arguments:
  * None
@@ -11,7 +11,7 @@
  * None
  *
  * Example:
- * addMissionEventHandler ["Draw3D", {call acre_sys_babel_fnc_drawZeus}];
+ * call acre_sys_babel_fnc_drawZeus;
  *
  * Public: No
  */

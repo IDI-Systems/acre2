@@ -1,8 +1,9 @@
 #include "script_component.hpp"
 /*
  * Author: Zorn
- * Draw3D handler: drops units that stopped speaking from the speaker list and draws the speech bubbles
- * above the others, see FUNC(getIcons). showHUD false hides them by itself - the engine does that for drawIcon3D.
+ * Draw3D handler: draws the Zeus tags (FUNC(drawZeus)) first, so the speech bubbles come out on top of them,
+ * then drops units that stopped speaking from the speaker list and draws the speech bubbles above the others,
+ * see FUNC(getIcons). showHUD false hides them by itself - the engine does that for drawIcon3D.
  *
  * Arguments:
  * None
@@ -15,6 +16,8 @@
  *
  * Public: No
  */
+
+call FUNC(drawZeus);
 
 if (GVAR(speakers) isEqualTo []) exitWith {};
 
