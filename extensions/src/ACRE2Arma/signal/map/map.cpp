@@ -178,10 +178,12 @@ acre::signal::map::map(const acre::wrp::landscape_p wrp_) {
         }
     }
 
-    _map_elevations = new float[_map_size * _map_size];
-    std::copy(wrp_->elevations.data.begin(),
-            wrp_->elevations.data.end(),
-            stdext::checked_array_iterator<float32_t *>(_map_elevations, _map_size * _map_size));
+    // Bounded copy, stdext::checked_array_iterator was removed in Visual Studio 2026
+    const size_t map_cells = static_cast<size_t>(_map_size) * _map_size;
+    _map_elevations = new float32_t[map_cells]();
+    std::copy_n(wrp_->elevations.data.begin(),
+            std::min(wrp_->elevations.data.size(), map_cells),
+            _map_elevations);
 
     if (strcmp(wrp_->filetype, "8WVR") == 0) {
         _generate_peaks(); // These WRP formats do not contain the peaks.
