@@ -71,8 +71,6 @@ jobs:
         echo "Check BattlEye: $(Test-Path .\\ci\\battleye\\signtool.exe,.\\ci\\battleye\\idi-systems.pfx)"
         echo "Check DirectX SDK: $(Test-Path .\\ci\\directx-sdk\\Include,.\\ci\\directx-sdk\\Lib\\${{ matrix.arch }})"
         echo "DXSDK_DIR: ${{ env.DXSDK_DIR }}"
-    - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v3
     - name: Build Extensions (x86)
       if: matrix.arch == 'x86'
       run: |
