@@ -67,7 +67,8 @@ jobs:
         FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
         FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       run: |
-        C:\msys64\usr\bin\wget.exe "$env:FTP_SERVER/tools/acre2_tools.zip" --user "$env:FTP_USERNAME" --password "$env:FTP_PASSWORD" -q
+        C:\msys64\usr\bin\wget.exe "$env:FTP_SERVER/tools/acre2_tools.zip" --user "$env:FTP_USERNAME" --password "$env:FTP_PASSWORD" -nv
+        if ($LASTEXITCODE -ne 0) { throw "Failed to download acre2_tools.zip (wget exit code $LASTEXITCODE)" }
         Expand-Archive acre2_tools.zip -DestinationPath ci
         echo "Check BattlEye: $(Test-Path .\\ci\\battleye\\signtool.exe,.\\ci\\battleye\\idi-systems.pfx)"
         echo "Check DirectX SDK: $(Test-Path .\\ci\\directx-sdk\\Include,.\\ci\\directx-sdk\\Lib\\x64)"
