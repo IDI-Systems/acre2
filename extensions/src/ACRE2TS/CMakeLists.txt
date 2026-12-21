@@ -12,16 +12,12 @@ include_directories(inc)
 
 add_library( ${ACRE_NAME} MODULE ${SOURCES} ${GLOBAL_SOURCES})
 target_link_libraries(${ACRE_NAME} ACRE2Core ACRE2Shared x3daudio)
-set_target_properties(${ACRE_NAME} PROPERTIES FOLDER ACRE2 LINK_FLAGS -SAFESEH:NO)
+set_target_properties(${ACRE_NAME} PROPERTIES FOLDER ACRE2)
 target_compile_features(${ACRE_NAME} PRIVATE cxx_std_17)
 
 
 # Copy and rename
-if(USE_64BIT_BUILD)
-    set(FINAL_DLL_NAME acre2_win64.dll)
-else()
-    set(FINAL_DLL_NAME acre2_win32.dll)
-endif()
+set(FINAL_DLL_NAME acre2_win64.dll)
 
 add_custom_command(TARGET ${ACRE_NAME} POST_BUILD
     # Copy DLL to plugins
