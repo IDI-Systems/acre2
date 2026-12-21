@@ -62,8 +62,12 @@ jobs:
     - name: Checkout the source code
       uses: actions/checkout@v7
     - name: Setup BattlEye and DirectX SDK
+      env:  # Passed via environment, so special characters are not interpreted by the shell
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       run: |
-        C:\msys64\usr\bin\wget.exe ${{ secrets.FTP_SERVER }}/tools/acre2_tools.zip --user ${{ secrets.FTP_USERNAME }} --password ${{ secrets.FTP_PASSWORD }} -q
+        C:\msys64\usr\bin\wget.exe "$env:FTP_SERVER/tools/acre2_tools.zip" --user "$env:FTP_USERNAME" --password "$env:FTP_PASSWORD" -q
         Expand-Archive acre2_tools.zip -DestinationPath ci
         echo "Check BattlEye: $(Test-Path .\\ci\\battleye\\signtool.exe,.\\ci\\battleye\\idi-systems.pfx)"
         echo "Check DirectX SDK: $(Test-Path .\\ci\\directx-sdk\\Include,.\\ci\\directx-sdk\\Lib\\x64)"
@@ -74,8 +78,10 @@ jobs:
         cmake .. -A x64
         cmake --build . --config RelWithDebInfo --parallel --target acre Arma2TS ACRE2Steam ACRE2TS Wav2B64
     - name: Sign (BattlEye)
+      env:
+        BE_CRED_PASSWORD: ${{ secrets.BE_CRED_PASSWORD }}
       run: |
-        .\ci\battleye\signtool.exe sign /f .\ci\battleye\idi-systems.pfx /p ${{ secrets.BE_CRED_PASSWORD }} /t http://timestamp.digicert.com *.dll
+        .\ci\battleye\signtool.exe sign /f .\ci\battleye\idi-systems.pfx /p "$env:BE_CRED_PASSWORD" /t http://timestamp.digicert.com *.dll
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:
