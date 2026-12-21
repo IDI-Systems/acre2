@@ -1,0 +1,58 @@
+name: Extensions
+
+on:
+  push:
+    branches:
+    - master
+    paths:
+    - 'extensions/**'
+    - '.github/workflows/extensions.yml'
+  pull_request:
+    paths:
+    - 'extensions/**'
+    - '.github/workflows/extensions.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - arch: x86
+          platform: Win32
+          dir: vcproj
+          targets: acre Arma2TS ACRE2Steam ACRE2TS Wav2B64
+        - arch: x64
+          platform: x64
+          dir: vcproj64
+          targets: acre Arma2TS ACRE2Steam ACRE2TS
+    env:
+      DXSDK_DIR: "${{ github.workspace }}\\ci\\DXSDK"  # CMake FindDirectX
+    steps:
+    - name: Checkout the source code
+      uses: actions/checkout@v7
+    # Public DirectX SDK (June 2010), as release secrets are not available to pull requests from forks
+    - name: Cache DirectX SDK
+      id: cache-dxsdk
+      uses: actions/cache@v6
+      with:
+        path: ci\DXSDK
+        key: dxsdk-jun10
+    - name: Setup DirectX SDK
+      if: steps.cache-dxsdk.outputs.cache-hit != 'true'
+      run: |
+        curl -sSL -o "$env:RUNNER_TEMP\DXSDK_Jun10.exe" https://download.microsoft.com/download/A/E/7/AE743F1F-632B-4809-87A9-AA1BB3458E31/DXSDK_Jun10.exe
+        if ((Get-FileHash "$env:RUNNER_TEMP\DXSDK_Jun10.exe" -Algorithm SHA256).Hash -ne "705271DC83BFEE54D9B94E028426E288D5F070784B7446D164F48ECFBB2A02CB") {
+          throw "DirectX SDK checksum mismatch"
+        }
+        7z x "$env:RUNNER_TEMP\DXSDK_Jun10.exe" DXSDK/Include DXSDK/Lib -oci -y | Out-Null
+        echo "Check DirectX SDK: $(Test-Path .\ci\DXSDK\Include,.\ci\DXSDK\Lib\x86,.\ci\DXSDK\Lib\x64)"
+    - name: Build Extensions (${{ matrix.arch }})
+      run: |
+        cd extensions\\${{ matrix.dir }}
+        cmake .. -A ${{ matrix.platform }}
+        cmake --build . --config RelWithDebInfo --parallel --target ${{ matrix.targets }}
