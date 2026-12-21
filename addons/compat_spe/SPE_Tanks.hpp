@@ -684,8 +684,8 @@ class SPE_M4A3_105_Command_DVL: SPE_M4A3_105_Command {
     // German
 //Panzer III
 class SPE_PzKpfwIII_Base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", {"turret", {1}}}; // commander and radio operator/machine gunner, radio in hull
         };
     };
@@ -763,8 +763,8 @@ class SPE_ST_PzBefWgIII_K_DLV: SPE_ST_PzBefWgIII_K { //Sturmtroopers DVL
 
 //Panzer IV
 class SPE_PzKpfwIV_G_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", {"turret", {5}}}; // commander and radio operator/machine gunner, radio in hull
         };
     };
@@ -824,8 +824,8 @@ class SPE_ST_PzBefWgIV_DLV: SPE_ST_PzBefWgIV { //Sturmtroopers Driverless
 
 //Panzer V (Panther)
 class SPE_PzKpfwV_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", {"turret", {5}}}; // commander and radio operator/machine gunner, radio in hull
         };
     };
@@ -889,8 +889,8 @@ class SPE_ST_PzBefWgV_DLV: SPE_ST_PzBefWgV { //Sturmtroopers Driverless
 
 //Panzer VI (Tiger I)
 class SPE_PzKpfwVI_H1_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", {"turret", {5}}}; // commander and radio operator/machine gunner, radio in hull
         };
     };
@@ -946,8 +946,8 @@ class SPE_ST_PzBefWgVI_DLV: SPE_ST_PzBefWgVI { //Sturmtroopers Driverless
 
 //Nashorn tank destroyer
 class SPE_Nashorn_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             displayName = CSTRING(RadioSet1_GER);
             shortName = CSTRING(RadioSet1_Short);
             allowedPositions[] = {"commander", "gunner", {"turret", {2}}}; // commander, gunner, loader, radio is in an open top fighting compartment
@@ -963,8 +963,8 @@ class SPE_Nashorn_base: SPE_Tank_base {
 
 //StuG III assault gun
 class SPE_StuG_III_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             displayName = CSTRING(RadioSet1_GER);
             shortName = CSTRING(RadioSet1_Short);
             allowedPositions[] = {"commander", "gunner", {"turret", {2}}}; // commander, gunner, loader, radio is in the fighting compartment
@@ -979,8 +979,8 @@ class SPE_StuG_III_base: SPE_Tank_base {
 
 //Jagdpanther tank destroyer
 class SPE_Jagdpanther_G1_base: SPE_Tank_base {
-    class AcreRacks {
-        class Rack_1 {
+    class AcreRacks: AcreRacks {
+        class Rack_1: Rack_1 {
             allowedPositions[] = {"commander", {"turret", {3}}}; // commander and radio operator/machine gunner, radio in hull
         };
     };
