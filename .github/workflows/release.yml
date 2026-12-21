@@ -137,7 +137,7 @@ jobs:
   publish-dev:
     needs: [build, compile]
     if: github.ref == 'refs/heads/development-build'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # SteamCMD fails with the seccomp profile of Docker 29.4.2 (CM2Walki/steamcmd#78), use ubuntu-latest once it has Docker >= 29.4.3
     steps:
     - name: Download Artifacts
       uses: actions/download-artifact@v8
@@ -193,7 +193,7 @@ jobs:
   publish-release:
     needs: [build, compile]
     if: github.ref == 'refs/heads/release-build'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # SteamCMD fails with the seccomp profile of Docker 29.4.2 (CM2Walki/steamcmd#78), use ubuntu-latest once it has Docker >= 29.4.3
     permissions:
       contents: write # Create GitHub release draft
     steps:
