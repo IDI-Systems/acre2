@@ -116,21 +116,13 @@ jobs:
         zip -r acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip x64
         echo "::endgroup::"
         ls *.zip
-    - name: Upload to FTP (ACRE2)
+    - name: Upload to FTP
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}.zip"
-        target: "${{ secrets.FTP_SERVER }}/test/${{ github.event.inputs.path }}"
-    - name: Upload to FTP (Symbols)
-      uses: appleboy/scp-action@v1.0.0
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip"
+        source: "acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}.zip,acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip"
         target: "${{ secrets.FTP_SERVER }}/test/${{ github.event.inputs.path }}"
     - name: Slack Notification
       uses: rtCamp/action-slack-notify@v2
@@ -164,22 +156,20 @@ jobs:
         zip -r acre2_${{ needs.build.outputs.VERSION }}_symbols.zip x64
         echo "::endgroup::"
         ls *.zip
-    - name: Upload to FTP (ACRE2)
+    - name: Prepare FTP Upload
+      run: |  # Single upload, the server drops repeated SSH connections in quick succession
+        mkdir -p upload/dev upload/symbols
+        cp acre2_${{ needs.build.outputs.VERSION }}.zip upload/dev/
+        cp acre2_${{ needs.build.outputs.VERSION }}_symbols.zip upload/symbols/
+    - name: Upload to FTP
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}.zip"
-        target: "${{ secrets.FTP_SERVER }}/dev"
-    - name: Upload to FTP (Symbols)
-      uses: appleboy/scp-action@v1.0.0
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
-        target: "${{ secrets.FTP_SERVER }}/symbols"
+        source: "upload/dev/acre2_${{ needs.build.outputs.VERSION }}.zip,upload/symbols/acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
+        target: "${{ secrets.FTP_SERVER }}"
+        strip_components: 1
     - name: Upload to Steam (ACRE2 Dev Builds)
       uses: arma-actions/workshop-upload@v1
       with:
@@ -224,22 +214,20 @@ jobs:
         zip -r acre2_${{ needs.build.outputs.VERSION }}_symbols.zip x64
         echo "::endgroup::"
         ls *.zip
-    - name: Upload to FTP (ACRE2)
+    - name: Prepare FTP Upload
+      run: |  # Single upload, the server drops repeated SSH connections in quick succession
+        mkdir -p upload/release upload/symbols
+        cp acre2_${{ needs.build.outputs.VERSION }}.zip upload/release/
+        cp acre2_${{ needs.build.outputs.VERSION }}_symbols.zip upload/symbols/
+    - name: Upload to FTP
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}.zip"
-        target: "${{ secrets.FTP_SERVER }}/release"
-    - name: Upload to FTP (Symbols)
-      uses: appleboy/scp-action@v1.0.0
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
-        target: "${{ secrets.FTP_SERVER }}/symbols"
+        source: "upload/release/acre2_${{ needs.build.outputs.VERSION }}.zip,upload/symbols/acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
+        target: "${{ secrets.FTP_SERVER }}"
+        strip_components: 1
     - name: Upload to Steam (ACRE2)
       uses: arma-actions/workshop-upload@v1
       with:
