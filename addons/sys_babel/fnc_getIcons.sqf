@@ -9,6 +9,11 @@
  * - the range: whisper short, shout long - the icon gets more transparent towards it,
  * - the icon size at the same distance: whisper small, shout big.
  * The icon also gets smaller with the distance in metres, whatever the range.
+ * No icons while the player is unconscious, and none above an unconscious or muted speaker (ACE mutes through ACRE).
+ * With the Zeus interface open (seen from the Zeus camera, also while the own unit is unconscious):
+ * - range from the Zeus range setting, line of sight only if walls don't count (setting), icon never tiny,
+ * - every language named, also those the own unit doesn't know,
+ * - speakers of the own current language too, if the setting allows it.
  *
  * Arguments:
  * None
@@ -28,6 +33,17 @@
 // babel not in use
 if (EGVAR(sys_core,languages) isEqualTo []) exitWith {[]};
 
+private _inZeus = !isNull findDisplay ZEUS_DISPLAY;
+
+// unconscious: unaware of who is talking - unless looking through the Zeus camera
+if (!_inZeus && {IS_UNCONSCIOUS(acre_player)}) exitWith {[]};
+
+private _baseRange   = [GVAR(range), GVAR(zeusRange)] select _inZeus;
+private _lineOfSight = [GVAR(lineOfSight), !GVAR(zeusThroughWalls)] select _inZeus;
+private _sizeMin     = [ICON_SIZE_MIN, ICON_SIZE_MIN_ZEUS] select _inZeus;
+private _showOwn     = _inZeus && {GVAR(zeusOwnLanguage)};
+private _nameAll     = _inZeus || {GVAR(showUnknownName)};
+
 private _ownLanguage    = [] call EFUNC(sys_core,getSpeakingLanguageId);
 private _knownLanguages = ACRE_SPOKEN_LANGUAGES;
 private _cameraPos      = positionCameraToWorld [0, 0, 0];
@@ -45,7 +61,10 @@ private _icons = [];
 {
     private _unit = _x;
     private _languageId = _unit getVariable [QEGVAR(sys_core,languageId), 0];
-    if (_languageId == _ownLanguage) then {continue};
+    if (_languageId == _ownLanguage && {!_showOwn}) then {continue};
+
+    // makes no sound
+    if (IS_UNCONSCIOUS(_unit) || {_unit getVariable [QEGVAR(sys_core,isDisabled), false]}) then {continue};
 
     private _pos = _unit modelToWorldVisual ((_unit selectionPosition ["pilot", "Memory"]) vectorAdd [0, 0, GVAR(iconHeight)]);
 
@@ -53,13 +72,13 @@ private _icons = [];
     private _voiceScale = _unit getVariable [QGVAR(voiceScale), VOICE_SCALE_NORMAL];
 
     // range at the speaker's voice volume - normal volume = range setting
-    private _range = GVAR(range) * _voiceScale / VOICE_SCALE_NORMAL;
+    private _range = _baseRange * _voiceScale / VOICE_SCALE_NORMAL;
 
     private _distance = _pos vectorDistance _cameraPos;
     if (_distance > _range) then {continue};
     if (worldToScreen _pos isEqualTo []) then {continue};
 
-    private _sight = if (GVAR(lineOfSight)) then {[_unit, _cameraPosASL] call FUNC(getSight)} else {1};
+    private _sight = if (_lineOfSight) then {[_unit, _cameraPosASL] call FUNC(getSight)} else {1};
     if (_sight <= 0) then {continue};
 
     // 1 up to the fade start, then down to 0 at the range
@@ -73,10 +92,10 @@ private _icons = [];
         linearConversion [VOICE_SCALE_NORMAL, VOICE_SCALE_SHOUT, _voiceScale, 1, ICON_SIZE_SHOUT, true]
     };
     private _distanceSize = (ICON_SIZE_DISTANCE / (_distance max ICON_SIZE_DISTANCE)) ^ ICON_SIZE_FALLOFF;
-    private _size = GVAR(iconSize) * ((_volumeSize * _distanceSize) max ICON_SIZE_MIN);
+    private _size = GVAR(iconSize) * ((_volumeSize * _distanceSize) max _sizeMin);
 
     private _isKnown = _languageId in _knownLanguages;
-    private _text  = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || {GVAR(showUnknownName)});
+    private _text  = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || _nameAll);
 
     (_colors select _isKnown) params ["_bubbleColor", "_textColor"];
 

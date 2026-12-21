@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: Zorn
- * Draw3D handler: while the Zeus interface is open, draws a tag with the current language next to every player,
+ * Draw3D handler: while the Zeus interface is open, draws the language tags next to every player,
  * see FUNC(getZeusIcons).
  *
  * Arguments:
@@ -16,6 +16,6 @@
  * Public: No
  */
 
-if (isNull (findDisplay ZEUS_DISPLAY) || {!GVAR(zeusView)}) exitWith {};
+if (GVAR(zeusTags) == ZEUS_TAGS_OFF || {isNull (findDisplay ZEUS_DISPLAY)}) exitWith {};
 
 {drawIcon3D (_x select 2)} forEach ([allPlayers] call FUNC(getZeusIcons));

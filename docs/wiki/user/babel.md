@@ -12,6 +12,8 @@ When a mission uses Babel, ACRE2 shows who speaks which language:
 
 - **Speaker icons:** a speech bubble appears above nearby players who speak a language other than the one you currently speak. It shows an abbreviation of the language, or "?" if you don't understand it. Whispering makes it smaller, shouting makes it bigger, and it fades out with distance. By default it is only shown while you can see the speaker.
 - **Radio line:** when one of your radios receives a transmission in another language, a line on the left side of the screen shows the radio, the language, the ear, the channel and the push-to-talk key.
-- **Zeus view:** while the Zeus interface is open, a small tag next to each player shows the language they currently speak, even if they are not talking.
+- **Zeus view:** while the Zeus interface is open, small tags next to each player show the languages they know, with the one they currently speak highlighted and first, even if they are not talking. They can also show only the current language, or be off; a key (unbound by default, under *ACRE2 Zeus* in the controls) switches between these. Speech bubbles are measured from the Zeus camera, with a longer range, through walls and with every language named.
+
+While you are unconscious, the speech bubbles and the radio line are hidden, unless you have the Zeus interface open. Unconscious or muted players get no speech bubble.
 
 Each part can be turned off and adjusted in the addon options, under *ACRE2 UI*.

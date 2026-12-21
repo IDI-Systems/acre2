@@ -9,6 +9,8 @@
  * The bubble looks like the speaker icon (known / unknown colors, abbreviation or "?").
  * The speaker's name is not shown - ACRE does not tell who is on the radio either.
  * Independent of the speaker icons; hidden together with the game's HUD (showHUD false).
+ * No lines while the player is unconscious (except with the Zeus interface open), and none for an unconscious
+ * or muted speaker.
  * Only rewrites the controls when the shown lines change.
  *
  * Arguments:
@@ -34,7 +36,10 @@ GVAR(radioTransmissions) = GVAR(radioTransmissions) select {
 
 private _lines = [];
 
-if (GVAR(radioHud) && {shownHUD param [0, true]} && {EGVAR(sys_core,languages) isNotEqualTo []}) then {
+// unconscious: unaware of who is talking - unless looking through the Zeus camera
+private _isUnaware = IS_UNCONSCIOUS(acre_player) && {isNull findDisplay ZEUS_DISPLAY};
+
+if (GVAR(radioHud) && {!_isUnaware} && {shownHUD param [0, true]} && {EGVAR(sys_core,languages) isNotEqualTo []}) then {
     private _ownLanguage    = [] call EFUNC(sys_core,getSpeakingLanguageId);
     private _knownLanguages = ACRE_SPOKEN_LANGUAGES;
     private _pttRadios      = [] call EFUNC(api,getMultiPushToTalkAssignment);
@@ -43,6 +48,9 @@ if (GVAR(radioHud) && {shownHUD param [0, true]} && {EGVAR(sys_core,languages) i
         _x params ["_unit", "", "_receivers"];
         private _languageId = _unit getVariable [QEGVAR(sys_core,languageId), 0];
         if (_languageId == _ownLanguage) then {continue};
+
+        // makes no sound
+        if (IS_UNCONSCIOUS(_unit) || {_unit getVariable [QEGVAR(sys_core,isDisabled), false]}) then {continue};
 
         private _isKnown = _languageId in _knownLanguages;
         private _bubbleText = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || {GVAR(showUnknownName)});

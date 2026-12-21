@@ -34,6 +34,15 @@ GVAR(radioHudLineSize)   = 1;
 // share the own voice volume, the icon fades by the speaker's volume
 [{call FUNC(publishVoiceScale)}, PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
-// Zeus view: every client shares its own current language, Zeus sees it next to each player
+// Zeus view: every client shares its own current and known languages, Zeus sees them next to each player
 [{call FUNC(publishLanguage)}, PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 addMissionEventHandler ["Draw3D", {call FUNC(drawZeus)}];
+
+// next to ACRE's own Zeus keys, no key by default
+[
+    format ["ACRE2 %1", localize "str_a3_cfghints_curator_curator_displayname"],
+    QGVAR(cycleZeusTags),
+    [LLSTRING(cycleZeusTags_displayName), LLSTRING(cycleZeusTags_description)],
+    {call FUNC(cycleZeusTags)},
+    {}
+] call CBA_fnc_addKeybind;

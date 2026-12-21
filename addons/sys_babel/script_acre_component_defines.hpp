@@ -37,6 +37,15 @@
 // Zeus view: display of the Zeus interface, and the value published while the mission has no Babel languages
 #define ZEUS_DISPLAY            312
 #define LANGUAGE_NONE           -1
+// Zeus tags setting: every language a player knows (the current one highlighted), the current one only, none
+#define ZEUS_TAGS_OFF           0
+#define ZEUS_TAGS_CURRENT       1
+#define ZEUS_TAGS_ALL           2
+// speech bubble seen from the Zeus camera, which is often far above the ground: never smaller than this
+#define ICON_SIZE_MIN_ZEUS      0.5
+
+// unconscious unit (ACE and vanilla): its player is unaware of what goes on, its voice is muted
+#define IS_UNCONSCIOUS(unit)    (lifeState (unit) == "INCAPACITATED")
 // Zeus view, tag by distance to the camera in metres: hidden beyond the range, fading out over its second half;
 // ZEUS_SIZE up to ZEUS_SIZE_DISTANCE, then smaller, but never below the share ZEUS_SIZE_MIN of it
 #define ZEUS_RANGE              600
@@ -44,8 +53,10 @@
 #define ZEUS_SIZE_DISTANCE      50
 #define ZEUS_SIZE_MIN           0.5
 #define ZEUS_OPACITY            0.9
-// shift on the screen, in UI units per size unit: tag to the right of the head, next tag of the same vehicle below
+// shift on the screen, in UI units per size unit: tag to the right of the head, the player's next language to the right
+// of it, next row of the same vehicle below
 #define ZEUS_OFFSET_X           0.029
+#define ZEUS_ROW_OFFSET         0.048
 #define ZEUS_STACK_OFFSET       0.037
 
 // radio HUD: most lines at once, fallback picture for a radio without one

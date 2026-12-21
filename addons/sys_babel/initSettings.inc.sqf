@@ -89,10 +89,41 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(zeusView),
+    QGVAR(zeusTags),
+    "LIST",
+    [LSTRING(zeusTags_displayName), LSTRING(zeusTags_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
+    [
+        [ZEUS_TAGS_ALL, ZEUS_TAGS_CURRENT, ZEUS_TAGS_OFF],
+        [LSTRING(zeusTags_all), LSTRING(zeusTags_current), LSTRING(zeusTags_off)],
+        0
+    ],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusRange),
+    "SLIDER",
+    [LSTRING(zeusRange_displayName), LSTRING(zeusRange_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
+    [50, 500, 200, 0],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusThroughWalls),
     "CHECKBOX",
-    [LSTRING(zeusView_displayName), LSTRING(zeusView_description)],
+    [LSTRING(zeusThroughWalls_displayName), LSTRING(zeusThroughWalls_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
     true,
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusOwnLanguage),
+    "CHECKBOX",
+    [LSTRING(zeusOwnLanguage_displayName), LSTRING(zeusOwnLanguage_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
+    false,
     false
 ] call CBA_fnc_addSetting;

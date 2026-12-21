@@ -26,24 +26,32 @@
             <German>Babel - Zeus-Ansicht</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_colorBase_description">
-            <English>Light color of the speaker icons, the radio line and the Zeus tags: bubble of a language you know, text and the active ear of the headset.</English>
-            <German>Helle Farbe der Sprecher-Icons, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du kennst, Text und das aktive Ohr des Headsets.</German>
+            <English>Light color of the speaker icons, the radio line and the Zeus tags: bubble of a language you know, Zeus tag of the current language, text and the active ear of the headset.</English>
+            <German>Helle Farbe der Sprecher-Icons, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du kennst, Zeus-Schild der aktuellen Sprache, Text und das aktive Ohr des Headsets.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_colorBase_displayName">
             <English>Base color</English>
             <German>Grundfarbe</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_colorContrast_description">
-            <English>Dark color of the speaker icons, the radio line and the Zeus tags: bubble of a language you don't know, tag, text on the light bubble and the other ear of the headset.</English>
-            <German>Dunkle Farbe der Sprecher-Icons, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du nicht kennst, Schild, Text auf der hellen Sprechblase und das andere Ohr des Headsets.</German>
+            <English>Dark color of the speaker icons, the radio line and the Zeus tags: bubble of a language you don't know, Zeus tags of the other languages, text on light plates and the other ear of the headset.</English>
+            <German>Dunkle Farbe der Sprecher-Icons, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du nicht kennst, Zeus-Schilder der anderen Sprachen, Text auf hellem Grund und das andere Ohr des Headsets.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_colorContrast_displayName">
             <English>Contrast color</English>
             <German>Kontrastfarbe</German>
         </Key>
+        <Key ID="STR_ACRE_sys_babel_cycleZeusTags_description">
+            <English>While the Zeus interface is open: switches the Babel language tags between all languages, current language and off.</English>
+            <German>Bei geöffneter Zeus-Oberfläche: schaltet die Babel-Sprach-Schilder zwischen allen Sprachen, aktueller Sprache und aus um.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_cycleZeusTags_displayName">
+            <English>Cycle Babel language tags</English>
+            <German>Babel-Sprach-Schilder umschalten</German>
+        </Key>
         <Key ID="STR_ACRE_sys_babel_enabled_description">
-            <English>Shows a speech bubble above nearby players who speak a language other than the one you currently speak. The louder they speak, the bigger the bubble; it stays for a moment after they stop.</English>
-            <German>Zeigt eine Sprechblase über Spielern in der Nähe, die eine andere Sprache sprechen als die, die du gerade sprichst. Je lauter sie sprechen, desto größer die Blase; sie bleibt noch kurz stehen, wenn sie aufhören.</German>
+            <English>Shows a speech bubble above nearby players who speak a language other than the one you currently speak. The louder they speak, the bigger the bubble; it stays for a moment after they stop. Not while you are unconscious.</English>
+            <German>Zeigt eine Sprechblase über Spielern in der Nähe, die eine andere Sprache sprechen als die, die du gerade sprichst. Je lauter sie sprechen, desto größer die Blase; sie bleibt noch kurz stehen, wenn sie aufhören. Nicht, solange du bewusstlos bist.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_enabled_displayName">
             <English>Enable</English>
@@ -78,8 +86,8 @@
             <German>Funkgerät-Name anzeigen</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_radioHud_description">
-            <English>Shows a line on the left for each of your radios that receives a transmission in a language other than yours: radio, language, ear, channel and PTT key. Works without the speaker icons, too.</English>
-            <German>Zeigt links eine Zeile für jedes deiner Funkgeräte, das eine Übertragung in einer anderen als deiner Sprache empfängt: Funkgerät, Sprache, Ohr, Kanal und PTT-Taste. Funktioniert auch ohne die Sprecher-Icons.</German>
+            <English>Shows a line on the left for each of your radios that receives a transmission in a language other than yours: radio, language, ear, channel and PTT key. Works without the speaker icons, too. Not while you are unconscious.</English>
+            <German>Zeigt links eine Zeile für jedes deiner Funkgeräte, das eine Übertragung in einer anderen als deiner Sprache empfängt: Funkgerät, Sprache, Ohr, Kanal und PTT-Taste. Funktioniert auch ohne die Sprecher-Icons. Nicht, solange du bewusstlos bist.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_radioHud_displayName">
             <English>Enable</English>
@@ -101,13 +109,49 @@
             <English>Name unknown languages</English>
             <German>Unbekannte Sprachen benennen</German>
         </Key>
-        <Key ID="STR_ACRE_sys_babel_zeusView_description">
-            <English>While you have the Zeus interface open, shows a small tag next to every player with the language they currently speak, even if they are not talking.</English>
-            <German>Zeigt bei geöffneter Zeus-Oberfläche neben jedem Spieler ein kleines Schild mit der Sprache, die er gerade spricht, auch wenn er nichts sagt.</German>
+        <Key ID="STR_ACRE_sys_babel_zeusOwnLanguage_description">
+            <English>With the Zeus interface open, also shows speech bubbles above players who speak the language you currently speak, so you see everyone who is talking.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche auch Sprechblasen über Spielern, die die Sprache sprechen, die du gerade sprichst, damit du jeden siehst, der redet.</German>
         </Key>
-        <Key ID="STR_ACRE_sys_babel_zeusView_displayName">
-            <English>Enable</English>
-            <German>Aktivieren</German>
+        <Key ID="STR_ACRE_sys_babel_zeusOwnLanguage_displayName">
+            <English>Bubbles for my language</English>
+            <German>Sprechblasen für meine Sprache</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusRange_description">
+            <English>With the Zeus interface open: maximum distance in metres from the Zeus camera at which speech bubbles are shown, for a speaker at normal voice volume. Shorter when they whisper, longer when they shout. Zeus always sees the name of the language, also of languages you don't know.</English>
+            <German>Bei geöffneter Zeus-Oberfläche: maximale Entfernung in Metern von der Zeus-Kamera, bis zu der Sprechblasen angezeigt werden, bei normaler Sprechlautstärke. Kürzer beim Flüstern, weiter beim Schreien. Zeus sieht immer den Namen der Sprache, auch bei Sprachen, die du nicht kennst.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusRange_displayName">
+            <English>Speech bubble range</English>
+            <German>Reichweite der Sprechblasen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_all">
+            <English>All languages</English>
+            <German>Alle Sprachen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_current">
+            <English>Current language</English>
+            <German>Aktuelle Sprache</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_description">
+            <English>While you have the Zeus interface open, shows small tags next to every player, even if they are not talking. All languages: every language they know, the one they currently speak highlighted and first. Current language: only the one they currently speak.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche kleine Schilder neben jedem Spieler, auch wenn er nichts sagt. Alle Sprachen: jede Sprache, die er kennt, die gerade gesprochene hervorgehoben und vorne. Aktuelle Sprache: nur die, die er gerade spricht.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_displayName">
+            <English>Language tags</English>
+            <German>Sprach-Schilder</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_off">
+            <English>Off</English>
+            <German>Aus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusThroughWalls_description">
+            <English>With the Zeus interface open, shows speech bubbles through walls, vehicles and terrain.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche Sprechblasen auch durch Wände, Fahrzeuge und Gelände.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusThroughWalls_displayName">
+            <English>Bubbles through walls</English>
+            <German>Sprechblasen durch Wände</German>
         </Key>
     </Package>
 </Project>
