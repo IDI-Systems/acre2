@@ -345,7 +345,7 @@ def compile_extensions(extensions_root, force_build):
             subprocess.call(["cmake", "..", "-A", "Win32"])
             print()
             extensions32_cmd = ";".join([ext + ":rebuild" if force_build else ext for ext in extensions32])
-            subprocess.call(["msbuild", "ACRE.sln", "/m", "/t:{}".format(extensions32_cmd), "/p:Configuration=RelWithDebInfo"])
+            subprocess.call(["msbuild", get_solution_file(), "/m", "/t:{}".format(extensions32_cmd), "/p:Configuration=RelWithDebInfo"])
         else:
             print("No 32-bit extensions found.")
 
@@ -360,7 +360,7 @@ def compile_extensions(extensions_root, force_build):
             subprocess.call(["cmake", "..", "-A", "x64"])
             print()
             extensions64_cmd = ";".join([ext + ":rebuild" if force_build else ext for ext in extensions64])
-            subprocess.call(["msbuild", "ACRE.sln", "/m", "/t:{}".format(extensions64_cmd), "/p:Configuration=RelWithDebInfo"])
+            subprocess.call(["msbuild", get_solution_file(), "/m", "/t:{}".format(extensions64_cmd), "/p:Configuration=RelWithDebInfo"])
         else:
             print("No 64-bit extensions found.")
     except:
@@ -368,6 +368,11 @@ def compile_extensions(extensions_root, force_build):
         raise
     finally:
         os.chdir(originalDir)
+
+
+def get_solution_file():
+    # Visual Studio 18 2026 and newer generators write .slnx instead of .sln
+    return "ACRE.slnx" if os.path.exists("ACRE.slnx") else "ACRE.sln"
 
 
 def copy_important_files(source_dir,destination_dir):
