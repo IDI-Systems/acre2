@@ -4,10 +4,24 @@
 #include "SoundEngine.h"
 #include "SoundMonoChannel.h"
 
+#include <algorithm>
+#include <cctype>
 #include <string>
 
 
+bool CSoundPlayback::isValidId(const std::string &id) {
+    constexpr size_t maxLength = 128;
+    return !id.empty() && (id.length() <= maxLength) && std::all_of(id.begin(), id.end(), [](const unsigned char c) {
+        return (c < 0x80) && (std::isalnum(c) || (c == '_') || (c == '-'));
+    });
+}
+
 acre::Result CSoundPlayback::buildSound(std::string id, std::string content) {
+    if (!isValidId(id)) {
+        LOG("Invalid sound id");
+        return acre::Result::error;
+    }
+
     SoundItem *item;
     if (itemMap.find(id) == itemMap.end()) {
         item = new SoundItem();
@@ -25,6 +39,11 @@ acre::Result CSoundPlayback::buildSound(std::string id, std::string content) {
 }
 
 acre::Result CSoundPlayback::loadSound(std::string id) {
+    if (!isValidId(id)) {
+        LOG("Invalid sound id");
+        return acre::Result::error;
+    }
+
     SoundItem *item;
     if (itemMap.find(id) == itemMap.end()) {
         return acre::Result::error;
@@ -41,7 +60,7 @@ acre::Result CSoundPlayback::loadSound(std::string id) {
     if (!out.is_open()) {
         return acre::Result::error;
     }
-    out.write(&decoded[0], decoded.size());
+    out.write(decoded.data(), decoded.size());
     out.close();
 
     item->base64 = "";
@@ -51,6 +70,11 @@ acre::Result CSoundPlayback::loadSound(std::string id) {
 }
 
 acre::Result CSoundPlayback::playSound(std::string id, acre::vec3_fp32_t position, acre::vec3_fp32_t direction, float volume, bool isWorld) {
+    if (!isValidId(id)) {
+        LOG("Invalid sound id");
+        return acre::Result::error;
+    }
+
     std::string tempPath = CEngine::getInstance()->getClient()->getTempFilePath();
     tempPath += "\\";
     tempPath += id;

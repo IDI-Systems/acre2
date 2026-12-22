@@ -6,21 +6,25 @@
 #include <stddef.h>
 #include <string.h>
 #include <malloc.h>
+#include <algorithm>
 #include <exception>
+
+#include "checked_read.hpp"
 
 #define COMPRESS_ASSERT(val) if (!(val)) return LZO_E_ERROR
 #define M2_MAX_OFFSET   0x0800
 
-#define NEED_OP(x)  if ((unsigned)(op_end - op) < (unsigned)(x)) return LZO_E_OUTPUT_OVERRUN;
+#define NEED_OP(x)  if ((size_t)(op_end - op) < (size_t)(x)) return LZO_E_OUTPUT_OVERRUN;
+#define NEED_IP(x)  if ((size_t)(ip_end - ip) < (size_t)(x)) return LZO_E_INPUT_OVERRUN;
 #define TEST_LB()   if (m_pos < out || m_pos >= op) return LZO_E_LOOKBEHIND_OVERRUN;
 
 #define COPY4(dst,src)    * (unsigned *)(dst) = * (const unsigned *)(src)
 
 #define LZO_E_OK                    0
 #define LZO_E_ERROR                 (-1)
+#define LZO_E_INPUT_OVERRUN         (-4)
 #define LZO_E_OUTPUT_OVERRUN        (-5)
 #define LZO_E_LOOKBEHIND_OVERRUN    (-6)
-#define LZO_E_OUTPUT_UNDERRUN    (-4)
 
 #define READ_CHAR(var) in_.read((char *)&var, sizeof(uint8_t))
 
@@ -37,73 +41,72 @@ namespace acre {
         }
     } dec_failure;
 
-    int _compressed_base::_decompress_safe(std::istream & in, uint32_t expected_size) {
-        // We read 512 bytes at a time, until we have hit the end of the compressed stream
-        uint8_t     *buffer;
-        std::streamsize input_size = 0;
-        int32_t     result;
-        std::streampos   save_pos;
-
-        save_pos = in.tellg();
-        buffer = new uint8_t[expected_size + 1024];
-
-        in.read((char *)buffer, expected_size + 1024);
-        input_size = in.gcount();
-        if (in.eof()) {
-            in.clear();
+    int _compressed_base::_decompress_safe(std::istream & in, size_t expected_size) {
+        if (expected_size == 0 || expected_size > max_file_buffer_size) {
+            LOG(ERROR) << "WRP parsing decompression failed, invalid size";
+            throw dec_failure;
         }
-        _data = std::unique_ptr<uint8_t[]>(new uint8_t[expected_size + (expected_size % 8)]);
-        result = _mikero_lzo1x_decompress_safe(buffer, _data.get(), expected_size);
+
+        // The compressed size is not stored. Read up to the worst case for incompressible data, limited by what is left.
+        const std::streampos save_pos = in.tellg();
+        const uint64_t worst_case = static_cast<uint64_t>(expected_size) + (expected_size / 16u) + 1024u;
+        const size_t input_size = static_cast<size_t>((std::min)(worst_case, remaining_bytes(in)));
+
+        std::unique_ptr<uint8_t[]> buffer(new uint8_t[input_size]);
+        read_exact(in, buffer.get(), input_size);
+
+        _data = std::unique_ptr<uint8_t[]>(new uint8_t[expected_size]);
+        const int32_t result = _mikero_lzo1x_decompress_safe(buffer.get(), input_size, _data.get(), expected_size);
         if (result < 0) {
-            delete[] buffer;
             LOG(ERROR) << "WRP parsing decompression failed";
             throw dec_failure;
         }
         in.seekg(save_pos);
         in.seekg(result, in.cur);
 
-        delete[] buffer;
-
         return result;
     }
-    int _compressed_base::_mikero_lzo1x_decompress_safe(const uint8_t* in, uint8_t* out, uint32_t OutLen) {
+    int _compressed_base::_mikero_lzo1x_decompress_safe(const uint8_t* in, size_t InLen, uint8_t* out, size_t OutLen) {
         register uint8_t* op;
         register const uint8_t* ip;
         register size_t t;
         register const uint8_t* m_pos;
 
         uint8_t* const op_end = out + OutLen;
+        const uint8_t* const ip_end = in + InLen;
 
         //OutLen = 0;
         op = out;
         ip = in;
 
+        NEED_IP(1);
         if (*ip > 17)
         {
             t = *ip++ - 17;
             if (t < 4) goto match_next;
             COMPRESS_ASSERT(t > 0);// return LZO_E_ERROR;
-            NEED_OP(t);
+            NEED_OP(t); NEED_IP(t);
             do *op++ = *ip++; while (--t > 0);
             goto first_literal_run;
         }
 
         while (1)
         {
+            NEED_IP(1);
             t = *ip++;
             if (t >= 16)           goto match;
             if (t == 0)
             {
-                if (ip >= (in+ OutLen+1024)) throw dec_failure;
+                NEED_IP(1);
                 while (*ip == 0)
                 {
                     t += 255;
                     ip++;
-                    if (ip >= (in + OutLen + 1024)) throw dec_failure;
+                    NEED_IP(1);
                 }
                 t += 15 + *ip++;
             }
-            COMPRESS_ASSERT(t > 0); NEED_OP(t + 3);
+            COMPRESS_ASSERT(t > 0); NEED_OP(t + 3); NEED_IP(t + 3);
 
             COPY4(op, ip);
             op += 4; ip += 4;
@@ -123,9 +126,11 @@ namespace acre {
 
         first_literal_run:
 
+            NEED_IP(1);
             t = *ip++;
             if (t >= 16)  goto match;
 
+            NEED_IP(1);
             m_pos = op - (1 + M2_MAX_OFFSET);
             m_pos -= t >> 2;
             m_pos -= *ip++ << 2;
@@ -140,7 +145,7 @@ namespace acre {
             match:
                 if (t >= 64)
                 {
-
+                    NEED_IP(1);
                     m_pos = op - 1;
                     m_pos -= (t >> 2) & 7;
                     m_pos -= *ip++ << 3;
@@ -153,15 +158,18 @@ namespace acre {
                     t &= 31;
                     if (t == 0)
                     {
+                        NEED_IP(1);
                         while (*ip == 0)
                         {
                             t += 255;
                             ip++;
+                            NEED_IP(1);
                         }
                         t += 31 + *ip++;
                     }
 
                     m_pos = op - 1;
+                    NEED_IP(2);
                     m_pos -= (ip[0] >> 2) + (ip[1] << 6);
 
                     ip += 2;
@@ -175,14 +183,17 @@ namespace acre {
                     t &= 7;
                     if (t == 0)
                     {
+                        NEED_IP(1);
                         while (*ip == 0)
                         {
                             t += 255;
                             ip++;
+                            NEED_IP(1);
                         }
                         t += 7 + *ip++;
                     }
 
+                    NEED_IP(2);
                     m_pos -= (ip[0] >> 2) + (ip[1] << 6);
 
                     ip += 2;
@@ -198,6 +209,7 @@ namespace acre {
                 }
                 else
                 {
+                    NEED_IP(1);
                     m_pos = op - 1;
                     m_pos -= t >> 2;
                     m_pos -= *ip++ << 2;
@@ -235,7 +247,7 @@ namespace acre {
                 t = ip[-2] & 3;
                 if (t == 0)   break;
             match_next:
-                COMPRESS_ASSERT(t > 0); COMPRESS_ASSERT(t < 4); NEED_OP(t);
+                COMPRESS_ASSERT(t > 0); COMPRESS_ASSERT(t < 4); NEED_OP(t); NEED_IP(t + 1);
                 *op++ = *ip++;
                 if (t > 1) { *op++ = *ip++; if (t > 2) { *op++ = *ip++; } }
 
@@ -248,10 +260,12 @@ namespace acre {
 #define F 18
 #define THRESHOLD 2
 #define READ_CHAR2(var) in.read((char *)&temp, 1); var = (unsigned char)temp
-    bool _compressed_base::_lzss_decompress(std::istream &in, long lensb)
+    bool _compressed_base::_lzss_decompress(std::istream &in, size_t expected_size)
     {
-        unsigned char temp;
-        _data = std::unique_ptr<uint8_t[]>(new uint8_t[lensb]);
+        unsigned char temp = 0;
+        if (expected_size > max_file_buffer_size) return false;
+        long lensb = static_cast<long>(expected_size);
+        _data = std::unique_ptr<uint8_t[]>(new uint8_t[expected_size]()); // Zeroed, callers may use partial results
         char *dst = (char *)_data.get();
         if (lensb <= 0) return true;
         std::unique_ptr<uint8_t[]> temp_buf = std::unique_ptr<uint8_t[]>(new uint8_t[4113]);
@@ -324,8 +338,8 @@ namespace acre {
                 }
             }
         }
-        int csr;
-        in.read((char *)&csr, sizeof(long));
+        int csr = 0;
+        in.read((char *)&csr, sizeof(csr));
         if (in.fail() || in.eof())
         {
             //Fail("LZW: end of stream");

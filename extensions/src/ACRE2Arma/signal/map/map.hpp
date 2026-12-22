@@ -41,6 +41,12 @@ namespace acre {
                 acre::pbo::file_entry_p wrp_file;
                 if (acre::pbo::fileloader::get().get_file(wrp_path_, "wrp", wrp_file)) {
                     acre::wrp::landscape_p landscape = std::make_shared<acre::wrp::landscape>(wrp_file->stream());
+                    if (landscape->failure == acre::wrp::LandscapeResult::Failure) {
+                        _current_map = "";
+                        result_      = nullptr;
+                        LOG(ERROR) << "WRP file is invalid: " << wrp_path_;
+                        return acre::wrp::LandscapeResult::Failure;
+                    }
                     result_ = std::make_shared<map>(landscape);
                     _current_map = wrp_path_;
                     return landscape.get()->failure;

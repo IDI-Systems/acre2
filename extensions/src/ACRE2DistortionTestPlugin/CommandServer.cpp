@@ -43,7 +43,7 @@ acre::Result CCommandServer::handleMessage(unsigned char *data){
     //TRACE("recv: [%s]", data);
     msg = new CTextMessage((char *)data, strlen((char *)data));
     if (CEngine::getInstance()->getRpcEngine() && (msg != nullptr)) {
-        CEngine::getInstance()->getRpcEngine()->runProcedure((IServer *)this, (IMessage *)msg);
+        CEngine::getInstance()->getRpcEngine()->runRemoteProcedure((IServer *)this, (IMessage *)msg);
     }
     return acre::Result::ok;
 }

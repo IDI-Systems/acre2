@@ -64,9 +64,9 @@ acre::Result CEngine::initialize(IClient *client, IServer *externalServer, std::
     this->getRpcEngine()->addProcedure(new getClientID());
     this->getRpcEngine()->addProcedure(new setVoiceCurveModel());
     this->getRpcEngine()->addProcedure(new updateSpeakingData());
-    this->getRpcEngine()->addProcedure(new ext_remoteStartSpeaking());
-    this->getRpcEngine()->addProcedure(new ext_remoteStopSpeaking());
-    this->getRpcEngine()->addProcedure(new ext_handleGetClientID());
+    this->getRpcEngine()->addRemoteProcedure(new ext_remoteStartSpeaking());
+    this->getRpcEngine()->addRemoteProcedure(new ext_remoteStopSpeaking());
+    this->getRpcEngine()->addRemoteProcedure(new ext_handleGetClientID());
     this->getRpcEngine()->addProcedure(new getPluginVersion());
     this->getRpcEngine()->addProcedure(new localMute());
     this->getRpcEngine()->addProcedure(new setMuted());
@@ -82,7 +82,7 @@ acre::Result CEngine::initialize(IClient *client, IServer *externalServer, std::
     this->getRpcEngine()->addProcedure(new loadSound());
     this->getRpcEngine()->addProcedure(new playLoadedSound());
     this->getRpcEngine()->addProcedure(new setSoundSystemMasterOverride());
-    this->getRpcEngine()->addProcedure(new ext_reset());
+    this->getRpcEngine()->addRemoteProcedure(new ext_reset());
     this->getRpcEngine()->addProcedure(new ping());
     this->getRpcEngine()->addProcedure(new updateSelf());
     this->getRpcEngine()->addProcedure(new setSelectableVoiceCurve());

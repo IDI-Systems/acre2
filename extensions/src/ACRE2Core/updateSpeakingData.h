@@ -18,7 +18,7 @@ RPC_FUNCTION(updateSpeakingData) {
 
     CPlayer *speaker = nullptr;
 
-    const std::string speakingType = std::string((char *)vMessage->getParameter(0));
+    const std::string speakingType = vMessage->getParameterAsString(0);
     const acre::id_t playerId = static_cast<acre::id_t>(vMessage->getParameterAsInt(1));
     const bool speaksBabbel = vMessage->getParameterAsInt(2) == 1;
     if (playerId == CEngine::getInstance()->getSelf()->getId() && speakingType == "r") {

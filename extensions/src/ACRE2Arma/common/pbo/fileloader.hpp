@@ -10,11 +10,11 @@ namespace acre {
     namespace pbo {
         class file_entry {
         public:
-            file_entry() {};
+            file_entry() : _stream(nullptr) {};
             file_entry(file_p entry_) : _file(entry_) { 
                 
                 
-                _memory_buffer = acre::membuf((char *)_file->data.get(), entry_->entry->storage_size);
+                _memory_buffer = acre::membuf((char *)_file->data.get(), static_cast<size_t>(entry_->size)); // Size of data, differs from storage_size if compressed
                 _stream = new std::istream(&_memory_buffer);
                 
             };
@@ -85,7 +85,11 @@ namespace acre {
                 std::string prefix = std::string(_archive.info->header["prefix"]);
                 std::transform(prefix.begin(), prefix.end(), prefix.begin(), ::tolower);
 
-                search_filename.erase(search_filename.find(prefix), prefix.size() + 1);
+                const size_t prefix_position = search_filename.find(prefix);
+                if (prefix_position == std::string::npos) {
+                    return false;
+                }
+                search_filename.erase(prefix_position, prefix.size() + 1);
 
 
                 for (auto & entry : _archive.entries) {

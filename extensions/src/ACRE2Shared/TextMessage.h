@@ -20,6 +20,7 @@ public:
 
     const char *const getProcedureName(void) const final;
     const unsigned char *const getParameter(const uint32_t index) const final;
+    std::string getParameterAsString(const uint32_t index) const final;
     int32_t getParameterAsInt(const uint32_t index) const final;
     float32_t getParameterAsFloat(const uint32_t index) const final;
     uint32_t getParameterCount(void) const final;

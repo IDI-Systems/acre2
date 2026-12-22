@@ -23,10 +23,10 @@ RPC_FUNCTION(ext_remoteStartSpeaking) {
 
     const acre::id_t id = static_cast<acre::id_t>(vMessage->getParameterAsInt(0));
     const int32_t languageId = static_cast<acre::id_t>(vMessage->getParameterAsInt(1));
-    const  std::string netId = std::string((char *)vMessage->getParameter(2));
+    const  std::string netId = vMessage->getParameterAsString(2);
 
     const  acre::Speaking speakingType = static_cast<acre::Speaking>(vMessage->getParameterAsInt(3));
-    const std::string radio_id = std::string((char *)vMessage->getParameter(4));
+    const std::string radio_id = vMessage->getParameterAsString(4);
     const acre::volume_t curveScale = vMessage->getParameterAsFloat(5);
 
     CEngine::getInstance()->remoteStartSpeaking(id, languageId, netId, speakingType, radio_id, curveScale);

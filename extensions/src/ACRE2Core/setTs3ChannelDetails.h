@@ -9,9 +9,9 @@
 
 RPC_FUNCTION(setTs3ChannelDetails) {
     const  std::vector<std::string> details = {
-        std::string((char *)vMessage->getParameter(0)),
-        std::string((char *)vMessage->getParameter(1)),
-        std::string((char *)vMessage->getParameter(2))
+        vMessage->getParameterAsString(0),
+        vMessage->getParameterAsString(1),
+        vMessage->getParameterAsString(2)
     };
 
     CEngine::getInstance()->getClient()->updateTs3ChannelDetails(details);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <exception>
 #include <thread>
 #include <mutex>
 #include <atomic>
@@ -39,7 +40,15 @@ namespace acre {
                 // @TODO: Exceptions
                 return false;
             }
-            return _methods[name_](args_, result_string_, result_code_);
+            // An exception must never leave the extension, it would take the game down with it
+            try {
+                return _methods[name_](args_, result_string_, result_code_);
+            } catch (const std::exception & e) {
+                LOG(ERROR) << "Exception in [" << name_ << "]: " << e.what();
+            } catch (...) {
+                LOG(ERROR) << "Unknown exception in [" << name_ << "]";
+            }
+            return false;
         }
 
         bool add(const std::string & name_, std::function<bool(arguments &, std::string &, std::int32_t &)> func_) {
@@ -126,6 +135,10 @@ namespace acre {
                 while (!empty) {
                     if (_ready) {
                         _messages_lock.lock();
+                        if (_messages.empty()) { // Cleared by a reset since the last check
+                            _messages_lock.unlock();
+                            break;
+                        }
                         dispatch_message _message = std::move(_messages.front());
                         _messages.pop();
                         _messages_lock.unlock();

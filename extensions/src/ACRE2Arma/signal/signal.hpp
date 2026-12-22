@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cctype>
 #include "shared.hpp"
 #include "controller.hpp"
 #include <sstream>
@@ -78,6 +79,33 @@ namespace acre {
 
             std::map<std::string, std::vector<signal_map_result>> _signal_map_areas;
 
+            static constexpr uint32_t signal_map_image_size = 4096u;
+            static constexpr size_t signal_map_max_id_length = 128u;
+
+            // The id is supplied by scripts and used as a file name, only allow plain names.
+            static bool _is_valid_map_id(const std::string &id_) {
+                return !id_.empty() && (id_.length() <= signal_map_max_id_length) && std::all_of(id_.begin(), id_.end(), [](const unsigned char c) {
+                    return (c < 0x80) && (std::isalnum(c) || (c == '_') || (c == '-'));
+                });
+            }
+
+            // Runs the converter directly, without a shell that would interpret the command line.
+            static void _convert_to_paa(const std::string &png_path_) {
+                static const char converter[] = "P:\\TexView2\\Pal2PacE.exe";
+                std::string command_line = "\"" + std::string(converter) + "\" \"" + png_path_ + "\"";
+
+                STARTUPINFOA startup_info = {};
+                startup_info.cb = sizeof(startup_info);
+                PROCESS_INFORMATION process_info = {};
+                if (!CreateProcessA(converter, &command_line[0], nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &startup_info, &process_info)) {
+                    LOG(ERROR) << "Failed to start " << converter << ", e=" << GetLastError();
+                    return;
+                }
+                WaitForSingleObject(process_info.hProcess, INFINITE);
+                CloseHandle(process_info.hThread);
+                CloseHandle(process_info.hProcess);
+            }
+
             float32_t _get_percentage(const float32_t s_, const float32_t min_, const float32_t max_) {
                 return (std::min)((std::max)(((s_ - min_) / (max_ - min_)), 0.0f), 1.0f);
             }
@@ -124,7 +152,13 @@ namespace acre {
             bool load(const arguments & args_, std::string & result) {
                 bool loaded = false;
                 LOG(INFO) << "Attempting to load map from PBO...";
-                acre::wrp::LandscapeResult map_load_result = acre::signal::map_loader::get().get_map(args_.as_string(0), _map, loaded);
+                acre::wrp::LandscapeResult map_load_result = acre::wrp::LandscapeResult::Failure;
+                try {
+                    map_load_result = acre::signal::map_loader::get().get_map(args_.as_string(0), _map, loaded);
+                } catch (const std::exception &e) {
+                    LOG(ERROR) << "Exception while loading map: " << e.what();
+                    _map = nullptr;
+                }
                 if (map_load_result > acre::wrp::LandscapeResult::Failure) { //Return 0 = OKAY, -1 RECOVERD, -2 FAILURE
                     LOG(INFO) << "Map Loaded, Error Status: " << static_cast<int32_t>(map_load_result);
                     if (!loaded) {
@@ -264,6 +298,10 @@ namespace acre {
             bool peaks(const arguments & args_, const std::string &result) {
                 (void) result;
 
+                if (!_map) {
+                    return true;
+                }
+
                 std::stringstream filename;
                 filename << "peaks" << ".sqf";
                 std::ofstream demo_file("userconfig\\debug_signal\\" + filename.str());
@@ -292,6 +330,11 @@ namespace acre {
                 _signal_map_progress = 0;
 
                 const std::string id = args_.as_string();
+                if (!_map || !_is_valid_map_id(id)) {
+                    LOG(ERROR) << "Signal map rejected, no map loaded or invalid id";
+                    result = "[]";
+                    return true;
+                }
                 const float32_t sample_size = (std::max)(std::floor(args_.as_float()), 1.0f);
 
                 float32_t x = args_.as_float();
@@ -343,8 +386,19 @@ namespace acre {
                     height = height - ((_map->cell_size()*_map->map_size()) - (start_y + height));
                 }
 
-                const uint32_t count_x = (int32_t)std::floor(width / sample_size);
-                const uint32_t count_y = (int32_t)std::floor(height / sample_size);
+                const float32_t samples_x = std::floor(width / sample_size);
+                const float32_t samples_y = std::floor(height / sample_size);
+                constexpr float64_t max_samples = static_cast<float64_t>(signal_map_image_size) * signal_map_image_size;
+
+                // Written so that NaN is rejected as well
+                if (!(samples_x >= 1.0f && samples_y >= 1.0f && (static_cast<float64_t>(samples_x) * samples_y) <= max_samples)) {
+                    LOG(ERROR) << "Signal map rejected, invalid area or sample size";
+                    result = "[]";
+                    return true;
+                }
+
+                const uint32_t count_x = static_cast<uint32_t>(samples_x);
+                const uint32_t count_y = static_cast<uint32_t>(samples_y);
 
                 _total_signal_map_steps = count_x * count_y;
 
@@ -395,7 +449,7 @@ namespace acre {
                 }
 
                 std::vector<uint8_t> png_data;
-                png_data.resize(4096 * 4096 * 4);
+                png_data.resize(static_cast<size_t>(signal_map_image_size) * signal_map_image_size * 4u);
                 std::fill(png_data.begin(), png_data.end(), 0);
                 int32_t c = 0;
                 std::vector<signal_map_result> total_results;
@@ -405,7 +459,7 @@ namespace acre {
                         for (uint32_t x = 0; x < count_x; ++x) {
                             const float32_t s = results.at(y_count * count_x + x).result.result_dbm;
                             const float32_t p = _get_percentage(s, lower_sensitivity, upper_sensitivity);
-                            draw_square(png_data, 4096, static_cast<uint32_t>(sample_size), x, y, static_cast<uint8_t>(255.0f * (1.0f - p)), static_cast<uint8_t>(255.0f * p), 0, static_cast<uint8_t>(225.0f * p));
+                            draw_square(png_data, signal_map_image_size, static_cast<uint32_t>(sample_size), x, y, static_cast<uint8_t>(255.0f * (1.0f - p)), static_cast<uint8_t>(255.0f * p), 0, static_cast<uint8_t>(225.0f * p));
                         }
                         y_count++;
                     }
@@ -415,30 +469,41 @@ namespace acre {
                 lodepng::State state;
                 state.encoder.auto_convert = false;
                 std::vector<unsigned char> png;
-                const uint32_t error = lodepng::encode(png, png_data, 4096u, 4096u, state);
+                const uint32_t error = lodepng::encode(png, png_data, signal_map_image_size, signal_map_image_size, state);
 
                 char path[FILENAME_MAX];
-                _getcwd(path, sizeof(path));
+                if (_getcwd(path, sizeof(path)) == nullptr) {
+                    result = "[]";
+                    return true;
+                }
                 std::string output_path = std::string(path);
                 output_path += "\\userconfig\\" + id + ".png";
                 //GetModuleFileName(NULL, path, len);
-                _signal_map_areas[id] = total_results;
-                if (!error) {
-                    lodepng::save_file(png, output_path.c_str());
+                {
+                    std::lock_guard<std::mutex> lock(_signal_lock);
+                    _signal_map_areas[id] = total_results;
                 }
-                std::string encode_path = "P:\\TexView2\\Pal2PacE.exe \"" + output_path + "\"";
-                system(encode_path.c_str());
+                if (!error && (lodepng_save_file(png.data(), png.size(), output_path.c_str()) == 0)) {
+                    _convert_to_paa(output_path);
+                }
                 result = "";
                 return true;
             }
 
             void draw_square(std::vector<uint8_t> &image_, const uint32_t image_size_, const uint32_t square_size_, const uint32_t x_, const uint32_t y_, const uint8_t r_, const uint8_t g_, const uint8_t b_, const  uint8_t a_) {
-                for (uint32_t y = y_*square_size_; y < y_*square_size_+square_size_; ++y) {
-                    for (uint32_t x = x_*square_size_; x < x_*square_size_+square_size_; ++x) {
-                        image_[4 * image_size_ * ((image_size_ - 1) - y) + 4 * x + 0] = r_;
-                        image_[4 * image_size_ * ((image_size_ - 1) - y) + 4 * x + 1] = g_;
-                        image_[4 * image_size_ * ((image_size_ - 1) - y) + 4 * x + 2] = b_;
-                        image_[4 * image_size_ * ((image_size_ - 1) - y) + 4 * x + 3] = a_;
+                // The image has a fixed size, clip anything that does not fit
+                const uint64_t x_begin = static_cast<uint64_t>(x_) * square_size_;
+                const uint64_t y_begin = static_cast<uint64_t>(y_) * square_size_;
+                const uint64_t x_end = (std::min)(x_begin + square_size_, static_cast<uint64_t>(image_size_));
+                const uint64_t y_end = (std::min)(y_begin + square_size_, static_cast<uint64_t>(image_size_));
+
+                for (uint64_t y = y_begin; y < y_end; ++y) {
+                    for (uint64_t x = x_begin; x < x_end; ++x) {
+                        const size_t offset = static_cast<size_t>(4u * (image_size_ * ((image_size_ - 1u) - y) + x));
+                        image_[offset + 0] = r_;
+                        image_[offset + 1] = g_;
+                        image_[offset + 2] = b_;
+                        image_[offset + 3] = a_;
                     }
                 }
             }
@@ -491,10 +556,13 @@ namespace acre {
                 const uint32_t y_size = args_.as_uint32();
 
                 result_ = "[]";
-                if (_signal_map_areas.find(id) != _signal_map_areas.end()) {
-                    auto result_set = _signal_map_areas[id];
-                    if (result_set.size() > 0) {
-                        auto result = result_set[y * x_size + x];
+                std::lock_guard<std::mutex> lock(_signal_lock);
+                const auto area = _signal_map_areas.find(id);
+                if (area != _signal_map_areas.end()) {
+                    const std::vector<signal_map_result> &result_set = area->second;
+                    const uint64_t index = static_cast<uint64_t>(y) * x_size + x;
+                    if ((x < x_size) && (index < result_set.size())) {
+                        const signal_map_result &result = result_set[static_cast<size_t>(index)];
                         std::stringstream ss;
                         ss.precision(16);
                         ss << "[";

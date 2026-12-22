@@ -5,6 +5,7 @@
 
 #include <string>
 #include <map>
+#include <mutex>
 
 #include "singleton.hpp"
 
@@ -18,6 +19,7 @@ namespace acre {
             bool get_antenna(std::string antenna_name_, antenna_p &antenna_);
         protected:
             std::map<std::string, antenna_p> _library;
+            std::mutex                       _library_lock; // Loaded from the game thread, read from the worker
         };
     }
 }

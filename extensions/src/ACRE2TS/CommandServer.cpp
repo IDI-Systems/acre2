@@ -23,6 +23,10 @@ acre::Result CCommandServer::shutdown(void) {
 
 
 acre::Result CCommandServer::sendMessage(IMessage *msg){
+    if (msg == nullptr) {
+        return acre::Result::error;
+    }
+
     LOCK(this);
     //LOG("Sending: %s", (const char *)msg->getData());
     ts3Functions.sendPluginCommand((unsigned __int64)ts3Functions.getCurrentServerConnectionHandlerID(),
@@ -43,7 +47,7 @@ acre::Result CCommandServer::handleMessage(unsigned char *data){
     //LOG("recv: [%s]", data);
     msg = new CTextMessage((char *)data, strlen((char *)data));
     if (CEngine::getInstance()->getRpcEngine() && (msg != nullptr)) {
-        CEngine::getInstance()->getRpcEngine()->runProcedure((IServer *)this, (IMessage *)msg);
+        CEngine::getInstance()->getRpcEngine()->runRemoteProcedure((IServer *)this, (IMessage *)msg);
     }
     return acre::Result::ok;
 }
