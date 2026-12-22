@@ -247,12 +247,22 @@ jobs:
         name: 'ACRE2 v${{ needs.build.outputs.VERSION }}'
         tag_name: v${{ needs.build.outputs.VERSION }}
         target_commitish: ${{ github.sha }}
+    - name: Upload to Steam (ACRE2 Dev Builds)  # Keep Dev Builds on the latest build, never behind the release
+      uses: arma-actions/workshop-upload@v1
+      with:
+        appId: '107410'
+        itemId: '774084145'  # Dev Builds
+        contentPath: '@acre2'
+        changelog: 'Version ${{ needs.build.outputs.VERSION }} (Release) - See changelog on GitHub: https://github.com/IDI-Systems/acre2/releases'
+      env:
+        STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+        STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
     - name: Slack Notification
       uses: rtCamp/action-slack-notify@v2
       env:
         SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
         SLACK_USERNAME: Publisher
         SLACK_ICON_EMOJI: ":package:"
-        SLACK_MESSAGE: 'Release uploaded and published! Go to ${{ steps.github_release.outputs.url }} to finalize release notes and publish on GitHub.'
+        SLACK_MESSAGE: 'Release uploaded and published (also to Dev Builds on Steam)! Go to ${{ steps.github_release.outputs.url }} to finalize release notes and publish on GitHub.'
         SLACK_TITLE: Release Status
         MSG_MINIMAL: actions url
