@@ -30,7 +30,7 @@
 params [["_units", [], [[]]], ["_mode", GVAR(zeusTags), [0]]];
 
 // babel not in use, or tags off
-if (EGVAR(sys_core,languages) isEqualTo [] || {_mode == ZEUS_TAGS_OFF}) exitWith {[]};
+if (EGVAR(sys_core,languages) isEqualTo [] || _mode isEqualTo ZEUS_TAGS_OFF) exitWith {[]};
 
 private _cameraPos = AGLToASL (positionCameraToWorld [0, 0, 0]);
 ([] call FUNC(getIconScale)) params ["_scaleW", "_scaleH", "_scaleOffset"];
@@ -43,13 +43,13 @@ private _icons = [];
     private _unit = _x;
     if (!alive _unit || {isObjectHidden _unit} || {_unit isKindOf "VirtualMan_F"}) then {continue};
     private _languageId = _unit getVariable [QGVAR(languageId), LANGUAGE_NONE];
-    if (_languageId == LANGUAGE_NONE) then {continue};
+    if (_languageId isEqualTo LANGUAGE_NONE) then {continue};
 
     private _pos = _unit modelToWorldVisualWorld (_unit selectionPosition ["pilot", "Memory"]);
 
     // current language first; zoomed out only that one, the rows of players close together would run into each other
     private _row = [_languageId];
-    if (_mode == ZEUS_TAGS_ALL && {_pos vectorDistance _cameraPos <= ZEUS_ALL_RANGE}) then {
+    if (_mode isEqualTo ZEUS_TAGS_ALL && {_pos vectorDistance _cameraPos <= ZEUS_ALL_RANGE}) then {
         _row append ((_unit getVariable [QGVAR(knownLanguages), []]) - [_languageId]);
     };
     private _stack = 0;
@@ -74,7 +74,7 @@ private _icons = [];
 
     {
         // current language highlighted: light plate, dark text - the others the other way round
-        private _isCurrent = _forEachIndex == 0;
+        private _isCurrent = _forEachIndex isEqualTo 0;
         private _color = +([GVAR(colorContrast), GVAR(colorBase)] select _isCurrent);
         _color set [3, (_color param [3, 1]) * _alpha];
         private _textColor = +([GVAR(colorBase), GVAR(colorContrast)] select _isCurrent);

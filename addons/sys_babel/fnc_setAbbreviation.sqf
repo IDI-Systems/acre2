@@ -19,7 +19,7 @@
 
 params [["_languageKey", "", [""]], ["_abbreviation", "", [""]]];
 
-if (_languageKey isEqualTo "" || {_abbreviation isEqualTo ""}) exitWith {false};
+if (_languageKey isEqualTo "" || _abbreviation isEqualTo "") exitWith {false};
 
 GVAR(abbreviations) set [toLower _languageKey, _abbreviation];
 GVAR(abbreviationCache) = createHashMap;

@@ -43,7 +43,7 @@
 #define ZEUS_TAGS_ALL           2
 
 // unconscious unit (ACE and vanilla): its player is unaware of what goes on, its voice is muted
-#define IS_UNCONSCIOUS(unit)    (lifeState (unit) == "INCAPACITATED")
+#define IS_UNCONSCIOUS(unit)    (lifeState (unit) isEqualTo "INCAPACITATED")
 // Zeus view, tag by distance to the camera in metres: hidden beyond the range, fading out over its second half;
 // ZEUS_SIZE up to ZEUS_SIZE_DISTANCE, then smaller, but never below the share ZEUS_SIZE_MIN of it
 #define ZEUS_RANGE              600

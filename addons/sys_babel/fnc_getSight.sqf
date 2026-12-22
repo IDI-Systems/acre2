@@ -35,7 +35,7 @@ if (_isFresh || {_now >= _nextCheck}) then {
 
     _inSight = (lineIntersectsSurfaces [_cameraPos, eyePos _unit, vehicle _player, vehicle _unit, true, 10]) findIf {
         _x params ["", "", "_object", "_parent"];
-        !(_object in _ignore) && {!(_parent in _ignore)} && {!(_object isKindOf "CAManBase")} && {!(_parent isKindOf "CAManBase")}
+        !(_object in _ignore) && !(_parent in _ignore) && {!(_object isKindOf "CAManBase")} && {!(_parent isKindOf "CAManBase")}
     } == -1;
     _nextCheck = _now + SIGHT_INTERVAL;
 };

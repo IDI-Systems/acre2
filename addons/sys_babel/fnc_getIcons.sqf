@@ -40,8 +40,8 @@ if (!_inZeus && {IS_UNCONSCIOUS(acre_player)}) exitWith {[]};
 
 private _baseRange   = [GVAR(range), GVAR(zeusRange)] select _inZeus;
 private _lineOfSight = [GVAR(lineOfSight), !GVAR(zeusThroughWalls)] select _inZeus;
-private _showOwn     = _inZeus && {GVAR(zeusOwnLanguage)};
-private _nameAll     = _inZeus || {GVAR(showUnknownName)};
+private _showOwn     = _inZeus && GVAR(zeusOwnLanguage);
+private _nameAll     = _inZeus || GVAR(showUnknownName);
 
 private _ownLanguage    = [] call EFUNC(sys_core,getSpeakingLanguageId);
 private _knownLanguages = ACRE_SPOKEN_LANGUAGES;
@@ -60,7 +60,7 @@ private _icons = [];
 {
     private _unit = _x;
     private _languageId = _unit getVariable [QEGVAR(sys_core,languageId), 0];
-    if (_languageId == _ownLanguage && {!_showOwn}) then {continue};
+    if (_languageId == _ownLanguage && !_showOwn) then {continue};
 
     // makes no sound
     if (IS_UNCONSCIOUS(_unit) || {_unit getVariable [QEGVAR(sys_core,isDisabled), false]}) then {continue};

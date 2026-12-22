@@ -25,6 +25,6 @@ params [
     ["_abbreviation", "", [""]]
 ];
 
-if (_languageKey isEqualTo "" || {_abbreviation isEqualTo ""}) exitWith {false};
+if (_languageKey isEqualTo "" || _abbreviation isEqualTo "") exitWith {false};
 
 [_languageKey, _abbreviation] call EFUNC(sys_babel,setAbbreviation)

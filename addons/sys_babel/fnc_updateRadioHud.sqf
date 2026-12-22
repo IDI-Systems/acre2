@@ -26,7 +26,7 @@
  */
 
 // nobody transmits and no line is left to hide
-if (GVAR(radioTransmissions) isEqualTo [] && {GVAR(radioHudState) isEqualTo []}) exitWith {0};
+if (GVAR(radioTransmissions) isEqualTo [] && GVAR(radioHudState) isEqualTo []) exitWith {0};
 
 // drop transmissions that ended (after the linger time), whose stop event never came or whose unit is gone
 GVAR(radioTransmissions) = GVAR(radioTransmissions) select {
@@ -39,7 +39,7 @@ private _lines = [];
 // unconscious: unaware of who is talking - unless looking through the Zeus camera
 private _isUnaware = IS_UNCONSCIOUS(acre_player) && {isNull findDisplay ZEUS_DISPLAY};
 
-if (GVAR(radioHud) && {!_isUnaware} && {shownHUD param [0, true]} && {EGVAR(sys_core,languages) isNotEqualTo []}) then {
+if (GVAR(radioHud) && !_isUnaware && shownHUD param [0, true] && EGVAR(sys_core,languages) isNotEqualTo []) then {
     private _ownLanguage    = [] call EFUNC(sys_core,getSpeakingLanguageId);
     private _knownLanguages = ACRE_SPOKEN_LANGUAGES;
     private _pttRadios      = [] call EFUNC(api,getMultiPushToTalkAssignment);
@@ -47,13 +47,13 @@ if (GVAR(radioHud) && {!_isUnaware} && {shownHUD param [0, true]} && {EGVAR(sys_
     {
         _x params ["_unit", "", "_receivers"];
         private _languageId = _unit getVariable [QEGVAR(sys_core,languageId), 0];
-        if (_languageId == _ownLanguage) then {continue};
+        if (_languageId isEqualTo _ownLanguage) then {continue};
 
         // makes no sound
         if (IS_UNCONSCIOUS(_unit) || {_unit getVariable [QEGVAR(sys_core,isDisabled), false]}) then {continue};
 
         private _isKnown = _languageId in _knownLanguages;
-        private _bubbleText = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || {GVAR(showUnknownName)});
+        private _bubbleText = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || GVAR(showUnknownName));
 
         {
             if (count _lines >= RADIO_HUD_MAX) then {break};
@@ -65,7 +65,7 @@ if (GVAR(radioHud) && {!_isUnaware} && {shownHUD param [0, true]} && {EGVAR(sys_
             // shortened - "Block 1 - Channel 16" -> "B1 - CH16", PRC-148 "G01 - <channel label>", PRC-152/117F "03 - <channel name>",
             // PRC-77 "Frequency: 45.00 MHz" -> "45.00 MHz"; "CH3" without a description
             private _description = [_x, "getChannelDescription"] call EFUNC(sys_data,dataEvent);
-            private _channelText = if (isNil "_description" || {!(_description isEqualType "")} || {_description isEqualTo ""}) then {
+            private _channelText = if (isNil "_description" || !(_description isEqualType "") || _description isEqualTo "") then {
                 format ["CH%1", [_x] call EFUNC(api,getRadioChannel)]
             } else {
                 {
@@ -100,7 +100,7 @@ if (isNull _display) exitWith {0};
 
 // new colors or a new display redraw the lines too
 private _look = [_display, GVAR(colorBase), GVAR(colorContrast)];
-if (_lines isEqualTo GVAR(radioHudState) && {_look isEqualTo GVAR(radioHudLook)}) exitWith {count _lines};
+if (_lines isEqualTo GVAR(radioHudState) && _look isEqualTo GVAR(radioHudLook)) exitWith {count _lines};
 GVAR(radioHudState) = _lines;
 GVAR(radioHudLook)  = _look;
 

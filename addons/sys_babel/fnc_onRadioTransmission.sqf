@@ -26,7 +26,7 @@ if (isNull _unit) exitWith {};
 
 // own radios that receive the transmission
 private _receivers = [];
-if (_radioId != "" && {[_radioId] call EFUNC(sys_data,isRadioInitialized)}) then {
+if (_radioId isNotEqualTo "" && {[_radioId] call EFUNC(sys_data,isRadioInitialized)}) then {
     private _ownRadios = ([] call EFUNC(sys_data,getPlayerRadioList)) select {[_x] call EFUNC(sys_data,isRadioInitialized)};
     if (_ownRadios isEqualTo []) exitWith {};
     private _found = [[_radioId], _ownRadios, false] call EFUNC(sys_modes,checkAvailability);
@@ -37,7 +37,7 @@ if (_radioId != "" && {[_radioId] call EFUNC(sys_data,isRadioInitialized)}) then
 // until: the stop event sets the linger time, the timeout only matters if that event never comes
 private _index = GVAR(radioTransmissions) findIf {(_x select 0) isEqualTo _unit};
 private _entry = [_unit, _radioId, _receivers, CBA_missionTime + SPEAKING_TIMEOUT];
-if (_index == -1) then {
+if (_index isEqualTo -1) then {
     GVAR(radioTransmissions) pushBack _entry;
 } else {
     GVAR(radioTransmissions) set [_index, _entry];

@@ -36,10 +36,10 @@ if (_hasLanguages) then {
 private _isNewUnit = _unit isNotEqualTo (missionNamespace getVariable [QGVAR(publishedUnit), objNull]);
 GVAR(publishedUnit) = _unit;
 
-if (_languageId != (_unit getVariable [QGVAR(languageId), LANGUAGE_NONE]) || {_isNewUnit && {_languageId != LANGUAGE_NONE}}) then {
+if (_languageId != (_unit getVariable [QGVAR(languageId), LANGUAGE_NONE]) || _isNewUnit && _languageId isNotEqualTo LANGUAGE_NONE) then {
     _unit setVariable [QGVAR(languageId), _languageId, true];
 };
 
-if (_known isNotEqualTo (_unit getVariable [QGVAR(knownLanguages), []]) || {_isNewUnit && {_known isNotEqualTo []}}) then {
+if (_known isNotEqualTo (_unit getVariable [QGVAR(knownLanguages), []]) || _isNewUnit && _known isNotEqualTo []) then {
     _unit setVariable [QGVAR(knownLanguages), _known, true];
 };
