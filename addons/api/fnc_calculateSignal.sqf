@@ -35,7 +35,7 @@ params [
     ["_model", -1, [0]]
 ];
 
-if (_frequency <= 0 || {_power <= 0} || _callback isEqualTo {}) exitWith {
+if (_frequency <= 0 || _power <= 0 || _callback isEqualTo {}) exitWith {
     WARNING_1("Invalid frequency, power or callback: %1",_this);
     false
 };
