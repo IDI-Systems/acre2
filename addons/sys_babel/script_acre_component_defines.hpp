@@ -51,6 +51,8 @@
 // Zeus view: display of the Zeus interface, and the value published while the mission has no Babel languages
 #define ZEUS_DISPLAY            312
 #define LANGUAGE_NONE           -1
+// type of a text field, see ctrlType
+#define CTRL_TYPE_EDIT          2
 // Zeus tags setting: never, while the key is held, always
 #define ZEUS_TAGS_OFF           0
 #define ZEUS_TAGS_KEY           1

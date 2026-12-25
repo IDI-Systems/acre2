@@ -52,7 +52,10 @@ GVAR(zeusTagsKey) = -1;
     QGVAR(showZeusTags),
     [LLSTRING(showZeusTags_displayName), LLSTRING(showZeusTags_description)],
     {
-        if (isNull findDisplay ZEUS_DISPLAY) exitWith {false};
+        private _display = findDisplay ZEUS_DISPLAY;
+        if (isNull _display) exitWith {false};
+        // typing in the search box (the game keeps this variable for it) or another text field: the letter belongs there
+        if (missionNamespace getVariable ["RscDisplayCurator_search", false] || {ctrlType focusedCtrl _display == CTRL_TYPE_EDIT}) exitWith {false};
         GVAR(zeusTagsKey) = count allDisplays;
         true
     },
