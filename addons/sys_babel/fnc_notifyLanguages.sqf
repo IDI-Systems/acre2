@@ -5,8 +5,8 @@
  * or, heard for the first time, in another language than the one the player currently speaks - not every time they talk.
  * Runs all the time instead of on the start event only, so it also notices speakers who switch the language
  * mid-sentence or come into range while talking. No line of sight needed.
- * Range by the speaker's voice volume, side setting and Zeus work as for the speech bubbles, see FUNC(getIcons):
- * with the Zeus interface open it has a mode and range of its own, and counts every side and language.
+ * Range by the speaker's voice volume, side setting and Zeus work as for the icons above the heads, see FUNC(getIcons):
+ * with the Zeus interface open it has a setting and range of its own, and counts every side and language.
  * Nothing while the player is unconscious (except in the Zeus interface), and nothing for unconscious or muted speakers.
  *
  * Arguments:
@@ -24,8 +24,8 @@
 if (GVAR(speakers) isEqualTo [] || {EGVAR(sys_core,languages) isEqualTo []}) exitWith {[]};
 
 private _inZeus = !isNull findDisplay ZEUS_DISPLAY;
-private _mode = [GVAR(speakerMode), GVAR(zeusMode)] select _inZeus;
-if (!(_mode in [SPEAKER_NOTIFICATION, SPEAKER_BOTH]) || !_inZeus && IS_UNCONSCIOUS(acre_player)) exitWith {[]};
+private _hud = [GVAR(speakerHud), GVAR(zeusHud)] select _inZeus;
+if (_hud isNotEqualTo HUD_NOTIFICATION || !_inZeus && IS_UNCONSCIOUS(acre_player)) exitWith {[]};
 
 private _baseRange = [GVAR(range), GVAR(zeusRange)] select _inZeus;
 

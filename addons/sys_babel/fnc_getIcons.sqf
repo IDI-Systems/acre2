@@ -1,9 +1,15 @@
 #include "script_component.hpp"
 /*
  * Author: Zorn
- * Works out the speech bubbles to draw this frame: one for every unit in the speaker list that speaks
- * a language other than the one the player currently speaks, is in range and on screen.
- * Fainter or hidden while something blocks the view of the speaker (setting: opacity behind walls).
+ * Works out the icons above the heads to draw this frame: one for every unit in the speaker list that speaks
+ * a language other than the one the player currently speaks, is in range and on screen. None if the style is "off".
+ * Styles, a setting for normal play and one for the Zeus interface:
+ * - speech bubble,
+ * - plain text: outlined, without a bubble,
+ * - marker: outlined text above a small arrow. For a speaker off screen the engine draws an arrow and the text at the
+ *   edge of the screen, except in the Zeus interface.
+ * Fainter or hidden while something blocks the view of the speaker (setting: opacity behind walls). That is checked from
+ * the camera to the head whatever the viewing direction, so an arrow at the edge looks the same as the marker would.
  * - Known language: the language abbreviation.
  * - Unknown language: "?" (or the abbreviation, if the setting allows it).
  * The speaker's voice volume (published by every client with FUNC(publishVoiceScale)) sets:
@@ -36,6 +42,8 @@
 if (EGVAR(sys_core,languages) isEqualTo []) exitWith {[]};
 
 private _inZeus = !isNull findDisplay ZEUS_DISPLAY;
+private _style  = [GVAR(speakerIcon), GVAR(zeusIcon)] select _inZeus;
+if (_style isEqualTo STYLE_OFF) exitWith {[]};
 
 // unconscious: unaware of who is talking - unless looking through the Zeus camera
 if (!_inZeus && {IS_UNCONSCIOUS(acre_player)}) exitWith {[]};
@@ -52,11 +60,25 @@ private _cameraPos      = positionCameraToWorld [0, 0, 0];
 private _cameraPosASL   = AGLToASL _cameraPos;
 ([] call FUNC(getIconScale)) params ["_scaleW", "_scaleH", "_scaleOffset"];
 
-// [bubble, text] colors - index 0: unknown language, 1: known language
-private _colors = [
+// look of the style; colors: [icon, text] - index 0: unknown language, 1: known language
+private _texture   = ICON_BUBBLE;
+private _textScale = 1;
+private _shadow    = 0;
+private _colors    = [
     [GVAR(colorContrast), GVAR(colorBase)],
     [GVAR(colorBase),     GVAR(colorContrast)]
 ];
+if (_style isNotEqualTo STYLE_BUBBLE) then {
+    _shadow = 2; // outline
+    _colors = [
+        [GVAR(colorUnknown), GVAR(colorUnknown)],
+        [GVAR(colorBase),    GVAR(colorBase)]
+    ];
+    _texture   = ["", ICON_MARKER] select (_style isEqualTo STYLE_MARKER);
+    _textScale = [ICON_TEXT_SCALE_TEXT, ICON_TEXT_SCALE_MARKER] select (_style isEqualTo STYLE_MARKER);
+};
+// arrows for speakers off screen
+private _sideArrows = !_inZeus && {_style isEqualTo STYLE_MARKER};
 
 private _icons = [];
 
@@ -81,7 +103,7 @@ private _icons = [];
 
     private _distance = _pos vectorDistance _cameraPos;
     if (_distance > _range) then {continue};
-    if (worldToScreen _pos isEqualTo []) then {continue};
+    if (!_sideArrows && {worldToScreen _pos isEqualTo []}) then {continue};
 
     private _sight = 1;
     if (_wallOpacity < 1) then {
@@ -107,9 +129,9 @@ private _icons = [];
     private _isKnown = _languageId in _knownLanguages;
     private _text  = ["?", [_languageId] call FUNC(getAbbreviation)] select (_isKnown || _nameAll);
 
-    (_colors select _isKnown) params ["_bubbleColor", "_textColor"];
+    (_colors select _isKnown) params ["_iconColor", "_textColor"];
 
-    private _color = +_bubbleColor;
+    private _color = +_iconColor;
     _color set [3, (_color param [3, 1]) * _alpha];
 
     _textColor = +_textColor;
@@ -117,18 +139,18 @@ private _icons = [];
 
     // the index keeps sort from comparing the arguments
     _icons pushBack [_distance, _forEachIndex, [
-        ICON_BUBBLE,
+        _texture,
         [_color, _textColor],
         _pos,
         _size * _scaleW,
         _size * _scaleH,
         0,
         _text,
-        0,
-        GVAR(textSize) * _size,
+        _shadow,
+        GVAR(textSize) * _size * _textScale,
         ICON_TEXT_FONT,
         "center",
-        false,
+        _sideArrows,
         0,
         GVAR(textOffsetY) * _size * _scaleOffset
     ]];

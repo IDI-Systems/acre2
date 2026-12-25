@@ -1,12 +1,25 @@
 [
-    QGVAR(speakerMode),
+    QGVAR(speakerIcon),
     "LIST",
-    [LSTRING(speakerMode_displayName), LSTRING(speakerMode_description)],
+    [LSTRING(speakerIcon_displayName), LSTRING(speakerIcon_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
     [
-        [SPEAKER_OFF, SPEAKER_NOTIFICATION, SPEAKER_BUBBLE, SPEAKER_BOTH],
-        [LSTRING(speakerMode_off), LSTRING(speakerMode_notification), LSTRING(speakerMode_bubble), LSTRING(speakerMode_both)],
-        SPEAKER_BUBBLE // default
+        [STYLE_OFF, STYLE_BUBBLE, STYLE_TEXT, STYLE_MARKER],
+        [LSTRING(speakerIcon_off), LSTRING(speakerIcon_bubble), LSTRING(speakerIcon_text), LSTRING(speakerIcon_marker)],
+        STYLE_BUBBLE // default
+    ],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(speakerHud),
+    "LIST",
+    [LSTRING(speakerHud_displayName), LSTRING(speakerHud_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
+    [
+        [HUD_OFF, HUD_NOTIFICATION],
+        [LSTRING(speakerHud_off), LSTRING(speakerHud_notification)],
+        HUD_OFF // default
     ],
     false
 ] call CBA_fnc_addSetting;
@@ -115,14 +128,36 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(zeusMode),
+    QGVAR(colorUnknown),
+    "COLOR",
+    [LSTRING(colorUnknown_displayName), LSTRING(colorUnknown_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
+    COLOR_UNKNOWN,
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusIcon),
     "LIST",
-    [LSTRING(zeusMode_displayName), LSTRING(zeusMode_description)],
+    [LSTRING(zeusIcon_displayName), LSTRING(zeusIcon_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
     [
-        [SPEAKER_OFF, SPEAKER_NOTIFICATION, SPEAKER_BUBBLE, SPEAKER_BOTH],
-        [LSTRING(speakerMode_off), LSTRING(speakerMode_notification), LSTRING(speakerMode_bubble), LSTRING(speakerMode_both)],
-        SPEAKER_BUBBLE // default
+        [STYLE_OFF, STYLE_BUBBLE, STYLE_TEXT, STYLE_MARKER],
+        [LSTRING(speakerIcon_off), LSTRING(speakerIcon_bubble), LSTRING(speakerIcon_text), LSTRING(speakerIcon_marker)],
+        STYLE_BUBBLE // default
+    ],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusHud),
+    "LIST",
+    [LSTRING(zeusHud_displayName), LSTRING(zeusHud_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
+    [
+        [HUD_OFF, HUD_NOTIFICATION],
+        [LSTRING(speakerHud_off), LSTRING(speakerHud_notification)],
+        HUD_OFF // default
     ],
     false
 ] call CBA_fnc_addSetting;

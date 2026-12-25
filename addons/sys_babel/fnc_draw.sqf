@@ -1,8 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: Zorn
- * Draw3D handler: draws the Zeus tags (FUNC(drawZeus)) first, so the speech bubbles come out on top of them,
- * then drops units that stopped speaking from the speaker list and draws the speech bubbles above the others,
+ * Draw3D handler: draws the Zeus tags (FUNC(drawZeus)) first, so the speakers' icons come out on top of them,
+ * then drops units that stopped speaking from the speaker list and draws the icons above the others,
  * see FUNC(getIcons). showHUD false hides them by itself - the engine does that for drawIcon3D.
  *
  * Arguments:
@@ -26,9 +26,5 @@ private _now = CBA_missionTime;
 GVAR(speakers) = GVAR(speakers) select {
     alive _x && {(_x getVariable [QGVAR(speakingUntil), 0]) > _now}
 };
-
-// the Zeus interface has a setting of its own
-private _mode = [GVAR(zeusMode), GVAR(speakerMode)] select isNull findDisplay ZEUS_DISPLAY;
-if (!(_mode in [SPEAKER_BUBBLE, SPEAKER_BOTH])) exitWith {};
 
 {drawIcon3D (_x select 2)} forEach (call FUNC(getIcons));

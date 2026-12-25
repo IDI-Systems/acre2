@@ -20,7 +20,7 @@ The following code snippet, will take care of unit side switching. It can be use
 
 ## Abbreviations
 
-The speech bubbles, the radio line and the Zeus view show the first three letters of the language ID, in upper case. To use something else, set an abbreviation on all clients after adding the language:
+The speech bubbles (or text and markers) above speakers, the radio line and the Zeus view show the first three letters of the language ID, in upper case. To use something else, set an abbreviation on all clients after adding the language:
 
 ```C++
 ["pashtu", "Pashtu"] call acre_api_fnc_babelAddLanguageType;
@@ -31,10 +31,11 @@ The notification for nearby speakers shows the display name of the language inst
 
 ## Visual feedback on a server
 
-CBA settings decide how players see the language of nearby speakers; a server or mission can force them. By default they include enemies within voice range: the speech bubbles also show through walls (fainter), and the notification shows the speaker's name. For adversarial play you may want to limit that:
+CBA settings decide how players see the language of nearby speakers; a server or mission can force them. By default they include enemies within voice range: what is above the head also shows through walls (fainter), the marker style points at speakers who are not on the screen, and the notification shows the speaker's name. For adversarial play you may want to limit that:
 
 ```C++
-force acre_sys_babel_speakerMode = 2; // 0: off, 1: notification, 2: speech bubble, 3: both
-force acre_sys_babel_wallOpacity = 0; // speech bubble behind walls, 0: hidden to 1: no difference
+force acre_sys_babel_speakerIcon = 1; // above the head, 0: off, 1: speech bubble, 2: plain text, 3: marker with arrow
+force acre_sys_babel_speakerHud = 0; // on the HUD, 0: off, 1: notification
+force acre_sys_babel_wallOpacity = 0; // above the head behind walls, 0: hidden to 1: no difference; also for the arrows of the marker
 force acre_sys_babel_speakerSides = 1; // speakers of 0: own side, 1: allied sides (getFriend, usually includes civilians), 2: everyone
 ```

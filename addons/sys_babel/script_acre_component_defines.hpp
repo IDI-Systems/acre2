@@ -15,10 +15,14 @@
 #define SPEAKING_TIMEOUT        120
 
 // nearby speakers settings, normal and in the Zeus interface: how the language of a nearby speaker is shown
-#define SPEAKER_OFF             0
-#define SPEAKER_NOTIFICATION    1
-#define SPEAKER_BUBBLE          2
-#define SPEAKER_BOTH            3
+// - above the speaker's head, see FUNC(getIcons)
+#define STYLE_OFF               0
+#define STYLE_BUBBLE            1
+#define STYLE_TEXT              2
+#define STYLE_MARKER            3
+// - on the HUD
+#define HUD_OFF                 0
+#define HUD_NOTIFICATION        1
 // sides whose speakers are shown, and the getFriend value from which on the engine sees a side as friendly
 #define SIDES_OWN               0
 #define SIDES_ALLIED            1
@@ -40,6 +44,9 @@
 // With the falloff above, a shout looks as big as a normal voice at about three quarters of the distance
 #define ICON_SIZE_WHISPER       0.6
 #define ICON_SIZE_SHOUT         1.25
+// text size without a bubble around it, compared to the text in the bubble
+#define ICON_TEXT_SCALE_TEXT    1.6
+#define ICON_TEXT_SCALE_MARKER  1.15
 
 // the game's default vertical field of view (fovTop in the player's profile), the icon layout is made for it
 #define FOV_DEFAULT             0.75
@@ -84,8 +91,12 @@
 // contrast: unknown bubble, text on the known bubble, unlit ear. Fully opaque - the opacity setting sets the transparency
 #define COLOR_SAND_LIGHT        [0.965, 0.875, 0.549, 1]
 #define COLOR_SAND_DARK         [0.235, 0.212, 0.114, 1]
+// unknown language without a bubble: the dark color can't be read there
+#define COLOR_UNKNOWN           [0.91, 0.91, 0.894, 1]
 
 #define ICON_BUBBLE             QPATHTOF(data\bubble_ca.paa)
+// marker: arrow down with a dark outline, below the text
+#define ICON_MARKER             QPATHTOF(data\marker_ca.paa)
 // Zeus tag: plate without a tail, the text fits it with the same size and offset as in the speech bubble
 #define ICON_ZEUS_TAG           QPATHTOF(data\tag_ca.paa)
 // radio HUD headset: whole headset, halves with a soft edge for the ear the radio plays on
