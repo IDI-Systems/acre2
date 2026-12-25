@@ -15,7 +15,9 @@ When a mission uses Babel, ACRE2 shows who speaks which language:
     - *Speech bubble* (default)
     - *Plain text*: only the outlined text, covers the least.
     - *Marker with arrow*: the text above a small arrow. If the speaker is not on your screen, an arrow at its edge points to them.
-  - *On the HUD* (off by default): the *notification* at the bottom right names the language and the speaker. It appears when you hear someone in another language than the last time, or for the first time in another language than the one you currently speak, not every time they talk. You don't have to see them. By default it is only shown for languages you understand; a setting adds the others.
+  - *On the HUD* (off by default):
+    - *Notification* at the bottom right: names the language and the speaker. It appears when you hear someone in another language than the last time, or for the first time in another language than the one you currently speak, not every time they talk. You don't have to see them. By default it is only shown for languages you understand; a setting adds the others.
+    - *Subtitles with direction* at the bottom centre: one line for each of up to four speakers, for as long as they speak. It names the language, or "Unknown", says if they whisper or shout, and its arrow points in their rough direction: up is ahead of you, down is behind you. The nearest speaker is at the bottom. You can move the lines in the game's layout editor.
 
   By default this includes every speaker within voice range, also enemies. A setting limits it to your own side, or to allied sides: your own and every side it is friendly to, which usually includes civilians.
 - **Radio line:** when one of your radios receives a transmission in another language, a line on the left side of the screen shows the radio, the language, the ear, the channel and the push-to-talk key.

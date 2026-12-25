@@ -6,7 +6,7 @@
     [
         [STYLE_OFF, STYLE_BUBBLE, STYLE_TEXT, STYLE_MARKER],
         [LSTRING(speakerIcon_off), LSTRING(speakerIcon_bubble), LSTRING(speakerIcon_text), LSTRING(speakerIcon_marker)],
-        STYLE_BUBBLE // default
+        STYLE_DEFAULT // default
     ],
     false
 ] call CBA_fnc_addSetting;
@@ -17,8 +17,8 @@
     [LSTRING(speakerHud_displayName), LSTRING(speakerHud_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
     [
-        [HUD_OFF, HUD_NOTIFICATION],
-        [LSTRING(speakerHud_off), LSTRING(speakerHud_notification)],
+        [HUD_OFF, HUD_NOTIFICATION, HUD_SUBTITLES],
+        [LSTRING(speakerHud_off), LSTRING(speakerHud_notification), LSTRING(speakerHud_subtitles)],
         HUD_OFF // default
     ],
     false
@@ -144,7 +144,7 @@
     [
         [STYLE_OFF, STYLE_BUBBLE, STYLE_TEXT, STYLE_MARKER],
         [LSTRING(speakerIcon_off), LSTRING(speakerIcon_bubble), LSTRING(speakerIcon_text), LSTRING(speakerIcon_marker)],
-        STYLE_BUBBLE // default
+        STYLE_DEFAULT // default
     ],
     false
 ] call CBA_fnc_addSetting;
@@ -155,8 +155,8 @@
     [LSTRING(zeusHud_displayName), LSTRING(zeusHud_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
     [
-        [HUD_OFF, HUD_NOTIFICATION],
-        [LSTRING(speakerHud_off), LSTRING(speakerHud_notification)],
+        [HUD_OFF, HUD_NOTIFICATION, HUD_SUBTITLES],
+        [LSTRING(speakerHud_off), LSTRING(speakerHud_notification), LSTRING(speakerHud_subtitles)],
         HUD_OFF // default
     ],
     false

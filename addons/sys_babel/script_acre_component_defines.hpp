@@ -20,9 +20,11 @@
 #define STYLE_BUBBLE            1
 #define STYLE_TEXT              2
 #define STYLE_MARKER            3
+#define STYLE_DEFAULT           STYLE_BUBBLE
 // - on the HUD
 #define HUD_OFF                 0
 #define HUD_NOTIFICATION        1
+#define HUD_SUBTITLES           2
 // sides whose speakers are shown, and the getFriend value from which on the engine sees a side as friendly
 #define SIDES_OWN               0
 #define SIDES_ALLIED            1
@@ -31,6 +33,31 @@
 // notification: seconds on screen, most at once (ACRE's list has room for 5)
 #define NOTIFICATION_TIME       2
 #define NOTIFICATIONS_MAX       3
+
+// subtitles: most lines at once, voice curve scale below which it is a whisper and above which it is a shout
+#define SUBTITLES_MAX           4
+#define SUBTITLE_WHISPER        0.35
+#define SUBTITLE_SHOUT          1.05
+// lowest opacity behind a wall, unless it is hidden there
+#define SUBTITLE_WALL_MIN       0.45
+// two lines swap when the upper speaker is this many times nearer, for this long in seconds
+#define SUBTITLE_SWAP_FACTOR    1.25
+#define SUBTITLE_SWAP_TIME      2
+// arrow: steps in degrees, and how far beyond the border of a step a speaker has to be for the next one
+#define SUBTITLE_STEP           45
+#define SUBTITLE_HYSTERESIS     8
+// cell of the game's interface grid
+#define GRID_W                  (((safeZoneW / safeZoneH) min 1.2) / 40)
+#define GRID_H                  ((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)
+// layout in grid rows and columns: height of a line; the box in the layout editor, just above the line of the game's
+// title text; how much higher in aircraft. The lines stay below this share of the screen height
+#define SUBTITLE_LINE           1.5
+#define SUBTITLES_DEFAULT_W     (8 * GRID_W)
+#define SUBTITLES_DEFAULT_H     (6 * GRID_H)
+#define SUBTITLES_DEFAULT_X     (safeZoneX + safeZoneW / 2 - 4 * GRID_W)
+#define SUBTITLES_DEFAULT_Y     (safeZoneY + safeZoneH - 14.6 * GRID_H)
+#define SUBTITLES_AIRCRAFT      3.4
+#define SUBTITLES_TOP           0.55
 
 // icon opacity with distance: full up to this share of the range, then down to 0 at its edge
 #define ICON_FADE_START         0.25
@@ -97,6 +124,8 @@
 #define ICON_BUBBLE             QPATHTOF(data\bubble_ca.paa)
 // marker: arrow down with a dark outline, below the text
 #define ICON_MARKER             QPATHTOF(data\marker_ca.paa)
+// subtitles: arrow, pointing up
+#define ICON_ARROW              QPATHTOF(data\arrow_ca.paa)
 // Zeus tag: plate without a tail, the text fits it with the same size and offset as in the speech bubble
 #define ICON_ZEUS_TAG           QPATHTOF(data\tag_ca.paa)
 // radio HUD headset: whole headset, halves with a soft edge for the ear the radio plays on

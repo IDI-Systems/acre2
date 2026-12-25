@@ -20,6 +20,13 @@ addMissionEventHandler ["Draw3D", {call FUNC(draw)}];
 GVAR(notificationIndex) = 0;
 [{call FUNC(notifyLanguages)}, 0.25] call CBA_fnc_addPerFrameHandler;
 
+// subtitles: speakers with a line, from the bottom up, and two of them that may be about to swap [[lower, upper], since]
+GVAR(subtitleUnits) = [];
+GVAR(subtitleSwap)  = [];
+GVAR(subtitleState) = [];
+GVAR(subtitleLook)  = [];
+[{call FUNC(updateSubtitles)}, 0.1] call CBA_fnc_addPerFrameHandler;
+
 // radio HUD: own radios receiving a transmission in another language, one line each, left side of the screen
 // [unit, transmitting radio, receiving own radios, until]
 GVAR(radioTransmissions) = [];
