@@ -56,8 +56,7 @@ private _nameAll     = _inZeus || GVAR(showUnknownName);
 
 private _ownLanguage    = [] call EFUNC(sys_core,getSpeakingLanguageId);
 private _knownLanguages = ACRE_SPOKEN_LANGUAGES;
-private _cameraPos      = positionCameraToWorld [0, 0, 0];
-private _cameraPosASL   = AGLToASL _cameraPos;
+private _cameraPosASL   = AGLToASL positionCameraToWorld [0, 0, 0];
 ([] call FUNC(getIconScale)) params ["_scaleW", "_scaleH", "_scaleOffset"];
 
 // look of the style; colors: [icon, text] - index 0: unknown language, 1: known language
@@ -101,7 +100,8 @@ private _icons = [];
     // range at the speaker's voice volume - normal volume = range setting
     private _range = _baseRange * _voiceScale / VOICE_SCALE_NORMAL;
 
-    private _distance = _pos vectorDistance _cameraPos;
+    // above sea level: heights above the ground differ on a slope
+    private _distance = (AGLToASL _pos) vectorDistance _cameraPosASL;
     if (_distance > _range) then {continue};
     if (!_sideArrows && {worldToScreen _pos isEqualTo []}) then {continue};
 
