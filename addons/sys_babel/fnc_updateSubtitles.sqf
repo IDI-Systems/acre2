@@ -95,8 +95,9 @@ private _arrowW = _plateH * _gridW / _gridH; // square on the screen
 
     _arrowCtrl ctrlSetPosition [_posX, _y, _arrowW, _plateH];
     _arrowCtrl ctrlSetTextColor _color;
-    _arrowCtrl ctrlSetAngle [_direction * SUBTITLE_STEP, 0.5, 0.5];
     _arrowCtrl ctrlCommit 0;
+    // after the commit: turned at the size the control has now, a new one still has another and the arrow gets distorted
+    _arrowCtrl ctrlSetAngle [_direction * SUBTITLE_STEP, 0.5, 0.5];
 
     _textCtrl ctrlSetText _text;
     _textCtrl ctrlSetFontHeight _gridH;
