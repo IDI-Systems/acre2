@@ -1,4 +1,5 @@
 #include "script_component.hpp"
+#include "\a3\editor_f\data\scripts\dikCodes.h"
 
 if (!hasInterface) exitWith {};
 
@@ -42,11 +43,23 @@ GVAR(radioHudLineSize)   = 1;
 [{call FUNC(publishLanguage)}, PUBLISH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 // the tags are drawn by FUNC(draw), before the speech bubbles
 
-// next to ACRE's own Zeus keys, no key by default
+// open displays when the key was last reported as held, -1 while it is not - see FUNC(isZeusTagsShown)
+GVAR(zeusTagsKey) = -1;
+// next to ACRE's own Zeus keys. Fires again and again while held, so it recovers by itself from a release that was missed.
+// Default key I: not used in the Zeus interface by the game, ACE, ACRE or Zeus Enhanced
 [
     format ["ACRE2 %1", localize "str_a3_cfghints_curator_curator_displayname"],
-    QGVAR(cycleZeusTags),
-    [LLSTRING(cycleZeusTags_displayName), LLSTRING(cycleZeusTags_description)],
-    {call FUNC(cycleZeusTags)},
-    {}
+    QGVAR(showZeusTags),
+    [LLSTRING(showZeusTags_displayName), LLSTRING(showZeusTags_description)],
+    {
+        if (isNull findDisplay ZEUS_DISPLAY) exitWith {false};
+        GVAR(zeusTagsKey) = count allDisplays;
+        true
+    },
+    {
+        GVAR(zeusTagsKey) = -1;
+        false
+    },
+    [DIK_I, [false, false, false]],
+    true
 ] call CBA_fnc_addKeybind;

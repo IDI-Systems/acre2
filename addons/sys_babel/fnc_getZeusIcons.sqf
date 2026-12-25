@@ -2,10 +2,10 @@
 /*
  * Author: Zorn
  * Works out the language tags of the Zeus view, beside each given unit (published by every client with
- * FUNC(publishLanguage)), by the Zeus tags setting:
+ * FUNC(publishLanguage)):
  * - all languages: a row of tags, the current language first and highlighted, then the others the unit knows;
  *   beyond ZEUS_ALL_RANGE from the camera only the current language,
- * - current language: only the highlighted tag of the current language.
+ * - not all languages: only the highlighted tag of the current language.
  * - A plate beside the head, without a tail - the speech bubble above the head means the unit is talking.
  * - Crew of one vehicle: one row per set of languages, stacked, as the seats are too close together for one each.
  * - Left out: units without a published language, dead or hidden ones, virtual ones (Zeus and headless client slots)
@@ -13,7 +13,7 @@
  *
  * Arguments:
  * 0: Units <ARRAY>
- * 1: Mode, ZEUS_TAGS_* <NUMBER> (default: Zeus tags setting)
+ * 1: All languages <BOOL> (default: the setting for it)
  *
  * Return Value:
  * Icons, far to near <ARRAY>
@@ -27,10 +27,10 @@
  * Public: No
  */
 
-params [["_units", [], [[]]], ["_mode", GVAR(zeusTags), [0]]];
+params [["_units", [], [[]]], ["_all", GVAR(zeusTagsAll), [true]]];
 
-// babel not in use, or tags off
-if (EGVAR(sys_core,languages) isEqualTo [] || _mode isEqualTo ZEUS_TAGS_OFF) exitWith {[]};
+// babel not in use
+if (EGVAR(sys_core,languages) isEqualTo []) exitWith {[]};
 
 private _cameraPos = AGLToASL (positionCameraToWorld [0, 0, 0]);
 ([] call FUNC(getIconScale)) params ["_scaleW", "_scaleH", "_scaleOffset"];
@@ -49,7 +49,7 @@ private _icons = [];
 
     // current language first; zoomed out only that one, the rows of players close together would run into each other
     private _row = [_languageId];
-    if (_mode isEqualTo ZEUS_TAGS_ALL && {_pos vectorDistance _cameraPos <= ZEUS_ALL_RANGE}) then {
+    if (_all && {_pos vectorDistance _cameraPos <= ZEUS_ALL_RANGE}) then {
         _row append ((_unit getVariable [QGVAR(knownLanguages), []]) - [_languageId]);
     };
     private _stack = 0;

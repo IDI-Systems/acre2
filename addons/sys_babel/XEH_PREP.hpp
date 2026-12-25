@@ -1,4 +1,3 @@
-PREP(cycleZeusTags);
 PREP(draw);
 PREP(drawZeus);
 PREP(getAbbreviation);
@@ -6,6 +5,8 @@ PREP(getIconScale);
 PREP(getIcons);
 PREP(getSight);
 PREP(getZeusIcons);
+PREP(isSideIncluded);
+PREP(isZeusTagsShown);
 PREP(notifyLanguages);
 PREP(onRadioTransmission);
 PREP(onRemoteStartedSpeaking);

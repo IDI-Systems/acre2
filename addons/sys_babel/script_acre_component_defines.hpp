@@ -14,15 +14,17 @@
 // a speaker whose stop event never arrives (connection lost mid-sentence) is dropped after this time, in seconds
 #define SPEAKING_TIMEOUT        120
 
-// nearby speakers setting: how the language of a nearby speaker is shown
+// nearby speakers settings, normal and in the Zeus interface: how the language of a nearby speaker is shown
 #define SPEAKER_OFF             0
 #define SPEAKER_NOTIFICATION    1
 #define SPEAKER_BUBBLE          2
 #define SPEAKER_BOTH            3
-// notification: speakers it is shown for, seconds on screen, most at once (ACRE's list has room for 5)
-#define NOTIFY_EVERYONE         0
-#define NOTIFY_SIDE             1
-#define NOTIFY_GROUP            2
+// sides whose speakers are shown, and the getFriend value from which on the engine sees a side as friendly
+#define SIDES_OWN               0
+#define SIDES_ALLIED            1
+#define SIDES_EVERYONE          2
+#define SIDE_FRIENDLY           0.6
+// notification: seconds on screen, most at once (ACRE's list has room for 5)
 #define NOTIFICATION_TIME       2
 #define NOTIFICATIONS_MAX       3
 
@@ -49,10 +51,10 @@
 // Zeus view: display of the Zeus interface, and the value published while the mission has no Babel languages
 #define ZEUS_DISPLAY            312
 #define LANGUAGE_NONE           -1
-// Zeus tags setting: every language a player knows (the current one highlighted), the current one only, none
+// Zeus tags setting: never, while the key is held, always
 #define ZEUS_TAGS_OFF           0
-#define ZEUS_TAGS_CURRENT       1
-#define ZEUS_TAGS_ALL           2
+#define ZEUS_TAGS_KEY           1
+#define ZEUS_TAGS_ALWAYS        2
 
 // unconscious unit (ACE and vanilla): its player is unaware of what goes on, its voice is muted
 #define IS_UNCONSCIOUS(unit)    (lifeState (unit) isEqualTo "INCAPACITATED")
@@ -64,7 +66,7 @@
 #define ZEUS_SIZE_MIN           0.5
 #define ZEUS_TAG_SIZE(distance) (ZEUS_SIZE * (sqrt (ZEUS_SIZE_DISTANCE / ((distance) max ZEUS_SIZE_DISTANCE)) max ZEUS_SIZE_MIN))
 #define ZEUS_OPACITY            0.9
-// all languages mode: the full row only up to this distance, beyond it only the current language
+// all languages: the full row only up to this distance, beyond it only the current language
 #define ZEUS_ALL_RANGE          60
 // shift on the screen, in UI units per size unit: tag to the right of the head, the player's next language to the right
 // of it, next row of the same vehicle below

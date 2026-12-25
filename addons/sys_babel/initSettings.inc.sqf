@@ -21,14 +21,14 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(notifyFor),
+    QGVAR(speakerSides),
     "LIST",
-    [LSTRING(notifyFor_displayName), LSTRING(notifyFor_description)],
+    [LSTRING(speakerSides_displayName), LSTRING(speakerSides_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
     [
-        [NOTIFY_EVERYONE, NOTIFY_SIDE, NOTIFY_GROUP],
-        [LSTRING(notifyFor_everyone), LSTRING(notifyFor_side), LSTRING(notifyFor_group)],
-        NOTIFY_EVERYONE // default
+        [SIDES_OWN, SIDES_ALLIED, SIDES_EVERYONE],
+        [LSTRING(speakerSides_own), LSTRING(speakerSides_allied), LSTRING(speakerSides_everyone)],
+        SIDES_EVERYONE // default
     ],
     false
 ] call CBA_fnc_addSetting;
@@ -115,14 +115,14 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(zeusTags),
+    QGVAR(zeusMode),
     "LIST",
-    [LSTRING(zeusTags_displayName), LSTRING(zeusTags_description)],
+    [LSTRING(zeusMode_displayName), LSTRING(zeusMode_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
     [
-        [ZEUS_TAGS_ALL, ZEUS_TAGS_CURRENT, ZEUS_TAGS_OFF],
-        [LSTRING(zeusTags_all), LSTRING(zeusTags_current), LSTRING(zeusTags_off)],
-        0
+        [SPEAKER_OFF, SPEAKER_NOTIFICATION, SPEAKER_BUBBLE, SPEAKER_BOTH],
+        [LSTRING(speakerMode_off), LSTRING(speakerMode_notification), LSTRING(speakerMode_bubble), LSTRING(speakerMode_both)],
+        SPEAKER_BUBBLE // default
     ],
     false
 ] call CBA_fnc_addSetting;
@@ -151,5 +151,27 @@
     [LSTRING(zeusOwnLanguage_displayName), LSTRING(zeusOwnLanguage_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
     false,
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusTags),
+    "LIST",
+    [LSTRING(zeusTags_displayName), LSTRING(zeusTags_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
+    [
+        [ZEUS_TAGS_OFF, ZEUS_TAGS_KEY, ZEUS_TAGS_ALWAYS],
+        [LSTRING(zeusTags_off), LSTRING(zeusTags_key), LSTRING(zeusTags_always)],
+        ZEUS_TAGS_KEY // default
+    ],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(zeusTagsAll),
+    "CHECKBOX",
+    [LSTRING(zeusTagsAll_displayName), LSTRING(zeusTagsAll_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categoryZeus)],
+    true,
     false
 ] call CBA_fnc_addSetting;

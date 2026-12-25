@@ -10,10 +10,11 @@
  * - the range: whisper short, shout long - the icon gets more transparent towards it,
  * - the icon size at the same distance: whisper small, shout big.
  * The icon also gets smaller with the distance in metres, whatever the range.
+ * Only for speakers of the sides in the side setting, see FUNC(isSideIncluded).
  * No icons while the player is unconscious, and none above an unconscious or muted speaker (ACE mutes through ACRE).
  * With the Zeus interface open (seen from the Zeus camera, also while the own unit is unconscious):
  * - range from the Zeus range setting, walls hide the icon or don't count (setting), icon at least as big as a Zeus tag,
- * - every language named, also those the own unit doesn't know,
+ * - speakers of every side, every language named, also those the own unit doesn't know,
  * - speakers of the own current language too, if the setting allows it.
  *
  * Arguments:
@@ -63,6 +64,9 @@ private _icons = [];
     private _unit = _x;
     private _languageId = _unit getVariable [QEGVAR(sys_core,languageId), 0];
     if (_languageId == _ownLanguage && !_showOwn) then {continue};
+
+    // sides the player wants to see - Zeus sees all
+    if (!_inZeus && {!([_unit] call FUNC(isSideIncluded))}) then {continue};
 
     // makes no sound
     if (IS_UNCONSCIOUS(_unit) || {_unit getVariable [QEGVAR(sys_core,isDisabled), false]}) then {continue};
