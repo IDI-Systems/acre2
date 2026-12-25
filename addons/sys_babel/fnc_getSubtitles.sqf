@@ -47,6 +47,9 @@ private _nameAll     = _inZeus || GVAR(showUnknownName);
 private _ownLanguage = [] call EFUNC(sys_core,getSpeakingLanguageId);
 private _cameraPos   = AGLToASL positionCameraToWorld [0, 0, 0];
 
+// directions are from the head, where the player hears from: in third person the camera is behind it
+private _listenerPos = [eyePos acre_player, _cameraPos] select (_inZeus || ACRE_IS_SPECTATOR);
+
 // everyone who can be heard, first the one who started first, and next to it their distance
 private _heard     = [];
 private _distances = [];
@@ -79,10 +82,11 @@ if (count _waiting > _free) then {
 _order append _waiting;
 GVAR(subtitleUnits) = _order;
 
-// where the camera looks, on the map. Straight down (Zeus): the top of the screen counts as ahead
+// where the camera looks, on the map. Straight down (Zeus): the top of the screen counts as ahead, straight up the bottom
 private _ahead = (AGLToASL positionCameraToWorld [0, 0, 1]) vectorDiff _cameraPos;
 if (vectorMagnitude [_ahead select 0, _ahead select 1, 0] < 0.1) then {
-    _ahead = (AGLToASL positionCameraToWorld [0, 1, 0]) vectorDiff _cameraPos;
+    private _up = (AGLToASL positionCameraToWorld [0, 1, 0]) vectorDiff _cameraPos;
+    _ahead = _up vectorMultiply ([1, -1] select (_ahead select 2 > 0));
 };
 private _heading = (_ahead select 0) atan2 (_ahead select 1);
 
@@ -100,7 +104,7 @@ _order apply {
     if (_voiceScale > SUBTITLE_SHOUT) then {_text = format [LLSTRING(subtitle_shout), _text]};
 
     // the last direction stays until the speaker is clearly in the next one, so the arrow doesn't jump at the border
-    private _offset = eyePos _unit vectorDiff _cameraPos;
+    private _offset = eyePos _unit vectorDiff _listenerPos;
     private _bearing = ((_offset select 0) atan2 (_offset select 1)) - _heading; // -360 to 360
     private _direction = _unit getVariable [QGVAR(subtitleDirection), -1];
     private _deviation = abs (((_bearing - _direction * SUBTITLE_STEP + 900) % 360) - 180);
