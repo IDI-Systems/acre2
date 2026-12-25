@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: Zorn
- * How visible a speaker is, for the line of sight setting: 1 in sight, 0 behind something, in between while fading.
+ * How visible a speaker is, for the opacity behind walls: 1 in sight, 0 behind something, in between while fading.
  * Casts a line from the camera to the speaker's eyes, like ACE's nametags, but only every SIGHT_INTERVAL seconds
  * per speaker. The result is kept on the unit and fades over SIGHT_FADE_TIME, so icons don't blink at corners.
  * People don't block the view, and neither do the vehicles the player and the speaker sit in.

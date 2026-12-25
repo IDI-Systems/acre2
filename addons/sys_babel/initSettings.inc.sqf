@@ -28,7 +28,7 @@
     [
         [NOTIFY_EVERYONE, NOTIFY_SIDE, NOTIFY_GROUP],
         [LSTRING(notifyFor_everyone), LSTRING(notifyFor_side), LSTRING(notifyFor_group)],
-        1
+        NOTIFY_EVERYONE // default
     ],
     false
 ] call CBA_fnc_addSetting;
@@ -43,11 +43,11 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(lineOfSight),
-    "CHECKBOX",
-    [LSTRING(lineOfSight_displayName), LSTRING(lineOfSight_description)],
+    QGVAR(wallOpacity),
+    "SLIDER",
+    [LSTRING(wallOpacity_displayName), LSTRING(wallOpacity_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
-    true,
+    [0, 1, 0.35, 0, true],
     false
 ] call CBA_fnc_addSetting;
 

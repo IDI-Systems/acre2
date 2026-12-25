@@ -57,17 +57,9 @@
             <English>Speech bubble: size</English>
             <German>Sprechblase: Größe</German>
         </Key>
-        <Key ID="STR_ACRE_sys_babel_lineOfSight_description">
-            <English>Only shows the speech bubble while you can see the speaker: not through walls, vehicles or terrain. Other people standing in between do not hide it.</English>
-            <German>Zeigt die Sprechblase nur, solange du den Sprecher sehen kannst: nicht durch Wände, Fahrzeuge oder Gelände. Andere Personen dazwischen verdecken sie nicht.</German>
-        </Key>
-        <Key ID="STR_ACRE_sys_babel_lineOfSight_displayName">
-            <English>Speech bubble: line of sight</English>
-            <German>Sprechblase: Sichtlinie</German>
-        </Key>
         <Key ID="STR_ACRE_sys_babel_notifyFor_description">
-            <English>Whose language you get a notification for. It names the speaker.</English>
-            <German>Bei wessen Sprache du eine Benachrichtigung bekommst. Sie nennt den Namen des Sprechers.</German>
+            <English>Whose language you get a notification for. It names the speaker, with Everyone also those of the other side.</English>
+            <German>Bei wessen Sprache du eine Benachrichtigung bekommst. Sie nennt den Namen des Sprechers, bei Alle auch von Sprechern der anderen Seite.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_notifyFor_displayName">
             <English>Notification: for whom</English>
@@ -152,6 +144,14 @@
         <Key ID="STR_ACRE_sys_babel_speakerMode_off">
             <English>Off</English>
             <German>Aus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_wallOpacity_description">
+            <English>How visible the speech bubble stays while a wall, a vehicle or terrain is between you and the speaker. 0% = hidden, 100% = no difference. Other people standing in between make no difference.</English>
+            <German>Wie sichtbar die Sprechblase bleibt, solange eine Wand, ein Fahrzeug oder Gelände zwischen dir und dem Sprecher ist. 0 % = ausgeblendet, 100 % = kein Unterschied. Andere Personen dazwischen machen keinen Unterschied.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_wallOpacity_displayName">
+            <English>Speech bubble: opacity behind walls</English>
+            <German>Sprechblase: Deckkraft hinter Wänden</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_zeusOwnLanguage_description">
             <English>With the Zeus interface open, also shows speech bubbles above players who speak the language you currently speak, so you see everyone who is talking.</English>

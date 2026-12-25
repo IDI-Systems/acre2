@@ -31,8 +31,10 @@ The notification for nearby speakers shows the display name of the language inst
 
 ## Visual feedback on a server
 
-How players see the language of nearby speakers is a CBA setting, which a server or mission can force, for example to turn it off:
+CBA settings decide how players see the language of nearby speakers; a server or mission can force them. By default the speech bubbles also show through walls (fainter), and the notification names speakers of the other side too. For adversarial play you may want to limit that:
 
 ```C++
-force acre_sys_babel_speakerMode = 0; // 0: off, 1: notification, 2: speech bubble, 3: both
+force acre_sys_babel_speakerMode = 2; // 0: off, 1: notification, 2: speech bubble, 3: both
+force acre_sys_babel_wallOpacity = 0; // speech bubble behind walls, 0: hidden to 1: no difference
+force acre_sys_babel_notifyFor = 1; // notification for 0: everyone, 1: same side, 2: same group
 ```

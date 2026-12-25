@@ -2,7 +2,8 @@
 /*
  * Author: Zorn
  * Works out the speech bubbles to draw this frame: one for every unit in the speaker list that speaks
- * a language other than the one the player currently speaks, is in range, on screen and (setting) in sight.
+ * a language other than the one the player currently speaks, is in range and on screen.
+ * Fainter or hidden while something blocks the view of the speaker (setting: opacity behind walls).
  * - Known language: the language abbreviation.
  * - Unknown language: "?" (or the abbreviation, if the setting allows it).
  * The speaker's voice volume (published by every client with FUNC(publishVoiceScale)) sets:
@@ -11,7 +12,7 @@
  * The icon also gets smaller with the distance in metres, whatever the range.
  * No icons while the player is unconscious, and none above an unconscious or muted speaker (ACE mutes through ACRE).
  * With the Zeus interface open (seen from the Zeus camera, also while the own unit is unconscious):
- * - range from the Zeus range setting, line of sight only if walls don't count (setting), icon at least as big as a Zeus tag,
+ * - range from the Zeus range setting, walls hide the icon or don't count (setting), icon at least as big as a Zeus tag,
  * - every language named, also those the own unit doesn't know,
  * - speakers of the own current language too, if the setting allows it.
  *
@@ -39,7 +40,8 @@ private _inZeus = !isNull findDisplay ZEUS_DISPLAY;
 if (!_inZeus && {IS_UNCONSCIOUS(acre_player)}) exitWith {[]};
 
 private _baseRange   = [GVAR(range), GVAR(zeusRange)] select _inZeus;
-private _lineOfSight = [GVAR(lineOfSight), !GVAR(zeusThroughWalls)] select _inZeus;
+// share of the opacity left behind a wall: 0 hides the icon, 1 makes no difference
+private _wallOpacity = [GVAR(wallOpacity), [0, 1] select GVAR(zeusThroughWalls)] select _inZeus;
 private _showOwn     = _inZeus && GVAR(zeusOwnLanguage);
 private _nameAll     = _inZeus || GVAR(showUnknownName);
 
@@ -77,7 +79,10 @@ private _icons = [];
     if (_distance > _range) then {continue};
     if (worldToScreen _pos isEqualTo []) then {continue};
 
-    private _sight = if (_lineOfSight) then {[_unit, _cameraPosASL] call FUNC(getSight)} else {1};
+    private _sight = 1;
+    if (_wallOpacity < 1) then {
+        _sight = linearConversion [0, 1, [_unit, _cameraPosASL] call FUNC(getSight), _wallOpacity, 1];
+    };
     if (_sight <= 0) then {continue};
 
     // 1 up to the fade start, then down to 0 at the range
