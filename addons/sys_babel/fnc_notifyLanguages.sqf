@@ -38,6 +38,9 @@ private _notified = [];
 {
     private _unit = _x;
 
+    // stopped speaking: FUNC(draw) cleans the list, but only while the 3D scene is drawn
+    if ((_unit getVariable [QGVAR(speakingUntil), 0]) <= CBA_missionTime) then {continue};
+
     // makes no sound
     if (!alive _unit || IS_UNCONSCIOUS(_unit) || {_unit getVariable [QEGVAR(sys_core,isDisabled), false]}) then {continue};
 
