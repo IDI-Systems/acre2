@@ -38,14 +38,9 @@
 #define SUBTITLES_MAX           4
 #define SUBTITLE_WHISPER        0.35
 #define SUBTITLE_SHOUT          1.05
-// lowest opacity behind a wall, unless it is hidden there
-#define SUBTITLE_WALL_MIN       0.45
-// two lines swap when the upper speaker is this many times nearer, for this long in seconds
-#define SUBTITLE_SWAP_FACTOR    1.25
-#define SUBTITLE_SWAP_TIME      2
 // arrow: steps in degrees, and how far beyond the border of a step a speaker has to be for the next one
 #define SUBTITLE_STEP           45
-#define SUBTITLE_HYSTERESIS     8
+#define SUBTITLE_HYSTERESIS     5
 // cell of the game's interface grid
 #define GRID_W                  (((safeZoneW / safeZoneH) min 1.2) / 40)
 #define GRID_H                  ((((safeZoneW / safeZoneH) min 1.2) / 1.2) / 25)

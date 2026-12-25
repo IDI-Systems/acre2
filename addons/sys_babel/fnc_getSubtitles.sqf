@@ -2,12 +2,13 @@
 /*
  * Author: Zorn
  * Works out the subtitle lines: one per nearby speaker in a language other than the one the player currently speaks,
- * with the rough direction to them. No distance and no height, and the direction only in steps of 45 degrees.
+ * with the rough direction to them: roughly where a voice comes from, but nothing to pinpoint it with. No distance and no
+ * height, the direction only in steps of 45 degrees, and nothing that tells who is nearer or in plain view.
  * Range by voice volume, side setting, unconscious and muted units and Zeus work as for the icons above the heads, see
  * FUNC(getIcons), but there is no fade with the distance and the speaker doesn't have to be on screen.
- * Fainter behind walls (setting), but never below SUBTITLE_WALL_MIN, or it couldn't be read. Hidden there at 0.
- * Order: nearest speaker at the bottom, sorted when someone starts or stops. While the same people talk, two lines only
- * swap once one speaker has been clearly nearer for a moment. A speaker who doesn't fit waits for a free line.
+ * Walls make no difference, except that the line is hidden behind them if the opacity there is set to 0.
+ * Order: who started first is at the bottom, new lines go on top. If there are too many speakers the nearest get the
+ * free lines, and a line that is up stays until its speaker stops.
  *
  * Arguments:
  * 0: Most lines at once <NUMBER> (default: SUBTITLES_MAX)
@@ -17,8 +18,7 @@
  * - 0: Text <STRING>
  * - 1: Language is known to the player <BOOL>
  * - 2: Direction in 45 degree steps, clockwise, 0 is ahead <NUMBER>
- * - 3: Opacity <NUMBER>
- * - 4: Speaker <OBJECT>
+ * - 3: Speaker <OBJECT>
  *
  * Example:
  * private _lines = [4] call acre_sys_babel_fnc_getSubtitles;
@@ -41,16 +41,15 @@ if (
 };
 
 private _baseRange   = [GVAR(range), GVAR(zeusRange)] select _inZeus;
-private _wallOpacity = [GVAR(wallOpacity), [0, 1] select GVAR(zeusThroughWalls)] select _inZeus;
+private _wallsHide   = [GVAR(wallOpacity) <= 0, !GVAR(zeusThroughWalls)] select _inZeus;
 private _showOwn     = _inZeus && GVAR(zeusOwnLanguage);
 private _nameAll     = _inZeus || GVAR(showUnknownName);
 private _ownLanguage = [] call EFUNC(sys_core,getSpeakingLanguageId);
 private _cameraPos   = AGLToASL positionCameraToWorld [0, 0, 0];
 
-// everyone who can be heard, and next to it their distance and the opacity of their line
+// everyone who can be heard, first the one who started first, and next to it their distance
 private _heard     = [];
 private _distances = [];
-private _opacities = [];
 {
     private _unit = _x;
     if (!alive _unit || {(_unit getVariable [QGVAR(speakingUntil), 0]) <= CBA_missionTime}) then {continue};
@@ -61,53 +60,23 @@ private _opacities = [];
     private _distance = eyePos _unit vectorDistance _cameraPos;
     if (_distance > _baseRange * (_unit getVariable [QGVAR(voiceScale), VOICE_SCALE_NORMAL]) / VOICE_SCALE_NORMAL) then {continue};
 
-    private _opacity = 1;
-    if (_wallOpacity < 1) then {
-        private _behindWall = [0, _wallOpacity max SUBTITLE_WALL_MIN] select (_wallOpacity > 0);
-        _opacity = linearConversion [0, 1, [_unit, _cameraPos] call FUNC(getSight), _behindWall, 1];
-    };
-    if (_opacity <= 0) then {continue};
+    if (_wallsHide && {([_unit, _cameraPos] call FUNC(getSight)) <= 0}) then {continue};
 
     _heard pushBack _unit;
     _distances pushBack _distance;
-    _opacities pushBack _opacity;
 } forEach GVAR(speakers);
 
-// who has a line: those who had one keep it, free lines go to the nearest of the others
+// who has a line keeps it, new ones go on top
 private _order   = (GVAR(subtitleUnits) select {_x in _heard}) select [0, _maxLines];
-private _waiting = (_heard - _order) apply {[_distances select (_heard find _x), _heard find _x]};
-_waiting sort true;
-private _new = (_waiting select [0, _maxLines - count _order]) apply {_heard select (_x select 1)};
-
-if (_new isNotEqualTo [] || {count _order != count GVAR(subtitleUnits)}) then {
-    private _sorted = (_order + _new) apply {[_distances select (_heard find _x), _heard find _x]};
-    _sorted sort true;
-    _order = _sorted apply {_heard select (_x select 1)};
-    GVAR(subtitleSwap) = [];
-} else {
-    // the same people: swap the first two neighbours in the wrong order, once that has lasted
-    private _index = -1;
-    for "_i" from 0 to (count _order - 2) do {
-        private _lower = _distances select (_heard find (_order select _i));
-        private _upper = _distances select (_heard find (_order select (_i + 1)));
-        if (_lower > _upper * SUBTITLE_SWAP_FACTOR) exitWith {_index = _i};
-    };
-    if (_index == -1) then {
-        GVAR(subtitleSwap) = [];
-    } else {
-        private _pair = _order select [_index, 2];
-        GVAR(subtitleSwap) params [["_swapPair", []], ["_since", 0]];
-        if (_swapPair isNotEqualTo _pair) then {
-            GVAR(subtitleSwap) = [_pair, diag_tickTime];
-        } else {
-            if (diag_tickTime - _since >= SUBTITLE_SWAP_TIME) then {
-                _order set [_index, _pair select 1];
-                _order set [_index + 1, _pair select 0];
-                GVAR(subtitleSwap) = [];
-            };
-        };
-    };
+private _waiting = _heard - _order;
+private _free    = _maxLines - count _order;
+if (count _waiting > _free) then {
+    private _nearest = _waiting apply {[_distances select (_heard find _x), _heard find _x]};
+    _nearest sort true;
+    _nearest = (_nearest select [0, _free]) apply {_heard select (_x select 1)};
+    _waiting = _waiting select {_x in _nearest};
 };
+_order append _waiting;
 GVAR(subtitleUnits) = _order;
 
 // where the camera looks, on the map. Straight down (Zeus): the top of the screen counts as ahead
@@ -140,5 +109,5 @@ _order apply {
         _unit setVariable [QGVAR(subtitleDirection), _direction];
     };
 
-    [_text, _isKnown, _direction, _opacities select (_heard find _unit), _unit]
+    [_text, _isKnown, _direction, _unit]
 }

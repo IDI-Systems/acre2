@@ -194,8 +194,8 @@
             <German>ACRE2 - Babel-Untertitel</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_wallOpacity_description">
-            <English>How visible the speech bubble, text, marker or subtitle stays while a wall, a vehicle or terrain is between you and the speaker. Also counts for the marker's arrows at the edge of the screen. 0% = hidden, 100% = no difference. Subtitles stay at 45% or more unless hidden, to be readable. Other people standing in between make no difference.</English>
-            <German>Wie sichtbar Sprechblase, Text, Markierung oder Untertitel bleiben, solange eine Wand, ein Fahrzeug oder Gelände zwischen dir und dem Sprecher ist. Gilt auch für die Pfeile der Markierung am Bildschirmrand. 0 % = ausgeblendet, 100 % = kein Unterschied. Untertitel bleiben bei mindestens 45 %, damit sie lesbar sind, sofern nicht ausgeblendet. Andere Personen dazwischen machen keinen Unterschied.</German>
+            <English>How visible the speech bubble, text or marker stays while a wall, a vehicle or terrain is between you and the speaker. Also counts for the marker's arrows at the edge of the screen. 0% = hidden, 100% = no difference. Subtitles don't fade, but 0% hides them there too. Other people standing in between make no difference.</English>
+            <German>Wie sichtbar Sprechblase, Text oder Markierung bleiben, solange eine Wand, ein Fahrzeug oder Gelände zwischen dir und dem Sprecher ist. Gilt auch für die Pfeile der Markierung am Bildschirmrand. 0 % = ausgeblendet, 100 % = kein Unterschied. Untertitel werden nicht blasser, aber bei 0 % dort auch ausgeblendet. Andere Personen dazwischen machen keinen Unterschied.</German>
         </Key>
         <Key ID="STR_ACRE_sys_babel_wallOpacity_displayName">
             <English>Opacity behind walls</English>

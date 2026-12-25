@@ -46,11 +46,7 @@ if (abs (_posY - _defaultY) < 0.01) then {
 private _lines = [];
 if (shownHUD param [0, true]) then {_lines = [_maxLines] call FUNC(getSubtitles)};
 
-// opacity in steps, so a line behind a wall isn't rewritten for differences no one sees
-private _shown = _lines apply {
-    _x params ["_text", "_isKnown", "_direction", "_opacity"];
-    [_text, _isKnown, _direction, (round (_opacity * 20)) / 20]
-};
+private _shown = _lines apply {_x select [0, 3]}; // without the speaker
 private _look = [_display, _posX, _bottom, _lineH, GVAR(colorBase), GVAR(colorUnknown)];
 if (_shown isEqualTo GVAR(subtitleState) && {_look isEqualTo GVAR(subtitleLook)}) exitWith {count _lines};
 GVAR(subtitleState) = _shown;
@@ -83,9 +79,8 @@ private _arrowW = _plateH * _gridW / _gridH; // square on the screen
     {_x ctrlShow _isVisible} forEach _x;
     if (!_isVisible) then {continue};
 
-    (_shown select _forEachIndex) params ["_text", "_isKnown", "_direction", "_opacity"];
-    private _color = +([GVAR(colorUnknown), GVAR(colorBase)] select _isKnown);
-    _color set [3, (_color param [3, 1]) * _opacity];
+    (_shown select _forEachIndex) params ["_text", "_isKnown", "_direction"];
+    private _color = [GVAR(colorUnknown), GVAR(colorBase)] select _isKnown;
     private _y = _bottom - (_forEachIndex + 1) * _lineH;
 
     _plateCtrl ctrlSetPosition [_posX, _y, _arrowW, _plateH];

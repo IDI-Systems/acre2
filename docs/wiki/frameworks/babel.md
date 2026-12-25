@@ -36,6 +36,6 @@ CBA settings decide how players see the language of nearby speakers; a server or
 ```C++
 force acre_sys_babel_speakerIcon = 1; // above the head, 0: off, 1: speech bubble, 2: plain text, 3: marker with arrow
 force acre_sys_babel_speakerHud = 0; // on the HUD, 0: off, 1: notification, 2: subtitles with direction
-force acre_sys_babel_wallOpacity = 0; // above the head and subtitles behind walls, 0: hidden to 1: no difference
+force acre_sys_babel_wallOpacity = 0; // above the head behind walls, 0: hidden to 1: no difference; subtitles are only hidden at 0
 force acre_sys_babel_speakerSides = 1; // speakers of 0: own side, 1: allied sides (getFriend, usually includes civilians), 2: everyone
 ```
