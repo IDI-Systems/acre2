@@ -4,7 +4,8 @@
  * Subtitles: draws the lines of FUNC(getSubtitles) at the bottom centre of the screen, over the Zeus interface too:
  *   <arrow in the rough direction of the speaker> <language> <(whisper) or (shout)>
  * The arrows stay in one column. Position: the game's layout editor. At the default position the lines move up in
- * aircraft, out of the way of the gauges, and there are only as many as don't reach the middle of the screen.
+ * aircraft, out of the way of the gauges, and above ACRE's volume bar where they would cover it, which depends on the
+ * interface size. There are only as many as don't reach the middle of the screen.
  * Hidden together with the game's HUD (showHUD false). Only rewrites the controls when something changes.
  *
  * Arguments:
@@ -40,11 +41,17 @@ private _bottom = _posY + SUBTITLES_DEFAULT_H;
 private _maxLines = SUBTITLES_MAX;
 if (abs (_posY - _defaultY) < 0.01) then {
     if ((vehicle acre_player) isKindOf "Air") then {_bottom = _bottom - SUBTITLES_AIRCRAFT * _gridH};
+    private _barY = VOLUME_BAR_Y;
+    if (_bottom > _barY && {_bottom - SUBTITLES_DEFAULT_H < _barY + VOLUME_BAR_H}) then {_bottom = _barY};
     _maxLines = floor ((_bottom - safeZoneY - SUBTITLES_TOP * safeZoneH) / _lineH) max 1 min SUBTITLES_MAX;
 };
 
 private _lines = [];
-if (shownHUD param [0, true]) then {_lines = [_maxLines] call FUNC(getSubtitles)};
+if (shownHUD param [0, true]) then {
+    _lines = [_maxLines] call FUNC(getSubtitles);
+} else {
+    GVAR(subtitleUnits) = []; // nobody has a line to keep
+};
 
 private _shown = _lines apply {_x select [0, 3]}; // without the speaker
 private _look = [_display, _posX, _bottom, _lineH, GVAR(colorBase), GVAR(colorUnknown)];

@@ -50,9 +50,12 @@
 #define SUBTITLES_DEFAULT_W     (8 * GRID_W)
 #define SUBTITLES_DEFAULT_H     (6 * GRID_H)
 #define SUBTITLES_DEFAULT_X     (safeZoneX + safeZoneW / 2 - 4 * GRID_W)
-#define SUBTITLES_DEFAULT_Y     (safeZoneY + safeZoneH - 14.6 * GRID_H)
-#define SUBTITLES_AIRCRAFT      3.4
-#define SUBTITLES_TOP           0.55
+#define SUBTITLES_DEFAULT_Y     (safeZoneY + safeZoneH - 14.2 * GRID_H)
+#define SUBTITLES_AIRCRAFT      3.8
+#define SUBTITLES_TOP           0.53
+// default place of the volume bar of sys_gui: row 20 of the centred grid
+#define VOLUME_BAR_Y            (safeZoneY + safeZoneH / 2 + 7.5 * GRID_H)
+#define VOLUME_BAR_H            (0.9 * GRID_H)
 
 // icon opacity with distance: full up to this share of the range, then down to 0 at its edge
 #define ICON_FADE_START         0.25
