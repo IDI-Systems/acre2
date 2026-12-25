@@ -15,6 +15,10 @@ GVAR(textOffsetY)   = -0.047;   // per icon size unit, negative = up - in UI uni
 
 addMissionEventHandler ["Draw3D", {call FUNC(draw)}];
 
+// notification when a nearby speaker is heard in another language than before
+GVAR(notificationIndex) = 0;
+[{call FUNC(notifyLanguages)}, 0.25] call CBA_fnc_addPerFrameHandler;
+
 // radio HUD: own radios receiving a transmission in another language, one line each, left side of the screen
 // [unit, transmitting radio, receiving own radios, until]
 GVAR(radioTransmissions) = [];

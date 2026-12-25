@@ -14,6 +14,18 @@
 // a speaker whose stop event never arrives (connection lost mid-sentence) is dropped after this time, in seconds
 #define SPEAKING_TIMEOUT        120
 
+// nearby speakers setting: how the language of a nearby speaker is shown
+#define SPEAKER_OFF             0
+#define SPEAKER_NOTIFICATION    1
+#define SPEAKER_BUBBLE          2
+#define SPEAKER_BOTH            3
+// notification: speakers it is shown for, seconds on screen, most at once (ACRE's list has room for 5)
+#define NOTIFY_EVERYONE         0
+#define NOTIFY_SIDE             1
+#define NOTIFY_GROUP            2
+#define NOTIFICATION_TIME       2
+#define NOTIFICATIONS_MAX       3
+
 // icon opacity with distance: full up to this share of the range, then down to 0 at its edge
 #define ICON_FADE_START         0.25
 // icon size with distance: full size up to this many metres, then (ICON_SIZE_DISTANCE / distance) ^ ICON_SIZE_FALLOFF,

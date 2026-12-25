@@ -6,9 +6,9 @@
  *   <radio picture> <speech bubble with the language> <headset: ear> <channel> <PTT key> <radio name (setting)>
  * The channel reads as the radio itself shows it (ACRE's channel description): PRC-343 "B1 - CH16" (block, channel),
  * PRC-148 "G01 - <channel label>", the PRC-77 (no channels) its frequency, "45.00 MHz".
- * The bubble looks like the speaker icon (known / unknown colors, abbreviation or "?").
+ * The bubble looks like the speech bubble (known / unknown colors, abbreviation or "?").
  * The speaker's name is not shown - ACRE does not tell who is on the radio either.
- * Independent of the speaker icons; hidden together with the game's HUD (showHUD false).
+ * Independent of the setting for nearby speakers; hidden together with the game's HUD (showHUD false).
  * No lines while the player is unconscious (except with the Zeus interface open), and none for an unconscious
  * or muted speaker.
  * Only rewrites the controls when the shown lines change.

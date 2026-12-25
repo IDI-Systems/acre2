@@ -27,6 +27,8 @@ GVAR(speakers) = GVAR(speakers) select {
     alive _x && {(_x getVariable [QGVAR(speakingUntil), 0]) > _now}
 };
 
-if (!GVAR(enabled)) exitWith {};
+// notification only: bubbles just for Zeus, where there are no notifications
+if (GVAR(speakerMode) isEqualTo SPEAKER_OFF) exitWith {};
+if (GVAR(speakerMode) isEqualTo SPEAKER_NOTIFICATION && {isNull findDisplay ZEUS_DISPLAY}) exitWith {};
 
 {drawIcon3D (_x select 2)} forEach (call FUNC(getIcons));

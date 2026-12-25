@@ -26,3 +26,13 @@ The speech bubbles, the radio line and the Zeus view show the first three letter
 ["pashtu", "Pashtu"] call acre_api_fnc_babelAddLanguageType;
 ["pashtu", "PS"] call acre_api_fnc_babelSetLanguageAbbreviation;
 ```
+
+The notification for nearby speakers shows the display name of the language instead ("Pashtu").
+
+## Visual feedback on a server
+
+How players see the language of nearby speakers is a CBA setting, which a server or mission can force, for example to turn it off:
+
+```C++
+force acre_sys_babel_speakerMode = 0; // 0: off, 1: notification, 2: speech bubble, 3: both
+```

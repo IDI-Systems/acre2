@@ -1,9 +1,13 @@
 [
-    QGVAR(enabled),
-    "CHECKBOX",
-    [LSTRING(enabled_displayName), LSTRING(enabled_description)],
+    QGVAR(speakerMode),
+    "LIST",
+    [LSTRING(speakerMode_displayName), LSTRING(speakerMode_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
-    true,
+    [
+        [SPEAKER_OFF, SPEAKER_NOTIFICATION, SPEAKER_BUBBLE, SPEAKER_BOTH],
+        [LSTRING(speakerMode_off), LSTRING(speakerMode_notification), LSTRING(speakerMode_bubble), LSTRING(speakerMode_both)],
+        SPEAKER_NOTIFICATION // default
+    ],
     false
 ] call CBA_fnc_addSetting;
 
@@ -13,6 +17,28 @@
     [LSTRING(range_displayName), LSTRING(range_description)],
     [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
     [5, 100, 30, 0],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(notifyFor),
+    "LIST",
+    [LSTRING(notifyFor_displayName), LSTRING(notifyFor_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
+    [
+        [NOTIFY_EVERYONE, NOTIFY_SIDE, NOTIFY_GROUP],
+        [LSTRING(notifyFor_everyone), LSTRING(notifyFor_side), LSTRING(notifyFor_group)],
+        1
+    ],
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(notifyUnknown),
+    "CHECKBOX",
+    [LSTRING(notifyUnknown_displayName), LSTRING(notifyUnknown_description)],
+    [ELSTRING(sys_core,CategoryUI), LSTRING(categorySpeaker)],
+    false,
     false
 ] call CBA_fnc_addSetting;
 

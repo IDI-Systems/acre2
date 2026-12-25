@@ -6,6 +6,7 @@ PREP(getIconScale);
 PREP(getIcons);
 PREP(getSight);
 PREP(getZeusIcons);
+PREP(notifyLanguages);
 PREP(onRadioTransmission);
 PREP(onRemoteStartedSpeaking);
 PREP(onRemoteStoppedSpeaking);
