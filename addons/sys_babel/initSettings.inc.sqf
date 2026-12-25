@@ -6,7 +6,7 @@
     [
         [SPEAKER_OFF, SPEAKER_NOTIFICATION, SPEAKER_BUBBLE, SPEAKER_BOTH],
         [LSTRING(speakerMode_off), LSTRING(speakerMode_notification), LSTRING(speakerMode_bubble), LSTRING(speakerMode_both)],
-        SPEAKER_NOTIFICATION // default
+        SPEAKER_BUBBLE // default
     ],
     false
 ] call CBA_fnc_addSetting;
