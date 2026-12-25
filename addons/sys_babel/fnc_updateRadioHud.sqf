@@ -65,7 +65,7 @@ if (GVAR(radioHud) && !_isUnaware && shownHUD param [0, true] && EGVAR(sys_core,
             // shortened - "Block 1 - Channel 16" -> "B1 - CH16", PRC-148 "G01 - <channel label>", PRC-152/117F "03 - <channel name>",
             // PRC-77 "Frequency: 45.00 MHz" -> "45.00 MHz"; "CH3" without a description
             private _description = [_x, "getChannelDescription"] call EFUNC(sys_data,dataEvent);
-            private _channelText = if (isNil "_description" || !(_description isEqualType "") || _description isEqualTo "") then {
+            private _channelText = if (isNil "_description" || {!(_description isEqualType "")} || {_description isEqualTo ""}) then {
                 format ["CH%1", [_x] call EFUNC(api,getRadioChannel)]
             } else {
                 {
