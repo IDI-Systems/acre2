@@ -31,6 +31,8 @@ private _baseRange = [GVAR(range), GVAR(zeusRange)] select _inZeus;
 
 private _ownLanguage = [] call EFUNC(sys_core,getSpeakingLanguageId);
 private _cameraPos = AGLToASL positionCameraToWorld [0, 0, 0];
+// remembered separately, so a speaker left out in normal play still gives a notification in Zeus
+private _heardVariable = [QGVAR(heardLanguage), QGVAR(heardLanguageZeus)] select _inZeus;
 private _notified = [];
 
 {
@@ -43,16 +45,16 @@ private _notified = [];
     private _range = _baseRange * (_unit getVariable [QGVAR(voiceScale), VOICE_SCALE_NORMAL]) / VOICE_SCALE_NORMAL;
     if (eyePos _unit vectorDistance _cameraPos > _range) then {continue};
 
+    if (!_inZeus && {!([_unit] call FUNC(isSideIncluded))}) then {continue};
+
     // remembered even if there is no notification for it
     private _languageId = _unit getVariable [QEGVAR(sys_core,languageId), 0];
-    private _lastLanguage = _unit getVariable [QGVAR(heardLanguage), _ownLanguage];
-    _unit setVariable [QGVAR(heardLanguage), _languageId];
+    private _lastLanguage = _unit getVariable [_heardVariable, _ownLanguage];
+    _unit setVariable [_heardVariable, _languageId];
     if (_languageId isEqualTo _lastLanguage) then {continue};
 
     private _isKnown = _languageId in ACRE_SPOKEN_LANGUAGES;
     if (!_isKnown && !_inZeus && !GVAR(notifyUnknown)) then {continue};
-
-    if (!_inZeus && {!([_unit] call FUNC(isSideIncluded))}) then {continue};
 
     private _title = "?";
     if (_isKnown || _inZeus || GVAR(showUnknownName)) then {
