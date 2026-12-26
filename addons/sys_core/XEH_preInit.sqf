@@ -47,7 +47,7 @@ DGVAR(isDeaf) = false;
 DGVAR(spectatorSpeakers) = [];
 DGVAR(godSpeakers) = [];
 
-DGVAR(threadedExtCalls) = [];
+DGVAR(threadedExtCalls) = createHashMap; // Call ID -> [callback arguments, callback]
 
 DGVAR(nearRadios) = [];
 
@@ -151,9 +151,9 @@ addMissionEventHandler ["ExtensionCallback", {
     (parseSimpleArray _data) params ["_id", "_args"];
     TRACE_3("ExtensionCallback",_function,_id,_data);
 
-    private _callBack = GVAR(threadedExtCalls) select _id;
+    private _callBack = GVAR(threadedExtCalls) deleteAt _id;
 
-    if (IS_ARRAY(_callBack)) then {
+    if (!isNil "_callBack") then {
         if (_args isNotEqualTo []) then {
             _args = _args select 0;
         };
