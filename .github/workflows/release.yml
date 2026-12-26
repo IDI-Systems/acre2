@@ -247,7 +247,17 @@ jobs:
         name: 'ACRE2 v${{ needs.build.outputs.VERSION }}'
         tag_name: v${{ needs.build.outputs.VERSION }}
         target_commitish: ${{ github.sha }}
+    - name: Check Dev Builds Status
+      id: dev_status
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |  # Hotfix releases may not contain everything in development-build
+        status=$(gh api "repos/${{ github.repository }}/compare/development-build...${{ github.sha }}" --jq .status)
+        echo "Release is '$status' compared to development-build"
+        echo "status=$status" >> $GITHUB_OUTPUT
     - name: Upload to Steam (ACRE2 Dev Builds)  # Keep Dev Builds on the latest build, never behind the release
+      id: dev_upload
+      if: contains(fromJSON('["ahead", "identical"]'), steps.dev_status.outputs.status)
       uses: arma-actions/workshop-upload@v1
       with:
         appId: '107410'
@@ -263,6 +273,6 @@ jobs:
         SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
         SLACK_USERNAME: Publisher
         SLACK_ICON_EMOJI: ":package:"
-        SLACK_MESSAGE: 'Release uploaded and published (also to Dev Builds on Steam)! Go to ${{ steps.github_release.outputs.url }} to finalize release notes and publish on GitHub.'
+        SLACK_MESSAGE: "Release uploaded and published${{ steps.dev_upload.outcome == 'success' && ' (also to Dev Builds on Steam)' || ' (Dev Builds on Steam skipped, development-build has newer changes)' }}! Go to ${{ steps.github_release.outputs.url }} to finalize release notes and publish on GitHub."
         SLACK_TITLE: Release Status
         MSG_MINIMAL: actions url
