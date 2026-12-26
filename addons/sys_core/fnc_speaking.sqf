@@ -23,10 +23,20 @@ if (time == 0) exitWith {};
 private _radioParamsSorted = [[],[]];
 
 #ifdef ENABLE_PERFORMANCE_COUNTERS
-    if (GVAR(speaking_cache_valid)) then {
+    private _cacheWasValid = GVAR(speaking_cache_valid);
+    if (_cacheWasValid) then {
         BEGIN_COUNTER(speaking_loop);
     };
 #endif
+
+// Drop everything, also when nobody is transmitting: what is missing is calculated again when it is needed.
+// Set to valid here and not at the end, so a change made during this loop counts for the next one.
+if (!GVAR(speaking_cache_valid)) then {
+    {
+        HASH_REM(GVAR(coreCache),_x);
+    } forEach HASH_KEYS(GVAR(coreCache));
+    GVAR(speaking_cache_valid) = true;
+};
 
 private _sentMicRadios = [];
 if (GVAR(keyedMicRadios) isNotEqualTo []) then {
@@ -39,10 +49,8 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
     // if ((time >= GVAR(lastRadioTime) || {GVAR(lastKeyCount) != count GVAR(keyedMicRadios) })) then {
     // GVAR(lastKeyCount) = count GVAR(keyedMicRadios);
     private ["_playerRadios"];
-    if (!GVAR(speaking_cache_valid)) then {
-        _playerRadios = [] call EFUNC(sys_data,getPlayerRadioList);
-        _playerRadios = _playerRadios - GVAR(nearRadios);
-        _playerRadios append GVAR(nearRadios);
+    if (!HASH_HASKEY(GVAR(coreCache),"playerRadios")) then {
+        _playerRadios = [[] call EFUNC(sys_data,getPlayerRadioList)] call FUNC(checkPlayerRadios);
         HASH_SET(GVAR(coreCache),"playerRadios",_playerRadios);
     } else {
         _playerRadios = HASH_GET(GVAR(coreCache),"playerRadios");
@@ -105,21 +113,15 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
             #ifdef ENABLE_PERFORMANCE_COUNTERS
                 BEGIN_COUNTER(radio_loop_single_radio);
             #endif
-            private ["_radioVolume", "_volumeModifier", "_on"];
-            if (!GVAR(speaking_cache_valid)) then {
+            private ["_radioVolume", "_on"];
+            private _volumeModifier = GVAR(globalVolume);
+            if (!HASH_HASKEY(GVAR(coreCache),"volume" + _recRadio)) then {
                 _radioVolume = [_recRadio, "getVolume"] call EFUNC(sys_data,dataEvent);
-
-                _volumeModifier = GVAR(globalVolume);
                 _on = [_recRadio, "getOnOffState"] call EFUNC(sys_data,dataEvent);
-                if (_on == 0) then {
-                    _volumeModifier = 0;
-                };
                 HASH_SET(GVAR(coreCache),"volume" + _recRadio,_radioVolume);
-                HASH_SET(GVAR(coreCache),"volumeModifier" + _recRadio,_volumeModifier);
                 HASH_SET(GVAR(coreCache),"on" + _recRadio,_on);
             } else {
                 _radioVolume = HASH_GET(GVAR(coreCache),"volume" + _recRadio);
-                _volumeModifier = HASH_GET(GVAR(coreCache),"volumeModifier" + _recRadio);
                 _on = HASH_GET(GVAR(coreCache),"on" + _recRadio);
             };
             if (_on == 1) then {
@@ -280,9 +282,7 @@ if (ACRE_IS_SPECTATOR) then {
 #ifdef ENABLE_PERFORMANCE_COUNTERS
     END_COUNTER(muting);
 
-    if (GVAR(speaking_cache_valid)) then {
+    if (_cacheWasValid) then {
         END_COUNTER(speaking_loop);
     };
 #endif
-
-GVAR(speaking_cache_valid) = true;
