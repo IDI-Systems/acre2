@@ -29,14 +29,14 @@ namespace acre {
                 void process(result *const result_, const glm::vec3 &tx_pos_, const glm::vec3 &tx_dir_, const glm::vec3 &rx_pos_, const glm::vec3 &rx_dir_, const antenna_p &tx_antenna_, const antenna_p &rx_antenna_, const float32_t frequency_, const float32_t power_, const float32_t scale_, const bool omnidirectional_);
 
             protected:
-                void get_peaks_spiral(const float32_t pos_x, const float32_t pos_y, const int32_t size_x, const int32_t size_y, std::vector<glm::vec3> &peaks);
-                std::vector<std::vector<glm::vec3>> _peak_buckets;
+                void get_closest_peaks(const glm::vec3 &pos, const float32_t max_distance, std::vector<glm::vec3> &peaks);
 
                 float32_t phase(const float32_t path_distance, const float32_t f_Mhz);
                 float32_t phase_amplitude(const float32_t a1, const float32_t a2, const float32_t phase);
                 float32_t search_distance(const float32_t frequency_Hz, const float32_t power_mW);
                 std::map<float32_t, std::map<float32_t, float32_t>> _distance_cache;
                 glm::vec3 _cached_tx_pos;
+                float32_t _cached_search_distance = -1.0f;
                 std::vector<glm::vec3> _cached_peaks;
             };
         }
