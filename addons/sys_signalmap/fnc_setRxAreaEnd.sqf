@@ -33,7 +33,6 @@ if (_this select 1 == 0) then {
 
         if (_size select 0 < 0) then {
             private _temp_start = +GVAR(rxAreaStart);
-            private _temp_end = +GVAR(rxAreaEnd);
 
             GVAR(rxAreaStart) = [(GVAR(rxAreaStart) select 0) + (_size select 0), GVAR(rxAreaStart) select 1, 0];
             GVAR(rxAreaEnd) = [_temp_start select 0, GVAR(rxAreaEnd) select 1, 0];
@@ -42,7 +41,6 @@ if (_this select 1 == 0) then {
 
         if (_size select 1 < 0) then {
             private _temp_start = +GVAR(rxAreaStart);
-            private _temp_end = +GVAR(rxAreaEnd);
 
             GVAR(rxAreaStart) = [GVAR(rxAreaStart) select 0, (GVAR(rxAreaStart) select 1) + (_size select 1), 0];
             GVAR(rxAreaEnd) = [GVAR(rxAreaEnd) select 0, _temp_start select 1, 0];

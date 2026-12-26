@@ -23,7 +23,7 @@ private _index = GVAR(unacknowledgedIds) find _class;
 if (_index != -1) then {
     if (hasInterface && {isServer && {acre_player == _player}}) then {
         private _fnc = {
-            _class = _this;
+            private _class = _this;
             GVAR(unacknowledgedIds) deleteAt (GVAR(unacknowledgedIds) find _class);
             HASH_REM(GVAR(unacknowledgedTable),_class);
         };
