@@ -30,9 +30,6 @@ private _currentVolumeKnobState = round (_currentVolume * 5);
 
 {_x ctrlEnable false;} forEach [RADIO_CTRL(201),RADIO_CTRL(202)];
 
-private _currentViewFrame = 0;
-_currentViewFrame = 0;
-
 {
     (RADIO_CTRL(_x)) ctrlSetFade 0;
     (RADIO_CTRL(_x)) ctrlCommit 0;

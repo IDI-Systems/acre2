@@ -22,7 +22,6 @@ private _ctrl = (uiNamespace getVariable [QGVAR(currentDisplay), displayNull]) d
 private _type = ctrlType _ctrl;
 
 if ((count _this) > 2) then {
-    private _newPosition = _this select 2;
     _ctrl ctrlSetPosition _toggle;
 };
 

@@ -91,7 +91,7 @@ if (_compartmentsCount > 0) then {
     _hintMsg pushBack "<br/>";
 } forEach _compartments;
 
-_compartmentsTurnedOut = ["Compartment1","Compartment2","Compartment3","Compartment4"] apply {
+private _compartmentsTurnedOut = ["Compartment1","Compartment2","Compartment3","Compartment4"] apply {
     ["", _x] select (isClass (_config >> "ACRE" >> "attenuationTurnedOut" >> _x))
 };
 _compartmentsTurnedOut = _compartmentsTurnedOut - [""];

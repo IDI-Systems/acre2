@@ -18,10 +18,8 @@
 
 params ["_prepend", "_currentRadioList"];
 
-private _sortList = [];
-
 private _toRemove = [];
-private _sortList = _currentRadioList + [];
+private _sortList = _currentRadioList + []; // shallow-copy
 {
     if (!(_x in _currentRadioList)) then {
         PUSH(_toRemove,_x);
