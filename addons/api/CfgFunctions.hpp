@@ -17,6 +17,7 @@ class CfgFunctions {
             PATHTO_FNC(getRevealToAI);
 
             PATHTO_FNC(setCustomSignalFunc);
+            PATHTO_FNC(calculateSignal);
 
             PATHTO_FNC(isRadio);
             PATHTO_FNC(hasRadio);
