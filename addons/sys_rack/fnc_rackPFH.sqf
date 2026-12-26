@@ -21,6 +21,14 @@
 params ["_param", ""];
 _param params ["_player", "_vehicle"];
 
+// Continue with the new unit after respawning or switching units, the old one can stay in a vehicle (dead or alive)
+if (!(_player in [player, acre_current_player]) && {alive acre_player}) then {
+    _player = acre_player;
+    _vehicle = vehicle _player;
+    _param set [0, _player];
+    _param set [1, _vehicle];
+};
+
 // Check if the player entered a position with a rack already active in intercom
 if (!isNull objectParent _player) then {
     {

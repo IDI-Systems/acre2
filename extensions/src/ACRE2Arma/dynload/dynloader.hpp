@@ -79,32 +79,20 @@ namespace acre {
                 LOG(ERROR) << "LoadLibrary() failed, e=" << GetLastError() << " [" << args_.as_string(0) << "]";
                 return false;
             }
-#ifdef _WIN64
             func_rv = (RVExtension)GetProcAddress(dllHandle, "RVExtension");
-#else
-            func_rv = (RVExtension)GetProcAddress(dllHandle, "_RVExtension@12");
-#endif
             if (!func_rv) {
                 LOG(ERROR) << "GetProcAddress() failed for RVExtension, e=" << GetLastError() << " [" << args_.as_string(0) << "]";
                 FreeLibrary(dllHandle);
                 return false;
             }
-#ifdef _WIN64
             func_rvArgs = (RVExtensionArgs)GetProcAddress(dllHandle, "RVExtensionArgs");
-#else
-            func_rv = (RVExtension)GetProcAddress(dllHandle, "_RVExtensionArgs@20");
-#endif
             
             if (!func_rvArgs) {
                 LOG(INFO) << "-Extension does not support RVExtensionArgs, e=" << GetLastError() << " [" << args_.as_string(0) << "]";
             } else {
                 LOG(INFO) << "-Extension supports RVExtensionArgs";
             }
-#ifdef _WIN64
             func_rvCallback = (RVExtensionRegisterCallback)GetProcAddress(dllHandle, "RVExtensionRegisterCallback");
-#else
-            func_rvCallback = (RVExtensionRegisterCallback)GetProcAddress(dllHandle, "_RVExtensionRegisterCallback@4");
-#endif
             if (!func_rvCallback) {
                 LOG(INFO) << "-Extension does not support RVExtensionRegisterCallback, e=" << GetLastError() << " [" << args_.as_string(0) << "]";
             } else {

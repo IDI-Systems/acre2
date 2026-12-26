@@ -4,7 +4,6 @@ project (ACRE)
 set(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/CMakeModules)
 include(${PROJECT_SOURCE_DIR}/CMakeModules/cxx_compiler_functions.cmake)
 
-option(USE_64BIT_BUILD "USE_64BIT_BUILD" OFF)
 option(USE_STATIC_LINKING "USE_STATIC_LINKING" ON)
 
 set(CMAKE_BUILD_TYPE "RelWithDebInfo")
@@ -24,25 +23,15 @@ else()
     set(ACRE_LINK_TYPE "dynamic")
 endif()
 
-if(CMAKE_GENERATOR_PLATFORM MATCHES "x64")
-    set(USE_64BIT_BUILD ON)
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "Only 64-bit builds are supported (use -A x64)")
 endif()
 
 message("GENERATOR USED: ${CMAKE_GENERATOR}")
 
-set(CMAKE_CL_64 ${USE_64BIT_BUILD})
-
-if(USE_64BIT_BUILD)
-    message("INFO: Building 64-bit projects")
-    set(ACRE_ARCH "x64")
-    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/win64/")
-    link_directories("${DirectX_ROOT_DIR}/lib/x64")
-else()
-    message("INFO: Building 32-bit projects")
-    set(ACRE_ARCH "x86")
-    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/win32/")
-    link_directories("${DirectX_ROOT_DIR}/lib/x86")
-endif()
+set(ACRE_ARCH "x64")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/win64/")
+link_directories("${DirectX_ROOT_DIR}/lib/x64")
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)

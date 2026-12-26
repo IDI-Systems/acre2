@@ -6,7 +6,7 @@ ACRE2's direct speech simulates speech coming from a player's mouth and be heard
 
 ## Direct speech slider
 
-ACRE2 has a built in direct speech slider allowing you to determine how far your voice in direct speech should travel. The system has five states and by default starts in the middle state. The below table contains an approximated table with empirical testing by Bullhorn.
+ACRE2 has a built in direct speech slider allowing you to determine how far your voice in direct speech should travel. The system has five states and by default starts in the middle state. The initial state can be changed with the "Initial Speech Volume" CBA setting, and separately for group leaders with the "Initial Leader Speech Volume" CBA setting. The below table contains an approximated table with empirical testing by Bullhorn.
 
 | Volume state | Loud (m)| Quiet (m)| Barely audible (m)|
 | -------- | -------- | -------- | -------- |

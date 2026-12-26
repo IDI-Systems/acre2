@@ -34,6 +34,7 @@ if (_id in ACRE_SPECTATORS_LIST && {ACRE_IS_SPECTATOR}) then {
 };
 
 private _listenerPos = ACRE_LISTENER_POS;
+private _waveHeight = 0;
 if (_bothSpectating || {_isIntercomAttenuate}) then {
     _emitterPos = ACRE_LISTENER_POS;
     _emitterDir = ACRE_LISTENER_DIR;
@@ -46,6 +47,7 @@ if (_bothSpectating || {_isIntercomAttenuate}) then {
     } else {
         _emitterPos = AGLToASL (_unit modelToWorldVisual (_unit selectionPosition "head")); //; eyePos _unit;
         _emitterDir = eyeDirection _unit;
+        _waveHeight = (getPosASL _unit select 2) - (getPosASLW _unit select 2);
     };
 };
 
@@ -78,7 +80,8 @@ if (ACRE_TEST_OCCLUSION && {!_bothSpectating} && {!_isIntercomAttenuate}) then {
 };
 
 private _emitterHeight = _emitterPos param [2, 1];
-private _underwater = (ACRE_LISTENER_DIVE == 1) || {_emitterHeight < -0.2};
+// Has to be below sea level and below the water surface, which waves can move even lower
+private _underwater = (ACRE_LISTENER_DIVE == 1) || {_emitterHeight < -0.2 && {_emitterHeight - _waveHeight < -0.2}};
 
 if (_isIntercomAttenuate) then {
     _speakingType = "i";

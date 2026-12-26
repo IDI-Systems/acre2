@@ -16,7 +16,6 @@
  * Public: No
  */
 
-private ["_ret"];
 params ["_menu"];
 
 private _ret =  false;
