@@ -30,8 +30,7 @@ if (!GVAR(doFullSearch)) then {
         private _mainObject = HASH_GET(GVAR(masterIdTable),_uniqueId) select 0;
         // diag_log text format["main object: %1", _mainObject];
         if (isNil "_mainObject") exitWith { GVAR(doFullSearch) = true; };
-        private _objects = [_mainObject];
-        _objects append ((everyContainer _mainObject) apply {_x select 1});
+        private _objects = [_mainObject] call FUNC(getSearchContainers);
 
         private _found = false;
         {
@@ -79,8 +78,7 @@ if (GVAR(doFullSearch)) then {
     private _cfgWeapons = configFile >> "CfgWeapons";
     {
         private _mainObject = _x;
-        private _objects = [_mainObject];
-        _objects append ((everyContainer _mainObject) apply {_x select 1});
+        private _objects = [_mainObject] call FUNC(getSearchContainers);
 
         {
             private _object = _x;
@@ -207,6 +205,18 @@ if (GVAR(doFullSearch)) then {
            } forEach _duplicates;
         };
     } forEach HASH_KEYS(_duplicateIdTable);
+
+    // Radios that were found again are no longer up for collection. Otherwise they would be collected without any warning the next
+    // time they are missed. Clients that claimed a radio (every 10 seconds) remove the mark themselves once they no longer have it.
+    {
+        if (HASH_HASKEY(_idTable,_x)) then {
+            private _claimTime = HASH_GET(GVAR(markedForGC),_x) select 0;
+            if (time > _claimTime + 20) then {
+                HASH_REM(GVAR(markedForGC),_x);
+            };
+        };
+    } forEach HASH_KEYS(GVAR(markedForGC));
+
     private _unaccountedForIds = HASH_KEYS(GVAR(masterIdTable)) - HASH_KEYS(_idTable) - GVAR(unacknowledgedIds);
     {
         private _radio = _x;
