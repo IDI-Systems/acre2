@@ -85,6 +85,6 @@ if (_state) then {
     // Destroy rope
     ropeDestroy GVAR(connectorRope);
     GVAR(connectorRope) = objNull;
-    { deleteVehicle _x } forEach GVAR(connectorRopeHelpers);
+    deleteVehicle GVAR(connectorRopeHelpers);
     GVAR(connectorRopeHelpers) = [objNull, objNull];
 };

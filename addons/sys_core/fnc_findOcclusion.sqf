@@ -62,7 +62,7 @@ if (_useCache) exitWith {
     ((_distance/_cachedResultDis) max 0) max _cachedThickness;
 };
 
-private _totalThickness = 0; //0
+// private _totalThickness = 0; //0
 private _resultDis = -1;
 
 private _result = 1;
