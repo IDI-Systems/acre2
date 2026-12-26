@@ -162,6 +162,19 @@ inline std::string find_mod_file(const std::string &filename) {
     return path;
 }
 
+// Converts to the system's ANSI code page, which the rest of this file uses for paths.
+std::string to_ansi(const wchar_t *const text) {
+    const int length = WideCharToMultiByte(CP_ACP, 0, text, -1, nullptr, 0, nullptr, nullptr);
+    if (length <= 1) { // Failed or empty
+        return "";
+    }
+
+    std::string result(length, '\0');
+    WideCharToMultiByte(CP_ACP, 0, text, -1, &result[0], length, nullptr, nullptr);
+    result.resize(length - 1); // Remove the terminating null
+    return result;
+}
+
 std::string ReadRegValue(HKEY root, const std::string &key, const std::string &name) {
     HKEY hkey;
     if (RegOpenKeyExA(root, key.c_str(), 0, KEY_READ, &hkey) != ERROR_SUCCESS) {
@@ -307,10 +320,9 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
         case SteamCommand::DoCopy: {
             std::string current_version = params;
 
-            const std::string path_x86 = find_mod_file("plugin\\acre2_win32.dll");
             const std::string path_x64 = find_mod_file("plugin\\acre2_win64.dll");
-            if ((path_x86 == "") || (path_x64 == "")) {
-                const std::string message_string = "ACRE2 was unable to find TeamSpeak 3 plugin file.\n\nMissing file: " + find_mod_folder() + "plugin\\acre2_win32.dll\n\nThe ACRE2 installation is likely corrupted. Please reinstall.";
+            if (path_x64 == "") {
+                const std::string message_string = "ACRE2 was unable to find TeamSpeak 3 plugin file.\n\nMissing file: " + find_mod_folder() + "plugin\\acre2_win64.dll\n\nThe ACRE2 installation is likely corrupted. Please reinstall.";
                 const int32_t result = MessageBoxA(nullptr, (LPCSTR) message_string.c_str(), "ACRE2 Installation Error", MB_OK | MB_ICONERROR);
                 //strncpy(output, "[-1]", outputSize);
                 TerminateProcess(GetCurrentProcess(), 0);
@@ -324,11 +336,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
             wchar_t *appDataRoaming = nullptr;
             SHGetKnownFolderPath(FOLDERID_RoamingAppData, 0, nullptr, &appDataRoaming);
 
-            std::wstringstream ssAppData;
-            ssAppData << appDataRoaming;
-            const std::wstring ws = ssAppData.str();
-            std::string appData(ws.begin(), ws.end());
-            appData += "\\TS3Client";
+            const std::string appData = to_ansi(appDataRoaming) + "\\TS3Client";
             CoTaskMemFree(appDataRoaming); //Free it up.
 
             /* 32 Bit - Machine */
@@ -385,7 +393,7 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
 
             // No locations to copy to.
             if (unique_ts_locations.size() == 0) {
-                const int32_t result = MessageBoxA(nullptr, "ACRE2 was unable to find a TeamSpeak 3 installation. If you do have an installation please copy the plugins yourself or reinstall TeamSpeak 3. \n\n If you are sure you have TeamSpeak 3 installed and wish to prevent this message from appearing again remove ACRE2Steam.dll and ACRE2Steam_x64.dll from your @acre2 folder.\n\nContinue anyway?", "ACRE2 Installation Error", MB_YESNO | MB_ICONEXCLAMATION);
+                const int32_t result = MessageBoxA(nullptr, "ACRE2 was unable to find a TeamSpeak 3 installation. If you do have an installation please copy the plugins yourself or reinstall TeamSpeak 3. \n\n If you are sure you have TeamSpeak 3 installed and wish to prevent this message from appearing again remove ACRE2Steam_x64.dll from your @acre2 folder.\n\nContinue anyway?", "ACRE2 Installation Error", MB_YESNO | MB_ICONEXCLAMATION);
                 if (result == IDYES) {
                     strncpy(output, "[-3,true]", outputSize);
                     return;
@@ -410,12 +418,14 @@ void __stdcall RVExtension(char *output, int outputSize, const char *function) {
                 // If plugins folder does not exist - create it
                 CreateDirectory(plugin_folder.c_str(), nullptr); // This will silently fail if it exists - Exactly what we want.
 
-                const std::string ts_path_x86 = plugin_folder + "\\acre2_win32.dll";
+                // Remove outdated 32-bit plugin, no longer distributed
+                DeleteFileA((plugin_folder + "\\acre2_win32.dll").c_str());
+
                 const std::string ts_path_x64 = plugin_folder + "\\acre2_win64.dll";
-                if (!compare_file(ts_path_x86, path_x86) || !compare_file(ts_path_x64, path_x64)) { // Only copy if files don't match.
+                if (!compare_file(ts_path_x64, path_x64)) { // Only copy if files don't match.
                     updateRequired = true;
                     do {
-                        if (!CopyFileA((LPCSTR)path_x86.c_str(), (LPCSTR)ts_path_x86.c_str(), false) || !CopyFileA((LPCSTR)path_x64.c_str(), (LPCSTR)ts_path_x64.c_str(), false)) {
+                        if (!CopyFileA((LPCSTR)path_x64.c_str(), (LPCSTR)ts_path_x64.c_str(), false)) {
                             DWORD last_error = GetLastError();
                             if (last_error == 32) {
                                 const int32_t result = MessageBoxA(nullptr, "ACRE2 was unable to copy the TeamSpeak 3 plugin due to it being in use. Please close any instances of TeamSpeak 3 and click \"Try Again\".\n\nIf you would like to close Arma 3, click Cancel. Press Continue to launch Arma 3 regardless.", "ACRE2 Installation Error", MB_CANCELTRYCONTINUE | MB_ICONEXCLAMATION);

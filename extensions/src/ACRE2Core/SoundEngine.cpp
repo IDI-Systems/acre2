@@ -28,8 +28,8 @@ acre::Result CSoundEngine::onEditPlaybackVoiceDataEvent(acre::id_t id, short* sa
         }
     }
 
-    auto it = CEngine::getInstance()->speakingList.find(id);
     CEngine::getInstance()->getSoundEngine()->getSoundMixer()->lock();
+    auto it = CEngine::getInstance()->speakingList.find(id);
     if (it != CEngine::getInstance()->speakingList.end()) {
         player = (CPlayer *)it->second;
         LOCK(player);

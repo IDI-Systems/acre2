@@ -8,7 +8,7 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"acre_sys_radio", "acre_sys_zeus"};
         author = ECSTRING(main,Author);
-        authors[] = {"Jaynus", "Nou"};
+        authors[] = {"Jaynus", "Nou", "3Mydlo3"}; // 3Mydlo3 - Initial volume level settings (ArmaForces/Mods#160)
         url = ECSTRING(main,URL);
         VERSION_CONFIG;
     };

@@ -56,42 +56,37 @@ jobs:
   compile:
     if: github.repository == 'IDI-Systems/acre2' && ! contains(github.event.head_commit.message, '[ci skip]')
     runs-on: windows-latest
-    strategy:
-      matrix:
-        arch: [x86, x64]
     env:
       DXSDK_DIR: "${{ github.workspace }}\\ci\\directx-sdk"  # CMake FindDirectX
     steps:
     - name: Checkout the source code
       uses: actions/checkout@v7
     - name: Setup BattlEye and DirectX SDK
+      env:  # Passed via environment, so special characters are not interpreted by the shell
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       run: |
-        C:\msys64\usr\bin\wget.exe ${{ secrets.FTP_SERVER }}/tools/acre2_tools.zip --user ${{ secrets.FTP_USERNAME }} --password ${{ secrets.FTP_PASSWORD }} -q
+        C:\msys64\usr\bin\wget.exe "$env:FTP_SERVER/tools/acre2_tools.zip" --user "$env:FTP_USERNAME" --password "$env:FTP_PASSWORD" -nv
+        if ($LASTEXITCODE -ne 0) { throw "Failed to download acre2_tools.zip (wget exit code $LASTEXITCODE)" }
         Expand-Archive acre2_tools.zip -DestinationPath ci
         echo "Check BattlEye: $(Test-Path .\\ci\\battleye\\signtool.exe,.\\ci\\battleye\\idi-systems.pfx)"
-        echo "Check DirectX SDK: $(Test-Path .\\ci\\directx-sdk\\Include,.\\ci\\directx-sdk\\Lib\\${{ matrix.arch }})"
+        echo "Check DirectX SDK: $(Test-Path .\\ci\\directx-sdk\\Include,.\\ci\\directx-sdk\\Lib\\x64)"
         echo "DXSDK_DIR: ${{ env.DXSDK_DIR }}"
-    - name: Add MSBuild to PATH
-      uses: microsoft/setup-msbuild@v3
-    - name: Build Extensions (x86)
-      if: matrix.arch == 'x86'
-      run: |
-        cd extensions\\vcproj
-        cmake .. -A Win32
-        msbuild ACRE.sln /m '/t:ACRE2Arma\acre;ACRE2Arma\arma2ts;ACRE2\ACRE2Steam;ACRE2\ACRE2TS;Extras\Wav2B64' /p:Configuration=RelWithDebInfo
-    - name: Build Extensions (x64)
-      if: matrix.arch == 'x64'
+    - name: Build Extensions
       run: |
         cd extensions\\vcproj64
         cmake .. -A x64
-        msbuild ACRE.sln /m '/t:ACRE2Arma\acre;ACRE2Arma\arma2ts;ACRE2\ACRE2Steam;ACRE2\ACRE2TS' /p:Configuration=RelWithDebInfo
+        cmake --build . --config RelWithDebInfo --parallel --target acre Arma2TS ACRE2Steam ACRE2TS Wav2B64
     - name: Sign (BattlEye)
+      env:
+        BE_CRED_PASSWORD: ${{ secrets.BE_CRED_PASSWORD }}
       run: |
-        .\ci\battleye\signtool.exe sign /f .\ci\battleye\idi-systems.pfx /p ${{ secrets.BE_CRED_PASSWORD }} /t http://timestamp.digicert.com *.dll
+        .\ci\battleye\signtool.exe sign /f .\ci\battleye\idi-systems.pfx /p "$env:BE_CRED_PASSWORD" /t http://timestamp.digicert.com *.dll
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
       with:
-        name: acre2-extensions-${{ matrix.arch }}
+        name: acre2-extensions
         path: |
           *.dll
           extras/*.exe
@@ -110,32 +105,24 @@ jobs:
       run: |
         echo "Organize"
         mv acre2/* .
-        mv acre2-extensions-*/*.dll @acre2/
-        mv acre2-extensions-*/extras/*.exe @acre2/extras/
-        mkdir @acre2/plugin && cp -r acre2-extensions-*/plugin/* @acre2/plugin/ # mv can't merge directories
-        mkdir symbols && mv acre2-extensions-*/symbols/* .
+        mv acre2-extensions/*.dll @acre2/
+        mv acre2-extensions/extras/*.exe @acre2/extras/
+        mkdir @acre2/plugin && cp -r acre2-extensions/plugin/* @acre2/plugin/ # mv can't merge directories
+        mkdir symbols && mv acre2-extensions/symbols/* .
         echo "::group::Archive build"
         zip -r acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}.zip @acre2
         echo "::endgroup::"
         echo "::group::Archive symbols"
-        zip -r acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip x86 x64
+        zip -r acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip x64
         echo "::endgroup::"
         ls *.zip
-    - name: Upload to FTP (ACRE2)
+    - name: Upload to FTP
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}.zip"
-        target: "${{ secrets.FTP_SERVER }}/test/${{ github.event.inputs.path }}"
-    - name: Upload to FTP (Symbols)
-      uses: appleboy/scp-action@v1.0.0
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip"
+        source: "acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}.zip,acre2_${{ needs.build.outputs.VERSION }}${{ github.event.inputs.label }}_symbols.zip"
         target: "${{ secrets.FTP_SERVER }}/test/${{ github.event.inputs.path }}"
     - name: Slack Notification
       uses: rtCamp/action-slack-notify@v2
@@ -150,7 +137,7 @@ jobs:
   publish-dev:
     needs: [build, compile]
     if: github.ref == 'refs/heads/development-build'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # SteamCMD fails with the seccomp profile of Docker 29.4.2 (CM2Walki/steamcmd#78), use ubuntu-latest once it has Docker >= 29.4.3
     steps:
     - name: Download Artifacts
       uses: actions/download-artifact@v8
@@ -158,33 +145,31 @@ jobs:
       run: |
         echo "Organize"
         mv acre2/* .
-        mv acre2-extensions-*/*.dll @acre2/
-        mv acre2-extensions-*/extras/*.exe @acre2/extras/
-        mkdir @acre2/plugin && cp -r acre2-extensions-*/plugin/* @acre2/plugin/ # mv can't merge directories
-        mkdir symbols && mv acre2-extensions-*/symbols/* .
+        mv acre2-extensions/*.dll @acre2/
+        mv acre2-extensions/extras/*.exe @acre2/extras/
+        mkdir @acre2/plugin && cp -r acre2-extensions/plugin/* @acre2/plugin/ # mv can't merge directories
+        mkdir symbols && mv acre2-extensions/symbols/* .
         echo "::group::Archive build"
         zip -r acre2_${{ needs.build.outputs.VERSION }}.zip @acre2
         echo "::endgroup::"
         echo "::group::Archive symbols"
-        zip -r acre2_${{ needs.build.outputs.VERSION }}_symbols.zip x86 x64
+        zip -r acre2_${{ needs.build.outputs.VERSION }}_symbols.zip x64
         echo "::endgroup::"
         ls *.zip
-    - name: Upload to FTP (ACRE2)
+    - name: Prepare FTP Upload
+      run: |  # Single upload, the server drops repeated SSH connections in quick succession
+        mkdir -p upload/dev upload/symbols
+        cp acre2_${{ needs.build.outputs.VERSION }}.zip upload/dev/
+        cp acre2_${{ needs.build.outputs.VERSION }}_symbols.zip upload/symbols/
+    - name: Upload to FTP
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}.zip"
-        target: "${{ secrets.FTP_SERVER }}/dev"
-    - name: Upload to FTP (Symbols)
-      uses: appleboy/scp-action@v1.0.0
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
-        target: "${{ secrets.FTP_SERVER }}/symbols"
+        source: "upload/dev/acre2_${{ needs.build.outputs.VERSION }}.zip,upload/symbols/acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
+        target: "${{ secrets.FTP_SERVER }}"
+        strip_components: 1
     - name: Upload to Steam (ACRE2 Dev Builds)
       uses: arma-actions/workshop-upload@v1
       with:
@@ -208,7 +193,7 @@ jobs:
   publish-release:
     needs: [build, compile]
     if: github.ref == 'refs/heads/release-build'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # SteamCMD fails with the seccomp profile of Docker 29.4.2 (CM2Walki/steamcmd#78), use ubuntu-latest once it has Docker >= 29.4.3
     permissions:
       contents: write # Create GitHub release draft
     steps:
@@ -218,33 +203,31 @@ jobs:
       run: |
         echo "Organize"
         mv acre2/* .
-        mv acre2-extensions-*/*.dll @acre2/
-        mv acre2-extensions-*/extras/*.exe @acre2/extras/
-        mkdir @acre2/plugin && cp -r acre2-extensions-*/plugin/* @acre2/plugin/ # mv can't merge directories
-        mkdir symbols && mv acre2-extensions-*/symbols/* .
+        mv acre2-extensions/*.dll @acre2/
+        mv acre2-extensions/extras/*.exe @acre2/extras/
+        mkdir @acre2/plugin && cp -r acre2-extensions/plugin/* @acre2/plugin/ # mv can't merge directories
+        mkdir symbols && mv acre2-extensions/symbols/* .
         echo "::group::Archive build"
         zip -r acre2_${{ needs.build.outputs.VERSION }}.zip @acre2
         echo "::endgroup::"
         echo "::group::Archive symbols"
-        zip -r acre2_${{ needs.build.outputs.VERSION }}_symbols.zip x86 x64
+        zip -r acre2_${{ needs.build.outputs.VERSION }}_symbols.zip x64
         echo "::endgroup::"
         ls *.zip
-    - name: Upload to FTP (ACRE2)
+    - name: Prepare FTP Upload
+      run: |  # Single upload, the server drops repeated SSH connections in quick succession
+        mkdir -p upload/release upload/symbols
+        cp acre2_${{ needs.build.outputs.VERSION }}.zip upload/release/
+        cp acre2_${{ needs.build.outputs.VERSION }}_symbols.zip upload/symbols/
+    - name: Upload to FTP
       uses: appleboy/scp-action@v1.0.0
       with:
         host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}.zip"
-        target: "${{ secrets.FTP_SERVER }}/release"
-    - name: Upload to FTP (Symbols)
-      uses: appleboy/scp-action@v1.0.0
-      with:
-        host: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
-        source: "acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
-        target: "${{ secrets.FTP_SERVER }}/symbols"
+        source: "upload/release/acre2_${{ needs.build.outputs.VERSION }}.zip,upload/symbols/acre2_${{ needs.build.outputs.VERSION }}_symbols.zip"
+        target: "${{ secrets.FTP_SERVER }}"
+        strip_components: 1
     - name: Upload to Steam (ACRE2)
       uses: arma-actions/workshop-upload@v1
       with:
@@ -264,12 +247,32 @@ jobs:
         name: 'ACRE2 v${{ needs.build.outputs.VERSION }}'
         tag_name: v${{ needs.build.outputs.VERSION }}
         target_commitish: ${{ github.sha }}
+    - name: Check Dev Builds Status
+      id: dev_status
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |  # Hotfix releases may not contain everything in development-build
+        status=$(gh api "repos/${{ github.repository }}/compare/development-build...${{ github.sha }}" --jq .status)
+        echo "Release is '$status' compared to development-build"
+        echo "status=$status" >> $GITHUB_OUTPUT
+    - name: Upload to Steam (ACRE2 Dev Builds)  # Keep Dev Builds on the latest build, never behind the release
+      id: dev_upload
+      if: contains(fromJSON('["ahead", "identical"]'), steps.dev_status.outputs.status)
+      uses: arma-actions/workshop-upload@v1
+      with:
+        appId: '107410'
+        itemId: '774084145'  # Dev Builds
+        contentPath: '@acre2'
+        changelog: 'Version ${{ needs.build.outputs.VERSION }} (Release) - See changelog on GitHub: https://github.com/IDI-Systems/acre2/releases'
+      env:
+        STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+        STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
     - name: Slack Notification
       uses: rtCamp/action-slack-notify@v2
       env:
         SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
         SLACK_USERNAME: Publisher
         SLACK_ICON_EMOJI: ":package:"
-        SLACK_MESSAGE: 'Release uploaded and published! Go to ${{ steps.github_release.outputs.url }} to finalize release notes and publish on GitHub.'
+        SLACK_MESSAGE: "Release uploaded and published${{ steps.dev_upload.outcome == 'success' && ' (also to Dev Builds on Steam)' || ' (Dev Builds on Steam skipped, development-build has newer changes)' }}! Go to ${{ steps.github_release.outputs.url }} to finalize release notes and publish on GitHub."
         SLACK_TITLE: Release Status
         MSG_MINIMAL: actions url

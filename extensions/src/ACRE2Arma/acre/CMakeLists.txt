@@ -36,11 +36,7 @@ endif()
 
 
 # Copy and rename
-if(USE_64BIT_BUILD)
-    set(FINAL_DLL_NAME ${ACRE_NAME}_x64.dll)
-else()
-    set(FINAL_DLL_NAME ${ACRE_NAME}.dll)
-endif()
+set(FINAL_DLL_NAME ${ACRE_NAME}_x64.dll)
 
 add_custom_command(TARGET ${ACRE_NAME} POST_BUILD
     # Copy DLL to root

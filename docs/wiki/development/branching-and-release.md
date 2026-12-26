@@ -17,9 +17,9 @@ PATCH version when a release contains only bug fixes.
 
 ## Branching and Releases
 
-When an ACRE2 release is being prepared, the current `master` branch will be merged into the `development-build` branch which will automatically start a development build process. Once the development build is confirmed to be stable, `development-build` (or `master`) branch is merged into `release-build` branch which will automatically start a build and publish process.
+When an ACRE2 release is being prepared, the current `master` branch will be merged into the `development-build` branch which will automatically start a development build process. Once the development build is confirmed to be stable, `development-build` (or `master`) branch is merged into `release-build` branch which will automatically start a build and publish process. The release is also published to Dev Builds on Steam, unless `development-build` contains changes that are not part of the release.
 
-The `development-build` and `release-build` branches will not contain any direct commits and no other branches will be merged into those branches. The exception being hotfixes, which are branched off `release-build` into a new `hotfix` branch and merged back once hotfix is ready (at which point the hotfix branch is deleted), allowing patches to be released without disrupting the work on features. `release-build` will automaticlly be merged back into `master` during the automatic build process.
+The `development-build` and `release-build` branches will not contain any direct commits and no other branches will be merged into those branches. The exception being hotfixes, which are branched off `release-build` into a new `hotfix` branch and merged back once hotfix is ready (at which point the hotfix branch is deleted), allowing patches to be released without disrupting the work on features. After a hotfix is released, `release-build` must be manually merged back into `master`, and `master` into `development-build`, so that Dev Builds on Steam receive the hotfix as well.
 
 Hotfixes are fixes for critical bugs that prevent stable gameplay with the currently available stable version of ACRE2.
 

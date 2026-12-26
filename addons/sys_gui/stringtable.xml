@@ -29,6 +29,22 @@
             <Chinesesimp>绿，橘，红</Chinesesimp>
             <Turkish>Yeşil, Turuncu, Kırmızı</Turkish>
         </Key>
+        <Key ID="STR_ACRE_sys_gui_InitialVolumeLevelLeader_Description">
+            <English>Initial direct speech volume of group leaders, set when joining the mission.</English>
+            <Polish>Początkowa głośność mówienia dowódców grup, ustawiana przy dołączeniu do misji.</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_InitialVolumeLevelLeader_DisplayName">
+            <English>Initial Leader Speech Volume</English>
+            <Polish>Początkowa głośność mówienia dowódców</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_InitialVolumeLevel_Description">
+            <English>Initial direct speech volume, set when joining the mission.</English>
+            <Polish>Początkowa głośność mówienia, ustawiana przy dołączeniu do misji.</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_InitialVolumeLevel_DisplayName">
+            <English>Initial Speech Volume</English>
+            <Polish>Początkowa głośność mówienia</Polish>
+        </Key>
         <Key ID="STR_ACRE_sys_gui_Open">
             <English>Open</English>
             <Czech>Otevřít</Czech>
@@ -44,6 +60,12 @@
             <Chinese>打開</Chinese>
             <Chinesesimp>打开</Chinesesimp>
             <Turkish>Açık</Turkish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_ShowVehicleInfo_Description">
+            <English>Shows the vehicle info bar with the status of intercoms and racks in the vehicle.</English>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_ShowVehicleInfo_DisplayName">
+            <English>Show Vehicle Info</English>
         </Key>
         <Key ID="STR_ACRE_sys_gui_VehicleInfoGrid_Description">
             <English>Status on available Intercoms and Racks in the vehicle.</English>
@@ -146,6 +168,26 @@
             <Chinese>ACRE2 - 音量控制</Chinese>
             <Chinesesimp>ACRE2 - 音量控制</Chinesesimp>
             <Turkish>ACRE2 - Ses Kontrolü</Turkish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_VolumeLoud">
+            <English>Loud</English>
+            <Polish>Głośno</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_VolumeNormal">
+            <English>Normal</English>
+            <Polish>Normalnie</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_VolumeQuiet">
+            <English>Quiet</English>
+            <Polish>Cicho</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_VolumeShout">
+            <English>Shout</English>
+            <Polish>Krzyk</Polish>
+        </Key>
+        <Key ID="STR_ACRE_sys_gui_VolumeWhisper">
+            <English>Whisper</English>
+            <Polish>Szept</Polish>
         </Key>
         <Key ID="STR_ACRE_sys_gui_YellowOrangeRed">
             <English>Yellow, Orange, Red</English>

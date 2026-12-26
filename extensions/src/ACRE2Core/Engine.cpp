@@ -222,18 +222,23 @@ acre::Result CEngine::localStopSpeaking( void ) {
 
 acre::Result CEngine::remoteStartSpeaking(const acre::id_t remoteId, const int32_t languageId, const std::string netId, const acre::Speaking speakingType, const std::string radioId, const acre::volume_t curveScale) {
     TRACE("Remote Start Speaking Enter: %d, %d", remoteId, speakingType);
+    // The TeamSpeak audio thread uses speakingList too, see CSoundEngine::onEditPlaybackVoiceDataEvent
+    CSoundMixer *const mixer = this->getSoundEngine()->getSoundMixer();
+    mixer->lock();
     auto it = this->speakingList.find(remoteId);
     if (it != this->speakingList.end()) {
         //ghetto rig the remote players curveScale updates
         it->second->setSelectableCurveScale(curveScale);
+        mixer->unlock();
         return acre::Result::ok;
     }
     CPlayer *remotePlayer = new CPlayer(remoteId);
-    this->speakingList.insert(std::pair<acre::id_t, CPlayer *>(remoteId, remotePlayer));
     remotePlayer->setSpeakingType(speakingType);
     remotePlayer->setSelectableCurveScale(curveScale);
     remotePlayer->setCurrentRadioId(radioId);
     remotePlayer->setNetId(netId);
+    this->speakingList.insert(std::pair<acre::id_t, CPlayer *>(remoteId, remotePlayer));
+    mixer->unlock();
 
     CEngine::getInstance()->getGameServer()->sendMessage( CTextMessage::formatNewMessage("remoteStartSpeaking",
         "%d,%d,%s,%d,%s,",
@@ -250,10 +255,18 @@ acre::Result CEngine::remoteStartSpeaking(const acre::id_t remoteId, const int32
 
 acre::Result CEngine::remoteStopSpeaking(const acre::id_t remoteId) {
     TRACE("Remote STOP Speaking Enter: %d", remoteId);
+    // Once the player is removed under the lock, the audio thread can't be using it anymore and it's safe to delete
+    CPlayer *remotePlayer = nullptr;
+    CSoundMixer *const mixer = this->getSoundEngine()->getSoundMixer();
+    mixer->lock();
     auto it = this->speakingList.find(remoteId);
     if (it != this->speakingList.end()) {
-        CPlayer *remotePlayer = (CPlayer *)it->second;
+        remotePlayer = it->second;
+        this->speakingList.erase(it);
+    }
+    mixer->unlock();
 
+    if (remotePlayer != nullptr) {
         CEngine::getInstance()->getGameServer()->sendMessage( CTextMessage::formatNewMessage("remoteStopSpeaking",
             "%d,%s,%d,%s,",
             remotePlayer->getId(),
@@ -263,9 +276,7 @@ acre::Result CEngine::remoteStopSpeaking(const acre::id_t remoteId) {
             )
         );
 
-        this->speakingList.erase(it);
-        if (remotePlayer)
-            delete remotePlayer;
+        delete remotePlayer;
     }
     return acre::Result::ok;
 }

@@ -183,11 +183,10 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
 
                             // Scale radio volume for headset
                             // I'm not sure if this is the best way or place to do it. But Fuck your Life (tm), i'm doing it here.
-                            if (GVAR(lowered)) then {
-                                _radioVolume = _radioVolume * 0.15;
-                            };
-                            _params set [0, _radioVolume * _volumeModifier];
-                            TRACE_3("volume (normal)",_params select 0,_radioVolume,_volumeModifier);
+                            // Keep _radioVolume unchanged, it's shared by all transmissions on this radio
+                            private _headsetVolume = [_radioVolume, _radioVolume * 0.15] select GVAR(lowered);
+                            _params set [0, _headsetVolume * _volumeModifier];
+                            TRACE_3("volume (normal)",_params select 0,_headsetVolume,_volumeModifier);
                         };
                         _params set [1, _signalData select 0];
                         _speakingRadios pushBack _params;
