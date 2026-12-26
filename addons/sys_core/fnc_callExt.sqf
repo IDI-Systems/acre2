@@ -18,7 +18,7 @@
  *
  * Public: No
  */
-
+if (canSuspend) exitWith { [FUNC(callExt), _this] call CBA_fnc_directCall; };
 params ["_command", "_params", ["_threaded", false], ["_callBack",{}], ["_callBackArgs",[]]];
 
 if (_threaded isEqualTo 2) exitWith {
