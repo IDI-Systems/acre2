@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACRE">
+    <Package name="sys_babel">
+        <Key ID="STR_ACRE_sys_babel_alphaMax_description">
+            <English>Opacity of the speech bubble, text or marker of a close speaker. 100% = fully opaque.</English>
+            <German>Deckkraft von Sprechblase, Text oder Markierung eines nahen Sprechers. 100 % = voll deckend.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_alphaMax_displayName">
+            <English>Above the head: opacity</English>
+            <German>Über dem Kopf: Deckkraft</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categoryRadio">
+            <English>Babel - Radio Line</English>
+            <German>Babel - Funkzeile</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categoryShared">
+            <English>Babel - Colors and Names</English>
+            <German>Babel - Farben und Namen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categorySpeaker">
+            <English>Babel - Nearby Speakers</English>
+            <German>Babel - Sprecher in der Nähe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_categoryZeus">
+            <English>Babel - Zeus View</English>
+            <German>Babel - Zeus-Ansicht</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorBase_description">
+            <English>Light color of everything Babel shows: speech bubble, text, marker or subtitle of a language you know, Zeus tag of the current language, text on dark bubbles and tags, the radio line and the active ear of the headset.</English>
+            <German>Helle Farbe aller Babel-Anzeigen: Sprechblase, Text, Markierung oder Untertitel einer Sprache, die du kennst, Zeus-Schild der aktuellen Sprache, Text auf dunklen Sprechblasen und Schildern, Funkzeile und das aktive Ohr des Headsets.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorBase_displayName">
+            <English>Base color</English>
+            <German>Grundfarbe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorContrast_description">
+            <English>Dark color of the speech bubbles, the radio line and the Zeus tags: bubble of a language you don't know, Zeus tags of the other languages, text on light plates and the other ear of the headset.</English>
+            <German>Dunkle Farbe der Sprechblasen, der Funkzeile und der Zeus-Schilder: Sprechblase einer Sprache, die du nicht kennst, Zeus-Schilder der anderen Sprachen, Text auf hellem Grund und das andere Ohr des Headsets.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorContrast_displayName">
+            <English>Contrast color</English>
+            <German>Kontrastfarbe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorUnknown_description">
+            <English>Color of the plain text, marker or subtitle of a speaker whose language you don't know. For languages you know it is the base color. The speech bubble uses the contrast color instead.</English>
+            <German>Farbe von Text, Markierung oder Untertitel eines Sprechers, dessen Sprache du nicht kennst. Bei bekannten Sprachen gilt die Grundfarbe. Die Sprechblase nutzt stattdessen die Kontrastfarbe.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_colorUnknown_displayName">
+            <English>Text, marker, subtitles: unknown languages</English>
+            <German>Text, Markierung, Untertitel: unbekannte Sprachen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_iconSize_description">
+            <English>Size of the speech bubble, text or marker of a close speaker at normal voice volume. It gets smaller the farther away the speaker is.</English>
+            <German>Größe von Sprechblase, Text oder Markierung eines nahen Sprechers bei normaler Sprechlautstärke. Je weiter der Sprecher entfernt ist, desto kleiner wird sie.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_iconSize_displayName">
+            <English>Above the head: size</English>
+            <German>Über dem Kopf: Größe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_notifyUnknown_description">
+            <English>Also shows the notification for languages you don't understand, with "?" instead of the language.</English>
+            <German>Zeigt die Benachrichtigung auch bei Sprachen, die du nicht verstehst, mit "?" statt der Sprache.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_notifyUnknown_displayName">
+            <English>Notification: unknown languages</English>
+            <German>Benachrichtigung: unbekannte Sprachen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_ptt">
+            <English>PTT</English>
+            <German>PTT</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHudName_description">
+            <English>Adds the name of the radio to the line, e.g. AN/PRC-152.</English>
+            <German>Ergänzt die Zeile um den Namen des Funkgeräts, z. B. AN/PRC-152.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHudName_displayName">
+            <English>Show radio name</English>
+            <German>Funkgerät-Name anzeigen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHud_description">
+            <English>Shows a line on the left for each of your radios that receives a transmission in a language other than yours: radio, language, ear, channel and PTT key. Independent of the setting for nearby speakers. Not while you are unconscious.</English>
+            <German>Zeigt links eine Zeile für jedes deiner Funkgeräte, das eine Übertragung in einer anderen als deiner Sprache empfängt: Funkgerät, Sprache, Ohr, Kanal und PTT-Taste. Unabhängig von der Einstellung für Sprecher in der Nähe. Nicht, solange du bewusstlos bist.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_radioHud_displayName">
+            <English>Enable</English>
+            <German>Aktivieren</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_range_description">
+            <English>Maximum distance in metres for everything shown about nearby speakers, for a speaker at normal voice volume. Shorter when they whisper, longer when they shout. What is above the head fades out towards the edge of the range.</English>
+            <German>Maximale Entfernung in Metern für alle Anzeigen zu Sprechern in der Nähe, bei normaler Sprechlautstärke. Kürzer beim Flüstern, weiter beim Schreien. Zum Rand der Reichweite hin blendet die Anzeige über dem Kopf aus.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_range_displayName">
+            <English>Range</English>
+            <German>Reichweite</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_showUnknownName_description">
+            <English>Names languages you don't understand instead of showing "?" or "Unknown", above the head, on the HUD and on the radio line.</English>
+            <German>Nennt Sprachen, die du nicht verstehst, statt "?" oder "Unbekannt" zu zeigen, über dem Kopf, auf dem HUD und in der Funkzeile.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_showUnknownName_displayName">
+            <English>Name unknown languages</English>
+            <German>Unbekannte Sprachen benennen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_showZeusTags_description">
+            <English>While the Zeus interface is open: shows the languages of every player for as long as you hold the key.</English>
+            <German>Bei geöffneter Zeus-Oberfläche: zeigt die Sprachen jedes Spielers, solange du die Taste hältst.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_showZeusTags_displayName">
+            <English>Show Babel language tags (hold)</English>
+            <German>Babel-Sprach-Schilder anzeigen (halten)</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerHud_description">
+            <English>Notification: ACRE2 notification at the bottom right when you hear someone nearby in another language than the last time, or for the first time in another language than yours. Subtitles: for as long as someone speaks another language than the one you currently speak, a line at the bottom centre with the language, whisper or shout, and an arrow in their rough direction, up is ahead. You don't have to see them. Can be combined with what is shown above the head. Not while you are unconscious. The Zeus interface has its own setting.</English>
+            <German>Benachrichtigung: ACRE2-Benachrichtigung unten rechts, wenn du jemanden in der Nähe in einer anderen Sprache hörst als beim letzten Mal, oder zum ersten Mal in einer anderen Sprache als deiner. Untertitel: solange jemand eine andere Sprache spricht als du gerade, eine Zeile unten in der Mitte mit Sprache, Flüstern oder Schreien und einem Pfeil in die ungefähre Richtung, oben ist vorne. Du musst den Sprecher nicht sehen. Kombinierbar mit der Anzeige über dem Kopf. Nicht, solange du bewusstlos bist. Die Zeus-Oberfläche hat eine eigene Einstellung.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerHud_displayName">
+            <English>On the HUD</English>
+            <German>Auf dem HUD</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerHud_notification">
+            <English>Notification</English>
+            <German>Benachrichtigung</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerHud_off">
+            <English>Off</English>
+            <German>Aus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerHud_subtitles">
+            <English>Subtitles with direction</English>
+            <German>Untertitel mit Richtung</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerIcon_bubble">
+            <English>Speech bubble</English>
+            <German>Sprechblase</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerIcon_description">
+            <English>What you see above the head of a nearby player for as long as they speak a language other than yours: its abbreviation, or "?" if you don't know it, bigger the louder they are. As a speech bubble, as plain text, or as a marker: text with a small arrow, and an arrow at the edge of the screen for speakers you are not looking at. Not while you are unconscious. The Zeus interface has its own setting.</English>
+            <German>Was du über dem Kopf eines Spielers in der Nähe siehst, solange er eine andere Sprache spricht als du: ihre Abkürzung, oder "?", wenn du sie nicht kennst, je lauter, desto größer. Als Sprechblase, als reiner Text oder als Markierung: Text mit kleinem Pfeil, und ein Pfeil am Bildschirmrand für Sprecher, die du gerade nicht ansiehst. Nicht, solange du bewusstlos bist. Die Zeus-Oberfläche hat eine eigene Einstellung.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerIcon_displayName">
+            <English>Above the head</English>
+            <German>Über dem Kopf</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerIcon_marker">
+            <English>Marker with arrow</English>
+            <German>Markierung mit Pfeil</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerIcon_off">
+            <English>Off</English>
+            <German>Aus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerIcon_text">
+            <English>Plain text</English>
+            <German>Reiner Text</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerSides_allied">
+            <English>Allied sides</English>
+            <German>Verbündeten Seiten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerSides_description">
+            <English>Whose language you see, above the head and on the HUD. Allied sides: your own side and every side it is friendly to, usually civilians too. Everyone: also enemies within voice range; the notification names them.</English>
+            <German>Wessen Sprache du siehst, über dem Kopf und auf dem HUD. Verbündete Seiten: deine eigene Seite und jede, der sie freundlich gesinnt ist, normalerweise auch Zivilisten. Alle: auch Gegner in Hörweite; die Benachrichtigung nennt ihren Namen.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerSides_displayName">
+            <English>Show speakers of</English>
+            <German>Sprecher anzeigen von</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerSides_everyone">
+            <English>Everyone</English>
+            <German>Allen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_speakerSides_own">
+            <English>Own side</English>
+            <German>Eigener Seite</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_subtitle_shout">
+            <English>%1 (shout)</English>
+            <German>%1 (schreit)</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_subtitle_unknown">
+            <English>Unknown</English>
+            <German>Unbekannt</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_subtitle_whisper">
+            <English>%1 (whisper)</English>
+            <German>%1 (flüstert)</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_subtitlesGrid_description">
+            <English>Shows the languages of nearby speakers and the direction to them.</English>
+            <German>Zeigt die Sprachen von Sprechern in der Nähe und die Richtung zu ihnen.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_subtitlesGrid_displayName">
+            <English>ACRE2 - Babel Subtitles</English>
+            <German>ACRE2 - Babel-Untertitel</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_wallOpacity_description">
+            <English>How visible the speech bubble, text or marker stays while a wall, a vehicle or terrain is between you and the speaker. Also counts for the marker's arrows at the edge of the screen. 0% = hidden, 100% = no difference. Subtitles don't fade, but 0% hides them there too. Other people standing in between make no difference.</English>
+            <German>Wie sichtbar Sprechblase, Text oder Markierung bleiben, solange eine Wand, ein Fahrzeug oder Gelände zwischen dir und dem Sprecher ist. Gilt auch für die Pfeile der Markierung am Bildschirmrand. 0 % = ausgeblendet, 100 % = kein Unterschied. Untertitel werden nicht blasser, aber bei 0 % dort auch ausgeblendet. Andere Personen dazwischen machen keinen Unterschied.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_wallOpacity_displayName">
+            <English>Opacity behind walls</English>
+            <German>Deckkraft hinter Wänden</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusHud_description">
+            <English>The same as for nearby speakers, but while you have the Zeus interface open: for players of every side who are talking near the Zeus camera, with every language named.</English>
+            <German>Dasselbe wie bei Sprechern in der Nähe, aber bei geöffneter Zeus-Oberfläche: für Spieler jeder Seite, die in der Nähe der Zeus-Kamera reden, mit Namen jeder Sprache.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusHud_displayName">
+            <English>Speakers: on the HUD</English>
+            <German>Sprecher: auf dem HUD</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusIcon_description">
+            <English>The same as for nearby speakers, but while you have the Zeus interface open: for players of every side who are talking near the Zeus camera, with every language named. The marker has no arrows at the edge of the screen here.</English>
+            <German>Dasselbe wie bei Sprechern in der Nähe, aber bei geöffneter Zeus-Oberfläche: für Spieler jeder Seite, die in der Nähe der Zeus-Kamera reden, mit Namen jeder Sprache. Die Markierung hat hier keine Pfeile am Bildschirmrand.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusIcon_displayName">
+            <English>Speakers: above the head</English>
+            <German>Sprecher: über dem Kopf</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusOwnLanguage_description">
+            <English>With the Zeus interface open, also shows the speech bubble, text, marker or subtitle for players who speak the language you currently speak, so you see everyone who is talking.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche Sprechblase, Text, Markierung oder Untertitel auch bei Spielern, die die Sprache sprechen, die du gerade sprichst, damit du jeden siehst, der redet.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusOwnLanguage_displayName">
+            <English>Speakers: also my language</English>
+            <German>Sprecher: auch meine Sprache</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusRange_description">
+            <English>With the Zeus interface open: maximum distance in metres from the Zeus camera for everything shown about speakers, for a speaker at normal voice volume. Shorter when they whisper, longer when they shout.</English>
+            <German>Bei geöffneter Zeus-Oberfläche: maximale Entfernung in Metern von der Zeus-Kamera für alle Anzeigen zu Sprechern, bei normaler Sprechlautstärke. Kürzer beim Flüstern, weiter beim Schreien.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusRange_displayName">
+            <English>Range</English>
+            <German>Reichweite</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTagsAll_description">
+            <English>Tags for every language a player knows, the one they currently speak highlighted and first; zoomed out only that one. Off: only the one they currently speak.</English>
+            <German>Schilder für jede Sprache, die ein Spieler kennt, die gerade gesprochene hervorgehoben und vorne; herausgezoomt nur diese. Aus: nur die, die er gerade spricht.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTagsAll_displayName">
+            <English>Language tags: all languages</English>
+            <German>Sprach-Schilder: alle Sprachen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_always">
+            <English>Always</English>
+            <German>Immer</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_description">
+            <English>Small tags next to every player in the Zeus interface with the languages they speak, even if they are not talking. By default only while you hold the key "Show Babel language tags" (I, can be changed in the controls under ACRE2 Zeus).</English>
+            <German>Kleine Schilder neben jedem Spieler in der Zeus-Oberfläche mit den Sprachen, die er spricht, auch wenn er nichts sagt. Standardmäßig nur, solange du die Taste "Babel-Sprach-Schilder anzeigen" hältst (I, änderbar in der Steuerung unter ACRE2 Zeus).</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_displayName">
+            <English>Language tags</English>
+            <German>Sprach-Schilder</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_key">
+            <English>While the key is held</English>
+            <German>Solange die Taste gehalten wird</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusTags_off">
+            <English>Off</English>
+            <German>Aus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusThroughWalls_description">
+            <English>With the Zeus interface open, shows the speech bubble, text, marker or subtitle through walls, vehicles and terrain.</English>
+            <German>Zeigt bei geöffneter Zeus-Oberfläche Sprechblase, Text, Markierung oder Untertitel auch durch Wände, Fahrzeuge und Gelände.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_babel_zeusThroughWalls_displayName">
+            <English>Speakers: through walls</English>
+            <German>Sprecher: durch Wände</German>
+        </Key>
+    </Package>
+</Project>
