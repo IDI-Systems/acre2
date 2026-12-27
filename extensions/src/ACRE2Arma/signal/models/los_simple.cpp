@@ -3,6 +3,7 @@
 #include <glm/geometric.hpp>
 #include <glm/gtx/vector_angle.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <mutex>
 #include <thread>
@@ -86,13 +87,7 @@ float32_t acre::signal::model::los_simple::itu(const float32_t h, const float32_
 }
 
 acre::signal::model::multipath::multipath(map_p map_) : los_simple(map_) {
-    const uint32_t peak_grid_size = static_cast<uint32_t>(std::ceil(_map->map_size()*_map->cell_size()/1000.0F));
-    _peak_buckets.resize(static_cast<size_t>(std::pow(peak_grid_size, 2u)));
-    for (auto peak : _map->peaks) {
-        const int32_t x = static_cast<int32_t>(std::floor(peak.x / 1000.0F));
-        const int32_t y = static_cast<int32_t>(std::floor(peak.y / 1000.0F));
-        _peak_buckets[x * peak_grid_size + y].push_back(peak);
-    }
+
 }
 
 acre::signal::model::multipath::~multipath() {
@@ -129,17 +124,12 @@ void acre::signal::model::multipath::process(result *const result_, const glm::v
     const float32_t distance_3d = glm::distance(tx_pos_, rx_pos_);
     const float32_t searchDistance = search_distance(frequency_, power_);
 
-    int32_t search_size = static_cast<int32_t>(searchDistance * 2.0F / 1000.0F);
-
-    if (search_size % 2 == 0) {
-        search_size++;
-    }
-
     {
         const std::lock_guard<std::mutex> lock(peak_mutex);
-        if ((tx_pos_.x != _cached_tx_pos.x) || (tx_pos_.y != _cached_tx_pos.y)) {
-            get_peaks_spiral(tx_pos_.x, tx_pos_.y, search_size, search_size, _cached_peaks);
+        if ((tx_pos_.x != _cached_tx_pos.x) || (tx_pos_.y != _cached_tx_pos.y) || (searchDistance != _cached_search_distance)) {
+            get_closest_peaks(tx_pos_, searchDistance, _cached_peaks);
             _cached_tx_pos = tx_pos_;
+            _cached_search_distance = searchDistance;
         }
     }
 
@@ -279,38 +269,20 @@ void acre::signal::model::multipath::process(result *const result_, const glm::v
     }
 }
 
-void acre::signal::model::multipath::get_peaks_spiral(const float32_t pos_x, const float32_t pos_y, const int32_t size_x, const int32_t size_y, std::vector<glm::vec3> &peaks) {
-    const int32_t peak_grid_size = static_cast<int32_t>(std::ceil(_map->map_size()*_map->cell_size() / 1000.0F));
-    const int32_t peak_grid_x = static_cast<int32_t>(std::floor(pos_x / 1000.0f));
-    const int32_t peak_grid_y = static_cast<int32_t>(std::floor(pos_y / 1000.0f));
+void acre::signal::model::multipath::get_closest_peaks(const glm::vec3 &pos, const float32_t max_distance, std::vector<glm::vec3> &peaks) {
+    const glm::vec2 pos_2d(pos.x, pos.y);
 
-    int32_t x = 0;
-    int32_t y = 0;
-    int32_t dx = 0;
-    int32_t dy = -1;
-
-    int32_t t = std::max(size_x, size_y);
-    const int32_t max_i = t*t;
-    for (int32_t i = 0; i < max_i; i++) {
-        if ((-size_x / 2 <= x) && (x <= size_x / 2) && (-size_y / 2 <= y) && (y <= size_y / 2)) {
-            if (((peak_grid_x + x) >= 0)
-                    && ((peak_grid_x + x) < (peak_grid_size - 1))
-                    && ((peak_grid_y + y) >= 0)
-                    && ((peak_grid_y + y) < (peak_grid_size - 1))) {
-                const int32_t peak_index = (peak_grid_x + x) * peak_grid_size + peak_grid_y + y;
-                if (_peak_buckets[peak_index].size() > 0) {
-                    peaks.insert(peaks.end(), _peak_buckets[peak_index].begin(), _peak_buckets[peak_index].end());
-                }
-            }
+    peaks.clear();
+    for (const glm::vec3 &peak : _map->peaks) {
+        if (glm::distance(pos_2d, glm::vec2(peak.x, peak.y)) <= max_distance) {
+            peaks.push_back(peak);
         }
-        if ((x == y) || ((x < 0) && (x == -y)) || ((x > 0) && (x == 1 - y))) {
-            t = dx;
-            dx = -dy;
-            dy = t;
-        }
-        x += dx;
-        y += dy;
     }
+
+    // Only the first usable peaks are used, so the order decides which ones. A grid would change them at the borders of its cells
+    std::sort(peaks.begin(), peaks.end(), [&pos_2d](const glm::vec3 &a, const glm::vec3 &b) {
+        return glm::distance(pos_2d, glm::vec2(a.x, a.y)) < glm::distance(pos_2d, glm::vec2(b.x, b.y));
+    });
 }
 
 float32_t acre::signal::model::multipath::phase(const float32_t path_distance, const float32_t f_Mhz) {
