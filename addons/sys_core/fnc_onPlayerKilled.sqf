@@ -23,6 +23,18 @@ if (_unit == acre_player) then {
     {
         _x closeDisplay 0;
     } forEach (allDisplays select {ctrlIDD _x in [31337, 31532]});
+
+    // Dialogs can disappear on death without running their onUnload, their open state would then block opening any dialog again
+    // Wait for the closing to finish, nothing is left to do if onUnload did run
+    [{
+        if (EGVAR(sys_radio,currentRadioDialog) != "") then {
+            ["closeGui"] call EFUNC(sys_data,guiInteractEvent);
+        };
+        if (EGVAR(sys_intercom,guiOpened)) then {
+            call EFUNC(sys_intercom,closeGui);
+        };
+    }] call CBA_fnc_execNextFrame;
+
     LOG("enter self death");
     // its ourself, reset our consistent values
     GVAR(globalVolume) = 1.0;
