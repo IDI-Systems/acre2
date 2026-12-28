@@ -45,23 +45,16 @@ if (!hasInterface) exitWith {};
 // ACE blocks input with its own dialog while unconscious, which does not pass through CBA keybinds
 ["ace_unconscious", {
     params ["_unit", "_unconscious"];
-    if (!_unconscious || {!(_unit in [player, acre_player])}) exitWith {};
-
-    // Dialog is recreated after using Zeus, pause menu etc., so keep checking for a new one
-    [{
-        params ["_unit", "_pfhID"];
-
-        if (!alive _unit || {!(_unit getVariable ["ACE_isUnconscious", false])}) exitWith {
-            [_pfhID] call CBA_fnc_removePerFrameHandler;
-        };
-
-        private _display = uiNamespace getVariable ["ace_common_dlgDisableMouse", displayNull];
-        if (isNull _display || {_display getVariable [QGVAR(passthroughKeysAdded), false]}) exitWith {};
-
-        _display setVariable [QGVAR(passthroughKeysAdded), true];
-        [_display, false] call EFUNC(sys_core,addDisplayPassthroughKeys);
-    }, 0.25, _unit] call CBA_fnc_addPerFrameHandler;
+    if (_unit isEqualTo ACE_player) then {
+        [_unconscious] call FUNC(handleUnconscious);
+    };
 }] call CBA_fnc_addEventHandler;
+
+// Controlled unit can already be unconscious when switching to it (JIP, team switch, Zeus remote control)
+["unit", {
+    params ["_unit"];
+    [_unit getVariable ["ACE_isUnconscious", false]] call FUNC(handleUnconscious);
+}, true] call CBA_fnc_addPlayerEventHandler;
 
 // Notification displays
 [IDD_SPEC_DISPLAY] call EFUNC(api,addNotificationDisplay);
