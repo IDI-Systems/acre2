@@ -68,7 +68,7 @@ Index | Description | Datatype(s) | Default Value
 0 | Base classname of the rack (Without ID)  | STRING | ""
 1 | Rackname - this is diplayed to the user. Ideally short  | STRING | ""
 2 | Rack short name - displayed in GUI information. Max 4 characters  | STRING | ""
-3 | Is mounted radio removable  | BOOLEAN | false
+3 | Is mounted radio removable  | BOOL | false
 4 | Access - Determines who can use the rack  | ARRAY | ["inside"]
 5 | Disabled positions - Blacklist rack use positions  | ARRAY | []
 6 | Base classname of the mounted radio (Without ID). Empty string for no radio  | STRING | ""
@@ -187,7 +187,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Language ID  | STRING
+Language ID (or false on bad input)  | STRING or BOOL
 
 __Example__
 
@@ -283,7 +283,7 @@ __Parameters__
 
 Index | Description | Datatype(s) | Default Value
 --- | --- | --- | ---
-None | Language IDs  | ARRAY | 
+0 | Language ID  | STRING | 
 
 __Return Value__
 
@@ -310,15 +310,13 @@ __Parameters__
 
 Index | Description | Datatype(s) | Default Value
 --- | --- | --- | ---
-None | Array of sides and languages  | ARRAY | 
+0 | Side and languages  | ARRAY | 
 0 | Side  | SIDE | 
 1 | Language display name  | STRING | 
 
 __Return Value__
 
-Description | Datatype(s)
---- | ---
-Setup successful  | BOOL
+None
 
 __Example__
 
@@ -347,7 +345,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Copy preset successful  | BOOLEAN
+Copy preset successful  | BOOL
 
 __Example__
 
@@ -502,7 +500,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Channel number. Returns -1 if no active radio or the channel can't be found.  | NUMBER
+Channel number (or array for PRC77). Returns -1 if no active radio or the channel can't be found.  | NUMBER or ARRAY
 
 __Example__
 
@@ -637,30 +635,6 @@ _mpttRadioList = [] call acre_api_fnc_getMultiPushToTalkAssignment;
 
 ---
 
-### acre_api_fnc_getPTTDelay
-__Description__
-
-Gets the current delay value for releasing radio PTT events. The default value for this is 200ms, or 0.2
-
-__Parameters__
-
-None
-
-__Return Value__
-
-Description | Datatype(s)
---- | ---
-The delay time in seconds to release PTT radio events.  | NUMBER
-
-__Example__
-
-```sqf
-_delay = [] call acre_api_fnc_getPTTDelay
-```
-
-
----
-
 ### acre_api_fnc_getPreset
 __Description__
 
@@ -772,6 +746,30 @@ _presetData = ["ACRE_PRC152", "default"] call acre_api_fnc_getPresetData;
 
 ---
 
+### acre_api_fnc_getPTTDelay
+__Description__
+
+Gets the current delay value for releasing radio PTT events. The default value for this is 200ms, or 0.2
+
+__Parameters__
+
+None
+
+__Return Value__
+
+Description | Datatype(s)
+--- | ---
+The delay time in seconds to release PTT radio events.  | NUMBER
+
+__Example__
+
+```sqf
+_delay = [] call acre_api_fnc_getPTTDelay
+```
+
+
+---
+
 ### acre_api_fnc_getRadioAudioSource
 __Description__
 
@@ -815,7 +813,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Radio ID  | STRING
+Radio ID (or nil if not found)  | STRING or NIL
 
 __Example__
 
@@ -842,7 +840,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Channel number, 1-N depending on the radio  | NUMBER
+Channel number, 1-N depending on the radio (or array for PRC77)  | NUMBER or ARRAY
 
 __Example__
 
@@ -868,7 +866,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-TRUE if radio is ON, False if the radio is OFF  | BOOLEAN
+TRUE if radio is ON, False if the radio is OFF (or -1 if not valid)  | BOOL or NUMBER
 
 __Example__
 
@@ -944,7 +942,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-AI enabled  | NUMBER
+AI enabled (or false if setting not ready)  | NUMBER or BOOL
 
 __Example__
 
@@ -974,6 +972,58 @@ __Example__
 
 ```sqf
 _ret = [] call acre_api_fnc_getSelectableVoiceCurve;
+```
+
+
+---
+
+### acre_api_fnc_getVehicleRacks
+__Description__
+
+Gets all racks in a vehicle.
+
+__Parameters__
+
+Index | Description | Datatype(s) | Default Value
+--- | --- | --- | ---
+0 | Vehicle  | OBJECT | 
+
+__Return Value__
+
+Description | Datatype(s)
+--- | ---
+List of vehicle racks  | ARRAY
+
+__Example__
+
+```sqf
+[cursorTarget] call acre_api_fnc_getVehicleRacks
+```
+
+
+---
+
+### acre_api_fnc_getVehicleRacksPreset
+__Description__
+
+Gets the preset name used for initialising the vehicle racks.
+
+__Parameters__
+
+Index | Description | Datatype(s) | Default Value
+--- | --- | --- | ---
+0 | Vehicle  | OBJECT | objNull
+
+__Return Value__
+
+Description | Datatype(s)
+--- | ---
+Preset name ("" if undefined)  | STRING
+
+__Example__
+
+```sqf
+[cursorTarget] call acre_api_fnc_getVehicleRacksPreset
 ```
 
 
@@ -1070,58 +1120,6 @@ __Example__
 
 ```sqf
 [] call acre_api_fnc_getVOIPServerUID
-```
-
-
----
-
-### acre_api_fnc_getVehicleRacks
-__Description__
-
-Gets all racks in a vehicle.
-
-__Parameters__
-
-Index | Description | Datatype(s) | Default Value
---- | --- | --- | ---
-0 | Vehicle  | OBJECT | 
-
-__Return Value__
-
-Description | Datatype(s)
---- | ---
-List of vehicle racks  | ARRAY
-
-__Example__
-
-```sqf
-[cursorTarget] call acre_api_fnc_getVehicleRacks
-```
-
-
----
-
-### acre_api_fnc_getVehicleRacksPreset
-__Description__
-
-Gets the preset name used for initialising the vehicle racks.
-
-__Parameters__
-
-Index | Description | Datatype(s) | Default Value
---- | --- | --- | ---
-0 | Vehicle  | OBJECT | objNull
-
-__Return Value__
-
-Description | Datatype(s)
---- | ---
-Preset name ("" if undefined)  | STRING
-
-__Example__
-
-```sqf
-[cursorTarget] call acre_api_fnc_getVehicleRacksPreset
 ```
 
 
@@ -1279,7 +1277,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Has base radio  | BOOLEAN
+Has base radio  | BOOL
 
 __Example__
 
@@ -1306,7 +1304,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Has kind of radio  | BOOLEAN
+Has kind of radio  | BOOL
 
 __Example__
 
@@ -1332,7 +1330,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Whether the unit or player has a radio  | BOOLEAN
+Whether the unit or player has a radio  | BOOL
 
 __Example__
 
@@ -1387,7 +1385,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Is base radio  | BOOLEAN
+Is base radio  | BOOL
 
 __Example__
 
@@ -1413,7 +1411,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Broadcasting  | BOOLEAN
+Broadcasting  | BOOL
 
 __Example__
 
@@ -1437,7 +1435,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-All radios on unit are initialized  | BOOLEAN
+All radios on unit are initialized  | BOOL
 
 __Example__
 
@@ -1464,7 +1462,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Whether the provided item is of the radio base type  | BOOLEAN
+Whether the provided item is of the radio base type  | BOOL
 
 __Example__
 
@@ -1517,7 +1515,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Whether the provided object class name is a radio or not  | BOOLEAN
+Whether the provided object class name is a radio or not  | BOOL
 
 __Example__
 
@@ -1569,7 +1567,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Is unit speaking  | BOOLEAN
+Is unit speaking  | BOOL
 
 __Example__
 
@@ -1809,7 +1807,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -1835,7 +1833,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -1968,7 +1966,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Success  | BOOLEAN
+Success  | BOOL
 
 __Example__
 
@@ -1994,7 +1992,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -2003,32 +2001,6 @@ _personalRadio = [“ACRE_PRC343”] call acre_api_fnc_getRadioByType;
 _handheldRadio = [“ACRE_PRC152”] call acre_api_fnc_getRadioByType;
 _manpackRadio = [“ACRE_PRC117F”] call acre_api_fnc_getRadioByType;
 _success = [ [ _personalRadio, _handheldRadio, _manpackRadio ] ] call acre_api_fnc_setMultiPushToTalkAssignment;
-```
-
-
----
-
-### acre_api_fnc_setPTTDelay
-__Description__
-
-The amount of time in seconds to delay releasing the radio PTT key.
-
-__Parameters__
-
-Index | Description | Datatype(s) | Default Value
---- | --- | --- | ---
-0 | Delay in seconds between 0 and 1.  | NUMBER | 
-
-__Return Value__
-
-Description | Datatype(s)
---- | ---
-Successful  | BOOLEAN
-
-__Example__
-
-```sqf
-_delay = [0.2] call acre_api_fnc_setPTTDelay;
 ```
 
 
@@ -2050,7 +2022,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -2081,7 +2053,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -2104,7 +2076,7 @@ Index | Description | Datatype(s) | Default Value
 --- | --- | --- | ---
 0 | Radio Base class  | STRING | 
 1 | Preset name  | STRING | 
-2 | Channel number  | NUMBER | 
+2 | Channel number  | NUMBER or STRING | 
 3 | Field name  | STRING | 
 4 | value  | ANY | 
 
@@ -2112,7 +2084,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Success on setting the channel field data  | BOOLEAN
+Success on setting the channel field data  | BOOL
 
 __Example__
 
@@ -2140,12 +2112,38 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
 ```sqf
 _success = ["ACRE_PRC152", "new_preset", _presetData] call acre_api_fnc_setPresetData;
+```
+
+
+---
+
+### acre_api_fnc_setPTTDelay
+__Description__
+
+The amount of time in seconds to delay releasing the radio PTT key.
+
+__Parameters__
+
+Index | Description | Datatype(s) | Default Value
+--- | --- | --- | ---
+0 | Delay in seconds between 0 and 1.  | NUMBER | 
+
+__Return Value__
+
+Description | Datatype(s)
+--- | ---
+Successful  | BOOL
+
+__Example__
+
+```sqf
+_delay = [0.2] call acre_api_fnc_setPTTDelay;
 ```
 
 
@@ -2171,7 +2169,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Success  | BOOLEAN
+Success  | BOOL
 
 __Example__
 
@@ -2198,7 +2196,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -2225,7 +2223,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -2252,7 +2250,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Success  | BOOLEAN
+Success  | BOOL
 
 __Example__
 
@@ -2280,7 +2278,7 @@ __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
@@ -2324,18 +2322,82 @@ __Parameters__
 
 Index | Description | Datatype(s) | Default Value
 --- | --- | --- | ---
-0 | true or false on whether the unit should locally be considered a spectator  | BOOLEAN | 
+0 | true or false on whether the unit should locally be considered a spectator  | BOOL | 
 
 __Return Value__
 
 Description | Datatype(s)
 --- | ---
-Successful  | BOOLEAN
+Successful  | BOOL
 
 __Example__
 
 ```sqf
 _ret = [true] call acre_api_fnc_setSpectator;
+```
+
+
+---
+
+### acre_api_fnc_setupMission
+__Description__
+
+This function generically sets up a mission so that each side will have their own radios as well as
+speak their own separate languages. Further API calls will be needed to allow them to speak to each
+other, or configure specific intermingling channels.
+This function should allow for the most basic and common TVT and gameplay setups; allowing for different
+radios that do not interfere, as well as different languages. Call this on all clients.
+
+__Parameters__
+
+Index | Description | Datatype(s) | Default Value
+--- | --- | --- | ---
+0 | Babel - true to set up a unique babel language for each side.  | BOOL | 
+1 | Radio - true to set up different frequencies for each side by using different presets.  | BOOL | 
+
+__Return Value__
+
+None
+
+__Example__
+
+```sqf
+[true, true] call acre_api_fnc_setupMission;
+```
+
+
+---
+
+### acre_api_fnc_setupRadios
+__Description__
+
+When run locally, it will set the currently carried radios to the selected channels.
+
+__Parameters__
+
+Index | Description | Datatype(s) | Default Value
+--- | --- | --- | ---
+0 | Radio setting  | ARRAY | 
+0 | Radio Type (Base Class)  | STRING | 
+1 | Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz])  | NUMBER or ARRAY | 
+
+__Return Value__
+
+Description | Datatype(s)
+--- | ---
+Successful  | BOOL
+
+__Example__
+
+```sqf
+_success = [ ["ACRE_PRC343", [2,3]], ["ACRE_PRC152", 3], ["ACRE_PRC77", [31,15]] ] call acre_api_fnc_setupRadios;
+// Will set PRC343 to Ch2 Blk3, PRC152 to Ch3 and PRC77 to 31.15 MHz
+
+_success = [ ["ACRE_PRC343", 6], ["ACRE_PRC152", 2], ["ACRE_PRC152", 3] ] call acre_api_fnc_setupRadios;
+// Will set PRC343 to Ch6 Blk1, the first PRC152 to Ch2 and the second PRC152 to Ch3
+
+_success = [ ["ACRE_SEM52SL", 8], ["ACRE_SEM70", [34,075]] ] call acre_api_fnc_setupRadios;
+// Will set SEM52SL to Ch8 and SEM70 to 34.075 MHz
 ```
 
 
@@ -2363,70 +2425,6 @@ __Example__
 
 ```sqf
 [cursorTarget, "default4"] call acre_api_fnc_setVehicleRacksPreset
-```
-
-
----
-
-### acre_api_fnc_setupMission
-__Description__
-
-This function generically sets up a mission so that each side will have their own radios as well as
-speak their own separate languages. Further API calls will be needed to allow them to speak to each
-other, or configure specific intermingling channels.
-This function should allow for the most basic and common TVT and gameplay setups; allowing for different
-radios that do not interfere, as well as different languages. Call this on all clients.
-
-__Parameters__
-
-Index | Description | Datatype(s) | Default Value
---- | --- | --- | ---
-0 | Babel - true to set up a unique babel language for each side.  | BOOLEAN | 
-1 | Radio - true to set up different frequencies for each side by using different presets.  | BOOLEAN | 
-
-__Return Value__
-
-None
-
-__Example__
-
-```sqf
-[true, true] call acre_api_fnc_setupMission;
-```
-
-
----
-
-### acre_api_fnc_setupRadios
-__Description__
-
-When run locally, it will set the currently carried radios to the selected channels.
-
-__Parameters__
-
-Index | Description | Datatype(s) | Default Value
---- | --- | --- | ---
-None | [RadioSetting1, RadioSetting2, ...]  | ARRAY | 
-0 | Radio Type (Base Class)  | STRING | 
-1 | Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz]) <INTEGER> or  | ARRAY | 
-
-__Return Value__
-
-Description | Datatype(s)
---- | ---
-Successful  | BOOLEAN
-
-__Example__
-
-```sqf
-_success = [ ["ACRE_PRC343", [2,3]], ["ACRE_PRC152", 3], ["ACRE_PRC77", [31,15]] ] call acre_api_fnc_setupRadios;
-// Will set PRC343 to Ch2 Blk3, PRC152 to Ch3 and PRC77 to 31.15 MHz
-
-_success = [ ["ACRE_PRC343", 6], ["ACRE_PRC152", 2], ["ACRE_PRC152", 3] ] call acre_api_fnc_setupRadios;
-// Will set PRC343 to Ch6 Blk1, the first PRC152 to Ch2 and the second PRC152 to Ch3
-
-_success = [ ["ACRE_SEM52SL", 8], ["ACRE_SEM70", [34,075]] ] call acre_api_fnc_setupRadios;
-// Will set SEM52SL to Ch8 and SEM70 to 34.075 MHz
 ```
 
 
