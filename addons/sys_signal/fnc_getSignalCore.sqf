@@ -20,7 +20,11 @@
 
 params ["_f", "_mW", "_receiverClass", "_transmitterClass"];
 
-private _count = (missionNamespace getVariable [_transmitterClass + "_running_count", 0]) max 0;
+// Each receiver has its own antennas and sensitivity, so results can't be shared between receivers of the same transmitter
+private _receivers = GVAR(signalCache) getOrDefault [toLowerANSI _transmitterClass, createHashMap, true];
+private _cacheEntry = _receivers getOrDefault [toLowerANSI _receiverClass, [0, -992, "", 0], true];
+
+private _count = _cacheEntry select 0;
 if (_count == 0) then {
     private _rxAntennas = [_receiverClass] call EFUNC(sys_components,findAntenna);
     private _txAntennas = [_transmitterClass] call EFUNC(sys_components,findAntenna);
@@ -59,14 +63,13 @@ if (_count == 0) then {
                 ],
                 2,
                 FUNC(handleSignalReturn),
-                [_transmitterClass, _receiverClass]
+                [_receiverClass, _cacheEntry]
             ] call EFUNC(sys_core,callExt);
         } forEach _rxAntennas;
     } forEach _txAntennas;
-    missionNamespace setVariable [_transmitterClass + "_running_count", _count];
+    _cacheEntry set [0, _count];
 };
-private _maxSignal = missionNamespace getVariable [_transmitterClass + "_best_signal", -992];
-private _Px = missionNamespace getVariable [_transmitterClass + "_best_px", 0];
+_cacheEntry params ["", "_maxSignal", "", "_Px"];
 
 if (ACRE_SIGNAL_DEBUGGING > 0) then {
     private _signalTrace = missionNamespace getVariable [_transmitterClass + "_signal_trace", []];

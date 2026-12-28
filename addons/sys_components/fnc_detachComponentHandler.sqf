@@ -23,9 +23,11 @@ params ["_radioID", "", "_data", "_radioData", ""];
 TRACE_3("detachComponentHandler",_radioID,_data,_radioData);
 
 // clear out their signal caches from sys_signal call backs.
-missionNamespace setVariable [_radioId + "_best_signal", -992];
-missionNamespace setVariable [_radioId + "_best_px", 0];
-missionNamespace setVariable [_radioId + "_best_ant", ""];
+private _radioKey = toLowerANSI _radioId;
+EGVAR(sys_signal,signalCache) deleteAt _radioKey;
+{
+    _y deleteAt _radioKey;
+} forEach EGVAR(sys_signal,signalCache);
 
 private _childConnector = _data select 0; // this is the connector on this event's device
 

@@ -6,6 +6,9 @@ PREP_RECOMPILE_START;
 #include "XEH_PREP.hpp"
 PREP_RECOMPILE_END;
 
+// Transmitter ID -> receiver ID -> [pending calculations, best signal (dBm), best antenna pair, signal quality]
+GVAR(signalCache) = createHashMap;
+
 if (hasInterface) then {
     DGVAR(showSignalHint) = false;
     DGVAR(terrainScaling) = 1;
