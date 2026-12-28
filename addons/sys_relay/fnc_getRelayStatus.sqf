@@ -25,16 +25,9 @@ private _radios = [_relay] call FUNC(getRelayRadios);
 
 private _frequencies = [];
 if (_active) then {
-    if (_radios isEqualTo [] && {isNull (_relay get "rackObject")} && {GVAR(behaviour) == BEHAVIOUR_ALL}) then {
-        _frequencies pushBack [0, 1e6]; // Needs no radio
-    };
     {
-        private _state = [_x] call FUNC(getRadioState);
-        if (_state isNotEqualTo []) then {
-            _state params ["_frequency", "", "_range"];
-            _frequencies pushBackUnique ([_range, [_frequency, _frequency]] select (GVAR(behaviour) == BEHAVIOUR_SELECTED));
-        };
-    } forEach _radios;
+        _frequencies pushBackUnique (_x select 2);
+    } forEach ([_relay, _radios] call FUNC(getRelayChannels));
 };
 
 createHashMapFromArray [

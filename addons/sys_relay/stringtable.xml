@@ -14,8 +14,8 @@
             <German>Einfach - Alle Kanäle</German>
         </Key>
         <Key ID="STR_ACRE_sys_relay_behaviour_description">
-            <English>What all relays forward.\nAll Channels: everything the radios of a relay can receive.\nSelected Channels: only the channels its radios are set to. A relay without a radio forwards nothing.</English>
-            <German>Was alle Relais weiterleiten.\nAlle Kanäle: alles, was die Funkgeräte eines Relais empfangen können.\nAusgewählte Kanäle: nur die Kanäle, auf die seine Funkgeräte eingestellt sind. Ein Relais ohne Funkgerät leitet nichts weiter.</German>
+            <English>What all relays forward.\nAll Channels: everything the radios of a relay can receive.\nSelected Channels: only the channels its radios are set to. A relay without a radio forwards the channels the mission has set for it.</English>
+            <German>Was alle Relais weiterleiten.\nAlle Kanäle: alles, was die Funkgeräte eines Relais empfangen können.\nAusgewählte Kanäle: nur die Kanäle, auf die seine Funkgeräte eingestellt sind. Ein Relais ohne Funkgerät leitet die Kanäle weiter, die die Mission dafür festgelegt hat.</German>
         </Key>
         <Key ID="STR_ACRE_sys_relay_behaviour_displayName">
             <English>Relay Behaviour</English>
@@ -38,8 +38,8 @@
             <German>Kanal von Funkgerät 3</German>
         </Key>
         <Key ID="STR_ACRE_sys_relay_channel_tooltip">
-            <English>Channel the radio is set to at the start, 1 to 99.</English>
-            <German>Kanal, auf den das Funkgerät zu Beginn eingestellt ist, 1 bis 99.</German>
+            <English>Channel the radio is set to at the start, 1 to 100. With any other number the radio is switched off.</English>
+            <German>Kanal, auf den das Funkgerät zu Beginn eingestellt ist, 1 bis 100. Bei jeder anderen Zahl ist das Funkgerät aus.</German>
         </Key>
         <Key ID="STR_ACRE_sys_relay_enabled_description">
             <English>Relays forward transmissions that would not reach a radio directly.</English>

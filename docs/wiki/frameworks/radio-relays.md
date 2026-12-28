@@ -11,7 +11,7 @@ The towers `acre_sys_relay_towerMedium` and `acre_sys_relay_towerLarge` have the
 | Attribute | Meaning | Default |
 | --------- | ------- | ------- |
 | Relay On | Whether the relay is switched on at the start | On |
-| Channel of Radio 1 to 3 | Channel of each radio at the start | 1, 2, 3 |
+| Channel of Radio 1 to 3 | Channel of each radio at the start. A radio without that channel is switched off | 1, 2, 3 |
 
 The radios are set up by the first player who is ready, with that player's preset. Until then a tower doesn't forward anything.
 
@@ -22,7 +22,7 @@ What relays forward is one CBA setting for all of them, **Relay Behaviour** (`ac
 | Value | Name | Relays forward |
 | ----- | ---- | -------------- |
 | `"all"` (default) | Simple - All Channels | Everything in the range of their radios |
-| `"selected"` | Simple - Selected Channels | Only the channels their radios are set to |
+| `"selected"` | Simple - Selected Channels | Only the channels their radios are set to. Channels that receive and send on different frequencies are left out |
 
 ## Any Object as a Relay
 
@@ -40,15 +40,35 @@ What relays forward is one CBA setting for all of them, **Relay Behaviour** (`ac
 | ------- | ---- | ------- | ------- |
 | `active` | BOOL | `true` | On from the start. Ignored for an object that already is a relay |
 | `antenna` | STRING | `"ACRE_643CM_VHF_TNC"` | Class of the antenna, see [Class Names](/wiki/class-names) |
+| `channels` | ARRAY | `[]` | Channels, see [below](#preset-and-channels) |
 | `height` | NUMBER | `6` | Height of the antenna above the position of the object in m |
 | `power` | NUMBER | `5000` | Transmit power in mW, for a relay without radios |
 | `powerFactor` | NUMBER | `1` | Factor for the transmit power of its radios |
+| `preset` | STRING | `""` | Preset, see [below](#preset-and-channels) |
 | `radio` | STRING | `""` | ID of the radio it uses |
 | `rackObject` | OBJECT | `objNull` | Object with racks, the relay uses the radios in them |
 
-A relay with neither `radio` nor `rackObject` needs no radio. It forwards every frequency with "Simple - All Channels" and nothing with "Simple - Selected Channels".
+A relay with neither `radio` nor `rackObject` needs no radio. It forwards every frequency with "Simple - All Channels" and only its `channels` with "Simple - Selected Channels".
 
 Calling the function again for a relay changes only the given settings.
+
+### Preset and Channels
+
+```sqf
+// Channels 1 and 5 of the preset for BLUFOR
+[myStation, [["preset", "default3"], ["channels", [1, 5]]]] call acre_api_fnc_addRelay;
+```
+
+| Relay | `preset` | `channels` |
+| ----- | -------- | ---------- |
+| With `rackObject` | Preset of the radios that are created in its racks from now on. Without it, the one set for the vehicle or that of the player who sets up the racks | Channel of each radio in the racks, in their order. Radios without one keep theirs |
+| Without radios | Preset of the AN/PRC-117F, or of the AN/PRC-152 or AN/PRC-148 if only they have it. Without it, `default` | The channels it forwards with "Simple - Selected Channels" |
+| With `radio` | Not used | Not used, see `acre_api_fnc_setRadioChannel` |
+
+- A preset has to exist on the machine of every player before the radios are created.
+- There is no replacement for a preset or channel that doesn't exist: the radio is switched off, or the channel isn't forwarded, and there is a warning in the RPT file.
+- The AN/PRC-77 and the SEM 70 are tuned by hand and have no channels to choose here. Leave `channels` out for them.
+- The channels are set once. Players can change them at the radios, and calling the function again with the same channels doesn't reset them.
 
 ## Other Functions
 

@@ -27,7 +27,7 @@ The radios are in a terminal at the foot of the tower. They work like the radios
 The setting **Relay Behaviour** decides this for all relays:
 
 - **Simple - All Channels**: everything in the frequency range of its radios, whatever they are set to. For an AN/PRC-117F this is 30 to 512 MHz.
-- **Simple - Selected Channels**: only the channels its radios are set to. Someone has to set the right channel at the tower. A relay without a radio doesn't forward anything.
+- **Simple - Selected Channels**: only the channels its radios are set to. Someone has to set the right channel at the tower. Channels that receive and send on different frequencies are left out. A relay without a radio forwards the channels the mission maker has chosen.
 
 A relay sends on the frequency it receives. It doesn't connect two different channels.
 

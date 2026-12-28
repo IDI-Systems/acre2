@@ -24,9 +24,11 @@ if (_settings isEqualType []) then {
 private _defaults = createHashMapFromArray [
     ["active", true],
     ["antenna", ""],
+    ["channels", []],
     ["height", 0],
     ["power", 0],
     ["powerFactor", 0],
+    ["preset", ""],
     ["radio", ""],
     ["rackObject", objNull],
     ["terminal", objNull] // Internal, see fnc_createTerminal
@@ -37,6 +39,7 @@ private _valid = createHashMap;
     private _isValid = !isNil "_y" && {_x in _defaults} && {_y isEqualType (_defaults get _x)} && {
         switch (_x) do {
             case "antenna": {isClass (configFile >> "CfgAcreComponents" >> _y)};
+            case "channels": {_y isEqualTypeAll 0 || {_y isEqualTo []}};
             case "power";
             case "powerFactor": {_y > 0};
             default {true};
@@ -44,7 +47,7 @@ private _valid = createHashMap;
     };
 
     if (_isValid) then {
-        _valid set [_x, _y];
+        _valid set [_x, if (_x == "channels") then {_y apply {round _x}} else {_y}];
     } else {
         WARNING_1("Unknown relay setting or invalid value: %1",_x);
     };

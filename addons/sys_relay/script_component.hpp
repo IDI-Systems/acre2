@@ -29,6 +29,10 @@
 #define BEHAVIOUR_SELECTED "selected"
 #define FREQUENCY_TOLERANCE 0.001 // MHz
 
+// Radios whose presets a relay without radios can use, in this order, and radios without channels that can be chosen by number
+#define PRESET_RADIOS ["ACRE_PRC117F", "ACRE_PRC152", "ACRE_PRC148"]
+#define HAND_TUNED_RADIOS ["ACRE_PRC77", "ACRE_SEM70"]
+
 // Defaults of a relay
 #define DEFAULT_ANTENNA "ACRE_643CM_VHF_TNC"
 #define DEFAULT_HEIGHT 6 // m

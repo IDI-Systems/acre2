@@ -22,7 +22,7 @@
  */
 
 params ["_radioId", "_antennas", "_node", "_toRelay", "_frequency", "_power", ["_inUse", false]];
-_node params ["_relayId", "_relayRadio", "_relayPower", "_relayAntenna"];
+_node params ["_relayId", "_relayRadio", "_relayPower", "_relayAntenna", "", "_relayFrequency"];
 
 private _best = 0;
 private _pending = false;
@@ -30,7 +30,7 @@ private _pending = false;
     private _signal = if (_toRelay) then {
         [format [QGVAR(%1_%2_%3), _radioId, _forEachIndex, _relayId], _x, _relayAntenna, _frequency, _power, _inUse] call FUNC(calcSection)
     } else {
-        [format [QGVAR(%1_%2_%3), _relayId, _radioId, _forEachIndex], _relayAntenna, _x, _frequency, _relayPower, _inUse] call FUNC(calcSection)
+        [format [QGVAR(%1_%2_%3), _relayId, _radioId, _forEachIndex], _relayAntenna, _x, _relayFrequency, _relayPower, _inUse] call FUNC(calcSection)
     };
 
     if (_signal == SIGNAL_PENDING) then {

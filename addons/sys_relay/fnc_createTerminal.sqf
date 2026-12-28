@@ -6,18 +6,17 @@
  *
  * Arguments:
  * 0: Tower <OBJECT>
- * 1: Channel of each radio at the start <ARRAY>
  *
  * Return Value:
  * None
  *
  * Example:
- * [_tower, [1, 2, 3]] call acre_sys_relay_fnc_createTerminal
+ * [_tower] call acre_sys_relay_fnc_createTerminal
  *
  * Public: No
  */
 
-params ["_tower", "_channels"];
+params ["_tower"];
 
 private _terminal = createVehicle [getText (configOf _tower >> QGVAR(terminal)), [0, 0, 0], [], 0, "CAN_COLLIDE"];
 _terminal allowDamage false;
@@ -44,15 +43,13 @@ _terminal allowDamage false;
         private _player = _terminal getVariable QEGVAR(sys_rack,initPlayer);
         !isNil "_player" && {!isPlayer _player}
     }, {
-        params ["_terminal", "_tower", "_channels"];
+        params ["_terminal", "_tower"];
 
         if (isNull _terminal) exitWith {};
 
-        if ([_terminal] call EFUNC(api,areVehicleRacksInitialized)) then {
-            [QGVAR(setStartChannels), [_terminal, _channels], _terminal getVariable QEGVAR(sys_rack,initPlayer)] call CBA_fnc_targetEvent;
-        } else {
+        if !([_terminal] call EFUNC(api,areVehicleRacksInitialized)) then {
             deleteVehicle _terminal;
-            [_tower, _channels] call FUNC(createTerminal);
+            [_tower] call FUNC(createTerminal);
         };
     }, _this] call CBA_fnc_waitUntilAndExecute;
-}, [_terminal, _tower, _channels]] call CBA_fnc_waitUntilAndExecute;
+}, [_terminal, _tower]] call CBA_fnc_waitUntilAndExecute;

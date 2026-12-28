@@ -29,11 +29,11 @@ if (is3DEN) exitWith {};
     [_tower, [
         ["active", _tower getVariable [QGVAR(active), true]],
         ["antenna", getText (_config >> QGVAR(antenna))],
+        ["channels", [1, 2, 3] apply {_tower getVariable [format [QGVAR(channel%1), _x], _x]}],
         ["height", getNumber (_config >> QGVAR(height))],
         ["power", getNumber (_config >> QGVAR(power))],
         ["powerFactor", getNumber (_config >> QGVAR(powerFactor))]
     ]] call FUNC(addRelay);
 
-    private _channels = [1, 2, 3] apply {_tower getVariable [format [QGVAR(channel%1), _x], _x]};
-    [_tower, _channels] call FUNC(createTerminal);
+    [_tower] call FUNC(createTerminal);
 }, [_tower]] call CBA_fnc_execNextFrame;

@@ -18,6 +18,8 @@ if (isNil QGVAR(relays)) then {
 DGVAR(radioRanges) = createHashMap;
 DGVAR(sensitivities) = createHashMap;
 
+DGVAR(missingChannels) = createHashMap; // [preset, channel] a warning was already given for
+
 if (isServer) then {
     GVAR(nextRelayId) = 0;
 
