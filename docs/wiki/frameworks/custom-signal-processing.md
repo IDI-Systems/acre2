@@ -41,9 +41,10 @@ To calculate the signal between two antennas without radios, eg. for a relay or 
 
 ```sqf
 [60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {
-    params ["_signal"];
-    systemChat format ["Signal at HQ: %1 dBm", _signal];
-}] call acre_api_fnc_calculateSignal;
+    params ["_signal", "_args"];
+    _args params ["_name"];
+    systemChat format ["%1: %2 dBm", _name, _signal];
+}, ["HQ"]] call acre_api_fnc_calculateSignal;
 ```
 
 

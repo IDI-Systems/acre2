@@ -20,7 +20,7 @@
  * Calculation requested <BOOL>
  *
  * Example:
- * [60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {params ["_signal"]; systemChat str _signal}] call acre_api_fnc_calculateSignal
+ * [60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {params ["_signal", "_args"]; _args params ["_name"]; systemChat format ["%1: %2 dBm", _name, _signal]}, ["HQ"]] call acre_api_fnc_calculateSignal
  *
  * Public: Yes
  */
