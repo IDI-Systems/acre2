@@ -8,13 +8,13 @@
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(mode),
+    QGVAR(behaviour),
     "LIST",
-    [localize LSTRING(mode_displayName), localize LSTRING(mode_description)],
+    [localize LSTRING(behaviour_displayName), localize LSTRING(behaviour_description)],
     ["ACRE2", localize LSTRING(relays)],
     [
-        [MODE_ALL, MODE_SELECTED],
-        [localize LSTRING(mode_all), localize LSTRING(mode_selected)],
+        [BEHAVIOUR_ALL, BEHAVIOUR_SELECTED],
+        [localize LSTRING(behaviour_all), localize LSTRING(behaviour_selected)],
         0
     ],
     true
@@ -34,6 +34,6 @@
     "SLIDER",
     [localize LSTRING(loss_displayName), localize LSTRING(loss_description)],
     ["ACRE2", localize LSTRING(relays)],
-    [0, 0.5, 0.15, 0, true],
+    [0, 0.5, 0.1, 0, true],
     true
 ] call CBA_fnc_addSetting;

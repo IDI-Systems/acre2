@@ -17,7 +17,7 @@
  * Quality with the loss, indices of the relays from the transmitter to the receiver, quality of the weakest section <ARRAY>
  *
  * Example:
- * [[0.8, 0], [0, 0.6], [[[1, 0.9]], [[0, 0.9]]], 3, 0.15] call acre_sys_relay_fnc_findBestWay // [0.4335, [0, 1], 0.6]
+ * [[0.8, 0], [0, 0.6], [[[1, 0.9]], [[0, 0.9]]], 3, 0.1] call acre_sys_relay_fnc_findBestWay // [0.486, [0, 1], 0.6]
  *
  * Public: No
  */

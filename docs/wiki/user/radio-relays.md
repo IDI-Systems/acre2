@@ -24,10 +24,10 @@ The radios are in a terminal at the foot of the tower. They work like the radios
 
 ## What a Relay Forwards
 
-The setting **Relay mode** decides this for all relays:
+The setting **Relay Behaviour** decides this for all relays:
 
-- **Simple: All Channels**: everything in the frequency range of its radios, whatever they are set to. For an AN/PRC-117F this is 30 to 512 MHz.
-- **Simple: Selected Channels**: only the channels its radios are set to. Someone has to set the right channel at the tower. A relay without a radio doesn't forward anything.
+- **Simple - All Channels**: everything in the frequency range of its radios, whatever they are set to. For an AN/PRC-117F this is 30 to 512 MHz.
+- **Simple - Selected Channels**: only the channels its radios are set to. Someone has to set the right channel at the tower. A relay without a radio doesn't forward anything.
 
 A relay sends on the frequency it receives. It doesn't connect two different channels.
 
@@ -42,6 +42,6 @@ These can be setup via [CBA Settings](https://github.com/CBATeam/CBA_A3/wiki/CBA
 | Setting | Meaning | Default |
 | ------- | ------- | ------- |
 | Enable radio relays | Turns all relays on or off | Enabled |
-| Relay mode | What relays forward, see [above](#what-a-relay-forwards) | Simple: All Channels |
+| Relay Behaviour | What relays forward, see [above](#what-a-relay-forwards) | Simple - All Channels |
 | Relays per transmission | How many relays a transmission can go over at most. With 1, relays don't forward to each other | 3 |
-| Signal loss per relay | How much worse a transmission sounds after each relay | 15% |
+| Signal loss per relay | How much worse a transmission sounds after each relay | 10% |

@@ -2,7 +2,7 @@
 /*
  * Author: ACRE2Team
  * Returns the radio a relay forwards a frequency over. The one place that decides whether it does.
- * A relay without a radio and without racks forwards every frequency in mode "all" and none in mode "selected".
+ * A relay without a radio and without racks forwards every frequency with the behaviour "all" and none with "selected".
  *
  * Arguments:
  * 0: Relay <HASHMAP>
@@ -22,7 +22,7 @@ params ["_relay", "_radios", "_frequency"];
 
 if (!(_relay get "active") || {!alive (_relay get "object")}) exitWith {[]};
 
-private _selected = GVAR(mode) == MODE_SELECTED;
+private _selected = GVAR(behaviour) == BEHAVIOUR_SELECTED;
 
 if (_radios isEqualTo []) exitWith {
     if (_selected || {!isNull (_relay get "rackObject")}) then {[]} else {["", _relay get "power"]}

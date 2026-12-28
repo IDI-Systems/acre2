@@ -9,6 +9,22 @@
             <English>Whether the relay is switched on at the start.</English>
             <German>Ob das Relais zu Beginn eingeschaltet ist.</German>
         </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_all">
+            <English>Simple - All Channels</English>
+            <German>Einfach - Alle Kanäle</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_description">
+            <English>What all relays forward.\nAll Channels: everything the radios of a relay can receive.\nSelected Channels: only the channels its radios are set to. A relay without a radio forwards nothing.</English>
+            <German>Was alle Relais weiterleiten.\nAlle Kanäle: alles, was die Funkgeräte eines Relais empfangen können.\nAusgewählte Kanäle: nur die Kanäle, auf die seine Funkgeräte eingestellt sind. Ein Relais ohne Funkgerät leitet nichts weiter.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_displayName">
+            <English>Relay Behaviour</English>
+            <German>Relais-Verhalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_selected">
+            <English>Simple - Selected Channels</English>
+            <German>Einfach - Ausgewählte Kanäle</German>
+        </Key>
         <Key ID="STR_ACRE_sys_relay_channel1">
             <English>Channel of Radio 1</English>
             <German>Kanal von Funkgerät 1</German>
@@ -48,22 +64,6 @@
         <Key ID="STR_ACRE_sys_relay_maxRelays_displayName">
             <English>Relays per transmission</English>
             <German>Relais je Funkspruch</German>
-        </Key>
-        <Key ID="STR_ACRE_sys_relay_mode_all">
-            <English>Simple: All Channels</English>
-            <German>Einfach: Alle Kanäle</German>
-        </Key>
-        <Key ID="STR_ACRE_sys_relay_mode_description">
-            <English>What all relays forward.\nAll Channels: everything the radios of a relay can receive.\nSelected Channels: only the channels its radios are set to. A relay without a radio forwards nothing.</English>
-            <German>Was alle Relais weiterleiten.\nAlle Kanäle: alles, was die Funkgeräte eines Relais empfangen können.\nAusgewählte Kanäle: nur die Kanäle, auf die seine Funkgeräte eingestellt sind. Ein Relais ohne Funkgerät leitet nichts weiter.</German>
-        </Key>
-        <Key ID="STR_ACRE_sys_relay_mode_displayName">
-            <English>Relay mode</English>
-            <German>Relais-Modus</German>
-        </Key>
-        <Key ID="STR_ACRE_sys_relay_mode_selected">
-            <English>Simple: Selected Channels</English>
-            <German>Einfach: Ausgewählte Kanäle</German>
         </Key>
         <Key ID="STR_ACRE_sys_relay_rack1">
             <English>Relay Radio 1</English>

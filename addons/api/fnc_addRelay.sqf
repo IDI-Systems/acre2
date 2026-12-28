@@ -3,8 +3,8 @@
  * Author: ACRE2Team
  * Turns an object into a radio relay. Can be called again to change the settings of a relay. Runs on the server, called elsewhere it
  * is sent there.
- * What relays forward is a CBA setting. Without a radio or a rack object, the relay forwards every frequency in mode "all" and none in
- * mode "selected".
+ * What relays forward is a CBA setting. Without a radio or a rack object, the relay forwards every frequency with "all" and none
+ * with "selected".
  *
  * Settings:
  * "active": On from the start, ignored for an object that already is a relay <BOOL> (default: true)

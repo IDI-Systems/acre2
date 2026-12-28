@@ -15,14 +15,14 @@ The towers `acre_sys_relay_towerMedium` and `acre_sys_relay_towerLarge` have the
 
 The radios are set up by the first player who is ready, with that player's preset. Until then a tower doesn't forward anything.
 
-## Relay Mode
+## Relay Behaviour
 
-What relays forward is one CBA setting for all of them, `acre_sys_relay_mode`. It can be changed during a mission.
+What relays forward is one CBA setting for all of them, **Relay Behaviour** (`acre_sys_relay_behaviour`). It can be changed during a mission.
 
 | Value | Name | Relays forward |
 | ----- | ---- | -------------- |
-| `"all"` (default) | Simple: All Channels | Everything in the range of their radios |
-| `"selected"` | Simple: Selected Channels | Only the channels their radios are set to |
+| `"all"` (default) | Simple - All Channels | Everything in the range of their radios |
+| `"selected"` | Simple - Selected Channels | Only the channels their radios are set to |
 
 ## Any Object as a Relay
 
@@ -46,7 +46,7 @@ What relays forward is one CBA setting for all of them, `acre_sys_relay_mode`. I
 | `radio` | STRING | `""` | ID of the radio it uses |
 | `rackObject` | OBJECT | `objNull` | Object with racks, the relay uses the radios in them |
 
-A relay with neither `radio` nor `rackObject` needs no radio. It forwards every frequency in the mode "Simple: All Channels" and nothing in "Simple: Selected Channels".
+A relay with neither `radio` nor `rackObject` needs no radio. It forwards every frequency with "Simple - All Channels" and nothing with "Simple - Selected Channels".
 
 Calling the function again for a relay changes only the given settings.
 
@@ -63,7 +63,7 @@ There are events for added, removed, switched and destroyed relays, see [Events 
 
 ## More Radios
 
-In the mode "Simple: All Channels", a relay forwards the frequency range that is listed for its radio. A radio that isn't listed only forwards the frequency it is set to. Other addons can add theirs:
+With "Simple - All Channels", a relay forwards the frequency range that is listed for its radio. A radio that isn't listed only forwards the frequency it is set to. Other addons can add theirs:
 
 ```cpp
 class acre_sys_relay_radios {

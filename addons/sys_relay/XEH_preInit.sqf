@@ -28,7 +28,7 @@ if (isServer) then {
 
 if (hasInterface) then {
     DGVAR(antennas) = createHashMap; // Radio ID -> [time, antennas]
-    DGVAR(nodes) = createHashMap; // Frequency -> [time, list of relays it belongs to, relays that forward it, mode]
+    DGVAR(nodes) = createHashMap; // Frequency -> [time, list of relays it belongs to, relays that forward it, behaviour]
     DGVAR(ways) = createHashMap; // Radio pair -> last search, see fnc_getWay
 
     DGVAR(sections) = createHashMap; // Section ID -> last value, see fnc_calcSection
