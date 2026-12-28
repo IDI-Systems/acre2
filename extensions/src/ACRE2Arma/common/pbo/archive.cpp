@@ -2,6 +2,7 @@
 
 #include "archive.hpp"
 #include "p3d/read_helpers.hpp"
+#include "checked_read.hpp"
 
 
 
@@ -13,7 +14,7 @@ namespace acre {
 
         bool      archive::get_file(std::istream & stream_, const entry_p entry_, file_p output) {
             std::streamoff file_offset, bytes_read;
-            uint32_t use_size;
+            uint32_t use_size = 0;
 
             std::streampos _save = stream_.tellg();
             file_offset = begin_data_offset + entry_->offset;
@@ -22,6 +23,9 @@ namespace acre {
             
             stream_.seekg(file_offset, stream_.beg);
             if (entry_->compression == 'Cprs') {
+                if (entry_->size > max_file_buffer_size) {
+                    return false;
+                }
                 output->data = std::unique_ptr<uint8_t[]>(new uint8_t[entry_->size]);
                 _lzss_decompress(stream_, entry_->size);
                 memcpy(output->data.get(), this->_data.get(), entry_->size);
@@ -30,6 +34,9 @@ namespace acre {
             else {
                 bytes_read = 0;
                 use_size = entry_->storage_size;
+                if (use_size > remaining_bytes(stream_)) {
+                    return false;
+                }
                 output->data = std::unique_ptr<uint8_t[]>(new uint8_t[use_size]);
                 while (bytes_read < use_size) {
                     if (!stream_.read((char *)output->data.get() + bytes_read, use_size - bytes_read)) {

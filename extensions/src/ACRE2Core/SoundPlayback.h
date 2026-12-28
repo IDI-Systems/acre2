@@ -39,6 +39,8 @@ private:
     std::map<std::string, SoundItem *> itemMap;
     std::string base64_chars;
 
+    // Ids are used as file names below the temp folder
+    static bool isValidId(const std::string &id);
     bool is_base64(unsigned char c);
     std::vector<char> base64_decode(std::string const& encoded_string);
 };

@@ -7,9 +7,9 @@
 namespace acre {
     class _compressed_base {
     protected:
-        int _mikero_lzo1x_decompress_safe(const uint8_t*, uint8_t*, uint32_t);
-        int _decompress_safe(std::istream &, uint32_t);
-        bool _lzss_decompress(std::istream &, long);
+        int _mikero_lzo1x_decompress_safe(const uint8_t*, size_t, uint8_t*, size_t);
+        int _decompress_safe(std::istream &, size_t);
+        bool _lzss_decompress(std::istream &, size_t);
         std::unique_ptr<uint8_t[]> _data;
     };
     template<typename T>

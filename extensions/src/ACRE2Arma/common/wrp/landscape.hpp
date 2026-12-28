@@ -2,6 +2,7 @@
 
 #include "shared.hpp"
 #include "compressed_base.hpp"
+#include "checked_read.hpp"
 #include "Types.h"
 
 #include <fstream>
@@ -42,11 +43,12 @@ namespace acre {
                                 }
                             }
                         } else {
-                            for (uint32_t x = 0u; x < size_; x++) {
-                                T val;
-                                stream_.read((char *)&val, sizeof(T));
-                                data.push_back(val);
+                            const size_t byte_size = static_cast<size_t>(size_) * sizeof(T);
+                            if (byte_size > acre::remaining_bytes(stream_)) {
+                                throw std::runtime_error("Data block larger than file");
                             }
+                            data.resize(size_);
+                            acre::read_exact(stream_, data.data(), byte_size);
                         }
                     }
                 }
@@ -162,21 +164,26 @@ namespace acre {
             compressed<float32_t> elevations;
             std::vector<vector3<float32_t>> peaks;
 
-            char filetype[5];
-            uint32_t map_size_x, map_size_y;
-            uint32_t layer_size_x, layer_size_y;
-            uint32_t some_bit;
-            uint32_t version;
-            float32_t cell_size;
-            float32_t map_grid_size;
-            LandscapeResult failure;
+            // Largest accepted terrain or layer grid dimension
+            static constexpr uint32_t max_grid_size = 16384u;
+
+            char filetype[5] = {};
+            uint32_t map_size_x = 0u, map_size_y = 0u;
+            uint32_t layer_size_x = 0u, layer_size_y = 0u;
+            uint32_t some_bit = 0u;
+            uint32_t version = 0u;
+            float32_t cell_size = 0.0f;
+            float32_t map_grid_size = 0.0f;
+            LandscapeResult failure = LandscapeResult::Failure;
 
             LandscapeResult parse(const std::string &path_);
             LandscapeResult parse(std::istream &stream_);
             acre::Result generateAcreWrp(std::ofstream &);
         protected:
-            bool _read_binary_tree_block(std::istream &stream, const uint32_t bit_length, const uint32_t block_size, const uint32_t cell_size, const uint32_t block_offset_x, const uint32_t block_offset_y);
+            bool _read_binary_tree_block(std::istream &stream, const uint32_t bit_length, const uint32_t block_size, const uint32_t cell_size, const uint32_t block_offset_x, const uint32_t block_offset_y, const uint32_t depth = 0u);
             bool _process(std::istream &stream);
+            void _read_header(std::istream &stream);
+            void _use_flat_terrain();
         };
         typedef std::shared_ptr<landscape> landscape_p;
     }

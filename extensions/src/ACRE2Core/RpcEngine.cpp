@@ -10,6 +10,7 @@
 #include "IMessage.h"
 #include "Macros.h"
 #include "Log.h"
+#include <exception>
 #include <list>
 
 //
@@ -17,7 +18,11 @@
 //
 acre::Result CRpcEngine::exProcessItem(ACRE_RPCDATA *data) {
     if (data->function != nullptr) {
-        data->function->call(data->server, data->message);
+        try {
+            data->function->call(data->server, data->message);
+        } catch (const std::exception &e) {
+            LOG("Exception in RPC procedure: %s", e.what());
+        }
     }
     delete data->message;
     free(data);
@@ -34,6 +39,26 @@ acre::Result CRpcEngine::addProcedure(IRpcFunction *const cmd) {
     UNLOCK(this);
 
     return acre::Result::ok;
+}
+acre::Result CRpcEngine::addRemoteProcedure(IRpcFunction *const cmd) {
+    LOCK(this);
+    this->m_RemoteFunctions.insert(std::string(cmd->getName()));
+    UNLOCK(this);
+
+    return this->addProcedure(cmd);
+}
+acre::Result CRpcEngine::runRemoteProcedure(IServer *const serverInstance, IMessage *msg) {
+    if (msg == nullptr) {
+        return acre::Result::error;
+    }
+
+    const char *const name = msg->getProcedureName();
+    if ((name == nullptr) || (this->m_RemoteFunctions.find(std::string(name)) == this->m_RemoteFunctions.end())) {
+        delete msg;
+        return acre::Result::error;
+    }
+
+    return this->runProcedure(serverInstance, msg);
 }
 acre::Result CRpcEngine::removeProcedure(IRpcFunction *const cmd) {
     LOCK(this);

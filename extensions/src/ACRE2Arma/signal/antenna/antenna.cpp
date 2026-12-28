@@ -1,4 +1,5 @@
 #include "antenna.hpp"
+#include "checked_read.hpp"
 
 #include <algorithm>
 #include <glm/geometric.hpp>
@@ -6,23 +7,35 @@
 #include <glm/gtx/normal.hpp>
 
 acre::signal::antenna::antenna(std::istream & stream_, const AntennaPolarization polarization_, const float32_t internalLoss_dBm_ )
-: _polarization(polarization_), _internalLos_dBm(internalLoss_dBm_){
-    stream_.read((char *)&_min_frequency, sizeof(float32_t ));
-    stream_.read((char *)&_max_frequency, sizeof(float32_t ));
-    stream_.read((char *)&_frequency_step, sizeof(float32_t ));
+: _polarization(polarization_), _internalLos_dBm(internalLoss_dBm_), _gain_map(nullptr) {
+    acre::read_value(stream_, _min_frequency);
+    acre::read_value(stream_, _max_frequency);
+    acre::read_value(stream_, _frequency_step);
 
-    stream_.read((char *)&_total_entries, sizeof(uint32_t));
-    stream_.read((char *)&_width, sizeof(uint32_t));
-    stream_.read((char *)&_height, sizeof(uint32_t));
+    acre::read_value(stream_, _total_entries);
+    acre::read_value(stream_, _width);
+    acre::read_value(stream_, _height);
 
-    stream_.read((char *)&_elevation_step, sizeof(uint32_t));
-    stream_.read((char *)&_direction_step, sizeof(uint32_t));
+    acre::read_value(stream_, _elevation_step);
+    acre::read_value(stream_, _direction_step);
 
-    const uint32_t map_size = _width * _height * _total_entries;
+    // Written so that NaN is rejected as well
+    if (!(_frequency_step > 0.0f && _elevation_step > 0.0f && _direction_step > 0.0f)) {
+        throw std::runtime_error("Invalid antenna steps");
+    }
 
-    _gain_map = new antenna_gain_entry[map_size];
+    // Checked one by one, so that the product cannot overflow
+    const uint64_t max_entries = acre::remaining_bytes(stream_) / sizeof(antenna_gain_entry);
+    if (_width == 0u || _height == 0u || _total_entries == 0u
+        || _width > max_entries || _height > (max_entries / _width)
+        || _total_entries > (max_entries / (static_cast<uint64_t>(_width) * _height))) {
+        throw std::runtime_error("Invalid antenna dimensions");
+    }
+    const size_t map_size = static_cast<size_t>(_width) * _height * _total_entries;
 
-    stream_.read((char *)_gain_map, sizeof(antenna_gain_entry)*map_size);
+    std::unique_ptr<antenna_gain_entry[]> gain_map(new antenna_gain_entry[map_size]);
+    acre::read_exact(stream_, gain_map.get(), sizeof(antenna_gain_entry) * map_size);
+    _gain_map = gain_map.release();
 }
 
 float32_t acre::signal::antenna::gain(const glm::vec3 dir_antenna_, const glm::vec3 dir_signal_, const float32_t f_)
@@ -93,14 +106,14 @@ float32_t acre::signal::antenna::_get_gain(const float32_t f_, const float32_t d
     if (f_index > _total_entries - 1u){
         f_index = _total_entries - 1u;
     }
-    const uint32_t dir_index_min = (uint32_t)std::floor(dir_ / _direction_step);
+    const uint32_t dir_index_min = std::min((uint32_t)std::floor(dir_ / _direction_step), _height - 1u);
     uint32_t dir_index_max = (uint32_t)std::floor((dir_ + _direction_step) / _direction_step);
 
     if (dir_index_max > _height - 1u) {
         dir_index_max = 0u;
     }
 
-    const uint32_t elev_index_min = (uint32_t)std::floor(elev_ / _elevation_step);
+    const uint32_t elev_index_min = std::min((uint32_t)std::floor(elev_ / _elevation_step), _width - 1u);
     uint32_t elev_index_max = (uint32_t)std::floor((elev_ + _elevation_step) / _elevation_step);
     if (elev_index_max > _width - 1u) {
         elev_index_max = _width - 1u;

@@ -338,10 +338,13 @@ namespace acre {
                     //LOG(INFO) << "File: " << object_name;
                     if (object_type == "File" && object_name.find(".pbo") != object_name.npos) {
                         char buffer[MAX_PATH];
-                        GetFinalPathNameByHandle(dupHandle, buffer, sizeof(buffer), VOLUME_NAME_DOS);
+                        // Returns the required size if the path does not fit, buffer is not usable then
+                        const DWORD path_length = GetFinalPathNameByHandle(dupHandle, buffer, sizeof(buffer), VOLUME_NAME_DOS);
 
                         //LOG(INFO) << "Pbo: " << buffer;
-                        _active_pbo_list.push_back(std::string(buffer));
+                        if (path_length > 0 && path_length < sizeof(buffer)) {
+                            _active_pbo_list.push_back(std::string(buffer, path_length));
+                        }
                     }
                 }
 

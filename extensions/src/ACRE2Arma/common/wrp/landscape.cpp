@@ -1,4 +1,5 @@
 #include "landscape.hpp"
+#include <cmath>
 #include <exception>
 
 acre::wrp::landscape::landscape(const std::string &path_) {
@@ -28,8 +29,14 @@ acre::wrp::LandscapeResult acre::wrp::landscape::parse(std::istream &stream_) {
 acre::wrp::landscape::~landscape() {
 }
 
-bool acre::wrp::landscape::_read_binary_tree_block(std::istream &stream_, const uint32_t bit_length, const uint32_t block_size, const uint32_t cell_size, const uint32_t block_offset_x, const uint32_t block_offset_y)
+bool acre::wrp::landscape::_read_binary_tree_block(std::istream &stream_, const uint32_t bit_length, const uint32_t block_size, const uint32_t cell_size, const uint32_t block_offset_x, const uint32_t block_offset_y, const uint32_t depth)
 {
+    // Each level splits a block into 4x4, so valid grids are only a few levels deep
+    constexpr uint32_t max_depth = 16u;
+    if (depth > max_depth) {
+        throw std::runtime_error("Grid block nested too deeply");
+    }
+
     uint32_t blockSize = 1;
     if (block_size != 0) {
         blockSize = static_cast<uint32_t>(ceil((log10(block_size) / log10(2.0)) / 2.0));
@@ -39,20 +46,20 @@ bool acre::wrp::landscape::_read_binary_tree_block(std::istream &stream_, const 
     const uint32_t current_block_size = blockSize / 4u;//256..64..16..1
 
     uint16_t packet_flag = 0;
-    stream_.read((char *)&packet_flag, sizeof(uint16_t));
+    acre::read_value(stream_, packet_flag);
 
     for (int32_t bit_count = 0; bit_count < 16; bit_count++, packet_flag >>= 1) {
         const uint32_t current_block_offset_x = block_offset_x + (bit_count % 4) * blockSize*bit_length;// 0,1,2,3
         const uint32_t current_block_offset_y = block_offset_y + ((bit_count / 4) * blockSize); // 0,1,2,3
 
         if (packet_flag & 1) {
-            if (!_read_binary_tree_block(stream_, bit_length, current_block_size, cell_size, current_block_offset_x, current_block_offset_y)) {
+            if (!_read_binary_tree_block(stream_, bit_length, current_block_size, cell_size, current_block_offset_x, current_block_offset_y, depth + 1u)) {
                 return false;
             }
         } else {
             uint16_t A = 0, B = 0;
-            stream_.read((char *)&A, bit_length);
-            stream_.read((char *)&B, bit_length);
+            acre::read_exact(stream_, &A, bit_length);
+            acre::read_exact(stream_, &B, bit_length);
             if (!A && !B) {
                 continue; // filler
             }
@@ -73,86 +80,115 @@ bool acre::wrp::landscape::_read_binary_tree_block(std::istream &stream_, const 
     return true;
 }
 
-bool acre::wrp::landscape::_process(std::istream &stream_) {
-    stream_.read(filetype, 4);
+void acre::wrp::landscape::_read_header(std::istream &stream_) {
+    acre::read_exact(stream_, filetype, 4);
     filetype[4] = 0x00;
+
+    const bool is_8wvr = strcmp(filetype, "8WVR") == 0;
+    if (!is_8wvr) { // OPRW/ACRE
+        acre::read_value(stream_, version);
+        if (version > 24) {
+            acre::read_value(stream_, some_bit);
+        }
+    }
+
+    acre::read_value(stream_, layer_size_x);
+    acre::read_value(stream_, layer_size_y);
+    acre::read_value(stream_, map_size_x);
+    acre::read_value(stream_, map_size_y);
+    acre::read_value(stream_, cell_size);
+
+    // Everything below is sized by these, with this limit none of the products can overflow
+    if (map_size_x == 0u || map_size_y == 0u || map_size_x > max_grid_size || map_size_y > max_grid_size
+        || layer_size_x > max_grid_size || layer_size_y > max_grid_size) {
+        throw std::runtime_error("Invalid grid dimensions");
+    }
+
+    map_grid_size = is_8wvr ? cell_size : (cell_size * layer_size_x / map_size_x);
+    if (!std::isfinite(map_grid_size) || map_grid_size <= 0.0f) {
+        throw std::runtime_error("Invalid cell size");
+    }
+}
+
+void acre::wrp::landscape::_use_flat_terrain() {
+    // Insert 1 peak in the middle.
+    peaks.clear();
+    peaks.push_back(vector3<float32_t>((map_size_x * map_grid_size)/2.0f, (map_size_y * map_grid_size)/2.0f, 0.0f));
+
+    // Fill elevation grid with 0 data.
+    elevations.data.assign(static_cast<size_t>(map_size_x) * map_size_y, 0.0f);
+    failure = LandscapeResult::Recovered;
+}
+
+bool acre::wrp::landscape::_process(std::istream &stream_) {
+    failure = LandscapeResult::Failure;
+    try {
+        _read_header(stream_);
+    } catch (const std::exception &e) {
+        // Without a usable header there is nothing to recover
+        LOG(ERROR) << "WRP header exception: " << e.what();
+        return false;
+    }
     failure = LandscapeResult::Success;
 
     if (strcmp(filetype, "8WVR") == 0) {
-        // Header
-        //Texture Size
-        stream_.read((char *)&layer_size_x, sizeof(uint32_t));
-        stream_.read((char *)&layer_size_y, sizeof(uint32_t));
-        //TerrainGrid Size
-        stream_.read((char *)&map_size_x, sizeof(uint32_t));
-        stream_.read((char *)&map_size_y, sizeof(uint32_t));
-        //Cell size
-        stream_.read((char *)&cell_size, sizeof(float32_t));
-        map_grid_size = cell_size;
-
-        // elevations (Elevations   [TerrainGridSize.y][TerrainGridSize.x];)
-        elevations = compressed<float32_t>(stream_, map_size_x * map_size_x, false, false, version);
+        try {
+            // elevations (Elevations   [TerrainGridSize.y][TerrainGridSize.x];)
+            elevations = compressed<float32_t>(stream_, map_size_x * map_size_x, false, false, version);
+        } catch (const std::exception &e) {
+            LOG(ERROR) << "WRP Parsing exception: " << e.what();
+            _use_flat_terrain();
+        }
 
         //Generate peaks.
         return true;
     }
-    
-    // Proceed with OPRW/ACRE
-    stream_.read((char *)&version, sizeof(uint32_t));
-    if (version > 24) {
-        stream_.read((char *)&some_bit, sizeof(uint32_t));
-    }
-    stream_.read((char *)&layer_size_x, sizeof(uint32_t));
-    stream_.read((char *)&layer_size_y, sizeof(uint32_t));
-    stream_.read((char *)&map_size_x, sizeof(uint32_t));
-    stream_.read((char *)&map_size_y, sizeof(uint32_t));
-
-    stream_.read((char *)&cell_size, sizeof(float32_t));
-    map_grid_size = cell_size * layer_size_x / map_size_x;
 
     // Failure is only likely on recompression/reading gridblocks.
     try {
-        uint8_t flag; // Determines if the blocks are present.
+        uint8_t flag = 0; // Determines if the blocks are present.
 
         /* GridBlock - CellEnv */
-        stream_.read((char *)&flag, sizeof(uint8_t));
+        acre::read_value(stream_, flag);
         if (flag == '\x1') {
             _read_binary_tree_block(stream_, sizeof(uint16_t), 16, map_size_x, 0, 0);
         } else {
             // Grid is not present, read the fill bits.
-            uint32_t fill_bits;
-            stream_.read((char *)&fill_bits, sizeof(uint32_t));
+            uint32_t fill_bits = 0;
+            acre::read_value(stream_, fill_bits);
         }
 
         /* GridBlock - CfgEnvSounds */
-        stream_.read((char *)&flag, sizeof(uint8_t));
+        acre::read_value(stream_, flag);
         if (flag == '\x1') {
             _read_binary_tree_block(stream_, sizeof(uint16_t), 16, map_size_x, 0, 0);
         } else {
             // Grid is not present, read the fill bits.
-            uint32_t fill_bits;
-            stream_.read((char *)&fill_bits, sizeof(uint32_t));
+            uint32_t fill_bits = 0;
+            acre::read_value(stream_, fill_bits);
         }
 
-        uint32_t peak_count;
-        stream_.read((char *)&peak_count, sizeof(uint32_t));
+        uint32_t peak_count = 0;
+        acre::read_value(stream_, peak_count);
+        if (peak_count > acre::remaining_bytes(stream_) / (3u * sizeof(float32_t))) {
+            throw std::runtime_error("Peak count larger than file");
+        }
 
-        float32_t *peak_floats = new float32_t[peak_count * 3u];
-        stream_.read((char *)peak_floats, sizeof(float32_t)*peak_count * 3u);
+        std::vector<float32_t> peak_floats(static_cast<size_t>(peak_count) * 3u);
+        acre::read_exact(stream_, peak_floats.data(), peak_floats.size() * sizeof(float32_t));
 
-        for (uint32_t i = 0u; i < peak_count * 3u; i = i + 3u) {
+        for (size_t i = 0u; i < peak_floats.size(); i += 3u) {
             peaks.push_back(vector3<float32_t>(peak_floats[i], peak_floats[i + 1u], peak_floats[i + 2u]));
         }
-        delete[] peak_floats;
 
         /* GridBlock - RvmatLayerIndex*/
-        stream_.read((char *)&flag, sizeof(uint8_t));
+        acre::read_value(stream_, flag);
         if (flag == '\x1') {
             _read_binary_tree_block(stream_, sizeof(int16_t), 16, layer_size_x, 0, 0);
         } else {
             // Grid is not present, read the fill bits.
-            uint32_t fill_bits;
-            stream_.read((char *)&fill_bits, sizeof(uint32_t));
+            uint32_t fill_bits = 0;
+            acre::read_value(stream_, fill_bits);
         }
 
         /* CHEEKY HACK for our dummy Tanoa WRP */
@@ -173,16 +209,7 @@ bool acre::wrp::landscape::_process(std::istream &stream_) {
         }
     } catch (std::exception& e) {
         LOG(ERROR) << "WRP Parsing exception: " << e.what();
-        //Insert 1 peak in the middle.
-        peaks.clear();
-        peaks.push_back(vector3<float32_t>((map_size_x * map_grid_size)/2.0f, (map_size_y * map_grid_size)/2.0f, 0.0f));
-
-        // Fill elevation grid with 0 data.
-        for (uint32_t x = 0u; x < (map_size_x * map_size_y); x++) {
-            elevations.data.push_back(0.0f);
-        }
-        //elevations.size = elevations
-        failure = LandscapeResult::Recovered;
+        _use_flat_terrain();
     }
     return true;
 }

@@ -12,11 +12,11 @@
 #include "TextMessage.h"
 
 RPC_FUNCTION(loadSound) {
-    const std::string id = std::string((char *)vMessage->getParameter(0));
+    const std::string id = vMessage->getParameterAsString(0);
     const int32_t currentCount = vMessage->getParameterAsInt(1);
     const int32_t totalCount = vMessage->getParameterAsInt(2);
 
-    const std::string content = std::string((char *)vMessage->getParameter(3));
+    const std::string content = vMessage->getParameterAsString(3);
     //LOG("BUILDING SOUND %s PART %d of %d", id.c_str(), currentCount, totalCount);
     if (content != "") {
         CEngine::getInstance()->getSoundPlayback()->buildSound(id, content);

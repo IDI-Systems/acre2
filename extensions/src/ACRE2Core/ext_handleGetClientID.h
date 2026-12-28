@@ -16,7 +16,7 @@ RPC_FUNCTION(ext_handleGetClientID) {
         CTextMessage::formatNewMessage("handleGetClientID",
             "%d,%s,",
             vMessage->getParameterAsInt(0),
-            vMessage->getParameter(1)
+            vMessage->getParameterAsString(1).c_str()
         )
     );
     return acre::Result::ok;

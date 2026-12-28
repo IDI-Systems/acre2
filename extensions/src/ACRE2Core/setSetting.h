@@ -5,7 +5,7 @@
 #include "AcreSettings.h"
 
 RPC_FUNCTION(setSetting) {
-    const std::string name = std::string((char *)vMessage->getParameter(0));
+    const std::string name = vMessage->getParameterAsString(0);
     float32_t value = vMessage->getParameterAsFloat(1);
     value = round(value * 100.0f) / 100.0f;
 

@@ -27,12 +27,6 @@ if (("acre" callExtension "version") == "") then { ERROR_WITH_TITLE("ACRE","Plug
 ["localStartSpeaking", FUNC(localStartSpeaking)] call EFUNC(sys_rpc,addProcedure);
 ["localStopSpeaking", FUNC(localStopSpeaking)] call EFUNC(sys_rpc,addProcedure);
 ["pong", FUNC(pong)] call EFUNC(sys_rpc,addProcedure);
-["gen", FUNC(gen)] call EFUNC(sys_rpc,addProcedure);
-
-DFUNC(gen) = {
-    params ["_code"];
-    [] call (compile _code);
-};
 
 GVAR(aceLoaded) = isClass (configFile >> "CfgPatches" >> "ace_common");
 // Do not use ACRE2 unique items if ACE3 is loaded.
