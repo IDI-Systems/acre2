@@ -34,12 +34,12 @@ if (_result isNotEqualTo []) then {
         missionNamespace setVariable [_bestAntStr, _id];
 
         private _bestPxStr = format ["%1_best_px", _transmitterClass];
-        if (_maxSignal >= -500) then {
+        if (_signal >= -500) then {
             private _realRadioRx = [_receiverClass] call EFUNC(sys_radio,getRadioBaseClassname);
             private _min = getNumber (configFile >> "CfgAcreComponents" >> _realRadioRx >> "sensitivityMin");
             private _max = getNumber (configFile >> "CfgAcreComponents" >> _realRadioRx >> "sensitivityMax");
 
-            private _Px = (((_maxSignal - _min) / (_max - _min)) max 0.0) min 1.0;
+            private _Px = (((_signal - _min) / (_max - _min)) max 0.0) min 1.0;
             missionNamespace setVariable [_bestPxStr, _Px];
         } else {
             missionNamespace setVariable [_bestPxStr, 0];
