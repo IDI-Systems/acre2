@@ -19,9 +19,10 @@ params ["_unit"];
 
 if (_unit == acre_player) then {
     // Close radio and intercom dialogs only, closing any dialog could also close the team switch
+    // They share IDDs and can be open at the same time, findDisplay would only find one of them
     {
-        (findDisplay _x) closeDisplay 0;
-    } forEach [31337, 31532];
+        _x closeDisplay 0;
+    } forEach (allDisplays select {ctrlIDD _x in [31337, 31532]});
     LOG("enter self death");
     // its ourself, reset our consistent values
     GVAR(globalVolume) = 1.0;
