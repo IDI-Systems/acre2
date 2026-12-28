@@ -26,6 +26,9 @@ acre::Result CAcreSettings::save(std::string filename) {
 }
 
 acre::Result CAcreSettings::load(std::string filename) {
+    // Remember path even if file does not exist yet, so later saves end up in the same file
+    this->m_Path = filename;
+
     // Write the shit out by hand for now
     ini_reader config(filename);
 
@@ -45,7 +48,6 @@ acre::Result CAcreSettings::load(std::string filename) {
     this->m_DisableTS3ChannelSwitch = config.GetBoolean("acre2", "disableTS3ChannelSwitch", false);
 
     //LOG("Config Load: %f,%f", m_GlobalVolume, m_PremixGlobalVolume);
-    this->m_Path = filename;
 
     return acre::Result::ok;
 }
@@ -72,8 +74,8 @@ CAcreSettings::CAcreSettings() :
     m_Path("acre2.ini")
     {
     // Set defaults!
+    // Loaded by the engine once the configuration path is known
     //LOG("Config Singleton Initialized");
-    this->load();
 }
 
 
