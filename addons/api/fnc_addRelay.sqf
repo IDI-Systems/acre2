@@ -3,11 +3,11 @@
  * Author: ACRE2Team
  * Turns an object into a radio relay. Can be called again to change the settings of a relay. Runs on the server, called elsewhere it
  * is sent there.
- * Without a radio or a rack object, the relay forwards every frequency.
+ * What relays forward is a CBA setting. Without a radio or a rack object, the relay forwards every frequency in mode "all" and none in
+ * mode "selected".
  *
  * Settings:
  * "active": On from the start, ignored for an object that already is a relay <BOOL> (default: true)
- * "mode": "simple" forwards everything in the range of its radios, "tuned" only what they are set to <STRING> (default: "simple")
  * "antenna": Class of the antenna in CfgAcreComponents <STRING> (default: "ACRE_643CM_VHF_TNC")
  * "height": Height of the antenna above the object's position in m <NUMBER> (default: 6)
  * "power": Transmit power in mW, only without radios <NUMBER> (default: 5000)

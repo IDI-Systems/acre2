@@ -24,9 +24,9 @@
 // What a signal depends on besides its two ends, frequency and power
 #define SIGNAL_SETTINGS [EGVAR(sys_signal,signalModel), EGVAR(sys_signal,terrainScaling), EGVAR(sys_signal,omnidirectionalRadios)]
 
-// What a relay forwards: everything in the range of its radios, or only the frequency each radio is set to
-#define MODE_SIMPLE "simple"
-#define MODE_TUNED "tuned"
+// What relays forward, the values of the setting: everything in the range of their radios, or only the frequency each radio is set to
+#define MODE_ALL "all"
+#define MODE_SELECTED "selected"
 #define FREQUENCY_TOLERANCE 0.001 // MHz
 
 // Defaults of a relay

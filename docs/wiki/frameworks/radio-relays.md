@@ -11,27 +11,34 @@ The towers `acre_sys_relay_towerMedium` and `acre_sys_relay_towerLarge` have the
 | Attribute | Meaning | Default |
 | --------- | ------- | ------- |
 | Relay On | Whether the relay is switched on at the start | On |
-| Forwarding | All frequencies, or only the ones its radios are set to | All frequencies |
 | Channel of Radio 1 to 3 | Channel of each radio at the start | 1, 2, 3 |
 
 The radios are set up by the first player who is ready, with that player's preset. Until then a tower doesn't forward anything.
+
+## Relay Mode
+
+What relays forward is one CBA setting for all of them, `acre_sys_relay_mode`. It can be changed during a mission.
+
+| Value | Name | Relays forward |
+| ----- | ---- | -------------- |
+| `"all"` (default) | Simple: All Channels | Everything in the range of their radios |
+| `"selected"` | Simple: Selected Channels | Only the channels their radios are set to |
 
 ## Any Object as a Relay
 
 `acre_api_fnc_addRelay` turns any object into a relay, a vehicle for example. All functions can be called on any machine, they run on the server.
 
 ```sqf
-// Antenna 20 m above the ground, 20 W, forwards every frequency
+// Antenna 20 m above the ground, 20 W, needs no radio
 [myTower, [["height", 20], ["power", 20000]]] call acre_api_fnc_addRelay;
 
-// Uses the radios in the racks of a vehicle, only on the channels they are set to
-[myTruck, [["rackObject", myTruck], ["mode", "tuned"], ["height", 3]]] call acre_api_fnc_addRelay;
+// Uses the radios in the racks of a vehicle
+[myTruck, [["rackObject", myTruck], ["height", 3]]] call acre_api_fnc_addRelay;
 ```
 
 | Setting | Type | Default | Meaning |
 | ------- | ---- | ------- | ------- |
 | `active` | BOOL | `true` | On from the start. Ignored for an object that already is a relay |
-| `mode` | STRING | `"simple"` | `"simple"` forwards everything in the range of its radios, `"tuned"` only the frequencies they are set to |
 | `antenna` | STRING | `"ACRE_643CM_VHF_TNC"` | Class of the antenna, see [Class Names](/wiki/class-names) |
 | `height` | NUMBER | `6` | Height of the antenna above the position of the object in m |
 | `power` | NUMBER | `5000` | Transmit power in mW, for a relay without radios |
@@ -39,7 +46,7 @@ The radios are set up by the first player who is ready, with that player's prese
 | `radio` | STRING | `""` | ID of the radio it uses |
 | `rackObject` | OBJECT | `objNull` | Object with racks, the relay uses the radios in them |
 
-A relay with neither `radio` nor `rackObject` needs no radio and forwards every frequency. It can only be `"simple"`.
+A relay with neither `radio` nor `rackObject` needs no radio. It forwards every frequency in the mode "Simple: All Channels" and nothing in "Simple: Selected Channels".
 
 Calling the function again for a relay changes only the given settings.
 
@@ -56,7 +63,7 @@ There are events for added, removed, switched and destroyed relays, see [Events 
 
 ## More Radios
 
-In mode `"simple"`, a relay forwards the frequency range that is listed for its radio. A radio that isn't listed only forwards the frequency it is set to. Other addons can add theirs:
+In the mode "Simple: All Channels", a relay forwards the frequency range that is listed for its radio. A radio that isn't listed only forwards the frequency it is set to. Other addons can add theirs:
 
 ```cpp
 class acre_sys_relay_radios {

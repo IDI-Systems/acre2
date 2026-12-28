@@ -24,7 +24,7 @@ params ["_frequency", "_power", "_rxId", "_txId", "_nodes"];
 
 private _time = diag_tickTime;
 private _key = format ["%1>%2", _txId, _rxId];
-private _signature = [_frequency, _power, GVAR(maxRelays), GVAR(loss)];
+private _signature = [_frequency, _power, GVAR(maxRelays), GVAR(loss), GVAR(mode)];
 
 private _way = GVAR(ways) getOrDefault [_key, []];
 if ((_way param [1, []]) isNotEqualTo _signature) then {

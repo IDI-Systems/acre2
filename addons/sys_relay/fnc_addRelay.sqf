@@ -44,7 +44,6 @@ _relay = createHashMapFromArray [
     ["id", _id],
     ["object", _object],
     ["active", true],
-    ["mode", MODE_SIMPLE],
     ["antenna", DEFAULT_ANTENNA],
     ["height", DEFAULT_HEIGHT],
     ["power", DEFAULT_POWER],

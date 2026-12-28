@@ -6,7 +6,7 @@
  * Status:
  * "active": Switched on and not destroyed <BOOL>
  * "works": Can forward something right now <BOOL>
- * "mode": "simple" or "tuned" <STRING>
+ * "mode": What relays forward, the same for all of them: "all" or "selected" <STRING>
  * "frequencies": Lowest and highest frequency in MHz it forwards, per radio <ARRAY>
  * "radios": IDs of its radios <ARRAY>
  * "antenna": Class of the antenna <STRING>

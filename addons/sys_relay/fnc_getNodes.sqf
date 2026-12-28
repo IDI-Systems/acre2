@@ -1,7 +1,8 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Returns the relays that forward a frequency. Kept for NODES_TIME, as long as no relay is added, removed or changed.
+ * Returns the relays that forward a frequency. Kept for NODES_TIME, as long as no relay is added, removed or changed
+ * and the mode stays the same.
  *
  * Arguments:
  * 0: Frequency in MHz <NUMBER>
@@ -17,8 +18,8 @@
 
 params ["_frequency"];
 
-(GVAR(nodes) getOrDefault [_frequency, [-1e6, [], []]]) params ["_time", "_relays", "_nodes"];
-if (diag_tickTime - _time < NODES_TIME && {_relays isEqualRef GVAR(relays)}) exitWith {_nodes};
+(GVAR(nodes) getOrDefault [_frequency, [-1e6, [], [], ""]]) params ["_time", "_relays", "_nodes", "_mode"];
+if (diag_tickTime - _time < NODES_TIME && {_relays isEqualRef GVAR(relays)} && {_mode == GVAR(mode)}) exitWith {_nodes};
 
 _nodes = [];
 {
@@ -33,6 +34,6 @@ _nodes = [];
     _nodes pushBack [_x get "id", _radio, _power, _antenna, _radios];
 } forEach GVAR(relays);
 
-GVAR(nodes) set [_frequency, [diag_tickTime, GVAR(relays), _nodes]];
+GVAR(nodes) set [_frequency, [diag_tickTime, GVAR(relays), _nodes, GVAR(mode)]];
 
 _nodes

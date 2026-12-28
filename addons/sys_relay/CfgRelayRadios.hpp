@@ -1,4 +1,4 @@
-// Frequency range (MHz) a relay forwards over a radio in mode "simple", class name is the radio's base class
+// Frequency range (MHz) a relay forwards over a radio in mode "all", class name is the radio's base class
 // A radio that isn't listed only forwards the frequency it is set to
 class GVAR(radios) {
     class ACRE_PRC117F {

@@ -36,25 +36,6 @@ class CBA_Extended_EventHandlers;
         typeName = "BOOL"; \
         defaultValue = "true"; \
         expression = QUOTE(_this setVariable [ARR_2(QQGVAR(active),_value)]); \
-    }; \
-    class GVAR(mode) { \
-        displayName = CSTRING(mode); \
-        tooltip = CSTRING(mode_tooltip); \
-        property = QGVAR(mode); \
-        control = "Combo"; \
-        typeName = "STRING"; \
-        defaultValue = "'simple'"; \
-        class Values { \
-            class simple { \
-                name = CSTRING(mode_simple); \
-                value = MODE_SIMPLE; \
-            }; \
-            class tuned { \
-                name = CSTRING(mode_tuned); \
-                value = MODE_TUNED; \
-            }; \
-        }; \
-        expression = QUOTE(_this setVariable [ARR_2(QQGVAR(mode),_value)]); \
     }
 
 class CfgVehicles {

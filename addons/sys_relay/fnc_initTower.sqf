@@ -28,7 +28,6 @@ if (is3DEN) exitWith {};
     private _config = configOf _tower;
     [_tower, [
         ["active", _tower getVariable [QGVAR(active), true]],
-        ["mode", _tower getVariable [QGVAR(mode), MODE_SIMPLE]],
         ["antenna", getText (_config >> QGVAR(antenna))],
         ["height", getNumber (_config >> QGVAR(height))],
         ["power", getNumber (_config >> QGVAR(power))],

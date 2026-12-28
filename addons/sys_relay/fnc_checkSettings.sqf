@@ -23,7 +23,6 @@ if (_settings isEqualType []) then {
 
 private _defaults = createHashMapFromArray [
     ["active", true],
-    ["mode", ""],
     ["antenna", ""],
     ["height", 0],
     ["power", 0],
@@ -37,7 +36,6 @@ private _valid = createHashMap;
 {
     private _isValid = !isNil "_y" && {_x in _defaults} && {_y isEqualType (_defaults get _x)} && {
         switch (_x) do {
-            case "mode": {_y in [MODE_SIMPLE, MODE_TUNED]};
             case "antenna": {isClass (configFile >> "CfgAcreComponents" >> _y)};
             case "power";
             case "powerFactor": {_y > 0};
