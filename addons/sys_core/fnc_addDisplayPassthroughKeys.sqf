@@ -5,6 +5,7 @@
  *
  * Arguments:
  * 0: Display <DISPLAY>
+ * 1: Add God Mode keys <BOOL> (default: true)
  *
  * Return Value:
  * Successfully added passthrough key handling <BOOL>
@@ -15,7 +16,7 @@
  * Public: Yes
  */
 
-params ["_display"];
+params ["_display", ["_addGodMode", true]];
 
 if (isNull _display) exitWith {false};
 
@@ -33,7 +34,7 @@ _display displayAddEventHandler ["KeyDown", {
 private _return = true;
 
 // God Mode
-if (isClass (configFile >> "CfgPatches" >> "acre_sys_godmode")) then {
+if (_addGodMode && {isClass (configFile >> "CfgPatches" >> "acre_sys_godmode")}) then {
     _return = [_display] call EFUNC(sys_godmode,addDisplayPassthroughKeys);
 };
 
