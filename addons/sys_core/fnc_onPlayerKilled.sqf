@@ -18,9 +18,10 @@
 params ["_unit"];
 
 if (_unit == acre_player) then {
-    // close any dialogs just to be safe
-    closeDialog 0;
-    closeDialog 0;
+    // Close radio and intercom dialogs only, closing any dialog could also close the team switch
+    {
+        (findDisplay _x) closeDisplay 0;
+    } forEach [31337, 31532];
     LOG("enter self death");
     // its ourself, reset our consistent values
     GVAR(globalVolume) = 1.0;
