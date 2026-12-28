@@ -1,0 +1,38 @@
+#include "script_component.hpp"
+/*
+ * Author: ACRE2Team
+ * Returns the relays that forward a frequency. Kept for NODES_TIME, as long as no relay is added, removed or changed.
+ *
+ * Arguments:
+ * 0: Frequency in MHz <NUMBER>
+ *
+ * Return Value:
+ * Per relay: ID, radio it forwards over, power in mW, antenna [position ASL, direction, class], all its radios <ARRAY>
+ *
+ * Example:
+ * [60] call acre_sys_relay_fnc_getNodes
+ *
+ * Public: No
+ */
+
+params ["_frequency"];
+
+(GVAR(nodes) getOrDefault [_frequency, [-1e6, [], []]]) params ["_time", "_relays", "_nodes"];
+if (diag_tickTime - _time < NODES_TIME && {_relays isEqualRef GVAR(relays)}) exitWith {_nodes};
+
+_nodes = [];
+{
+    private _radios = [_x] call FUNC(getRelayRadios);
+    private _forward = [_x, _radios, _frequency] call FUNC(getForwardRadio);
+    if (_forward isEqualTo []) then {continue};
+
+    _forward params ["_radio", "_power"];
+    private _object = _x get "object";
+    private _antenna = [(getPosASL _object) vectorAdd [0, 0, _x get "height"], vectorDir _object, _x get "antenna"];
+
+    _nodes pushBack [_x get "id", _radio, _power, _antenna, _radios];
+} forEach GVAR(relays);
+
+GVAR(nodes) set [_frequency, [diag_tickTime, GVAR(relays), _nodes]];
+
+_nodes

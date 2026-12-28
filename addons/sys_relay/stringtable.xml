@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACRE">
+    <Package name="sys_relay">
+        <Key ID="STR_ACRE_sys_relay_active">
+            <English>Relay On</English>
+            <German>Relais an</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_active_tooltip">
+            <English>Whether the relay is switched on at the start.</English>
+            <German>Ob das Relais zu Beginn eingeschaltet ist.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_channel1">
+            <English>Channel of Radio 1</English>
+            <German>Kanal von Funkgerät 1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_channel2">
+            <English>Channel of Radio 2</English>
+            <German>Kanal von Funkgerät 2</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_channel3">
+            <English>Channel of Radio 3</English>
+            <German>Kanal von Funkgerät 3</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_channel_tooltip">
+            <English>Channel the radio is set to at the start, 1 to 99.</English>
+            <German>Kanal, auf den das Funkgerät zu Beginn eingestellt ist, 1 bis 99.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_enabled_description">
+            <English>Relays forward transmissions that would not reach a radio directly.</English>
+            <German>Relais leiten Funksprüche weiter, die ein Funkgerät direkt nicht erreichen würden.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_enabled_displayName">
+            <English>Enable radio relays</English>
+            <German>Funkrelais aktivieren</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_loss_description">
+            <English>How much worse a transmission sounds after each relay.</English>
+            <German>Wie viel schlechter ein Funkspruch nach jedem Relais klingt.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_loss_displayName">
+            <English>Signal loss per relay</English>
+            <German>Signalverlust je Relais</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_maxRelays_description">
+            <English>How many relays a transmission can go over at most. 1 means that relays do not forward to each other.</English>
+            <German>Über wie viele Relais ein Funkspruch höchstens geht. Bei 1 leiten Relais nicht aneinander weiter.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_maxRelays_displayName">
+            <English>Relays per transmission</English>
+            <German>Relais je Funkspruch</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_mode">
+            <English>Forwarding</English>
+            <German>Weiterleitung</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_mode_simple">
+            <English>All frequencies</English>
+            <German>Alle Frequenzen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_mode_tooltip">
+            <English>All frequencies: everything the radios of the relay can receive.\nOnly its channels: only the frequencies its radios are set to.</English>
+            <German>Alle Frequenzen: alles, was die Funkgeräte des Relais empfangen können.\nNur seine Kanäle: nur die Frequenzen, auf die seine Funkgeräte eingestellt sind.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_mode_tuned">
+            <English>Only its channels</English>
+            <German>Nur seine Kanäle</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_rack1">
+            <English>Relay Radio 1</English>
+            <German>Relais-Funkgerät 1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_rack1Short">
+            <English>RLY1</English>
+            <German>RLY1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_rack2">
+            <English>Relay Radio 2</English>
+            <German>Relais-Funkgerät 2</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_rack2Short">
+            <English>RLY2</English>
+            <German>RLY2</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_rack3">
+            <English>Relay Radio 3</English>
+            <German>Relais-Funkgerät 3</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_rack3Short">
+            <English>RLY3</English>
+            <German>RLY3</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_relays">
+            <English>Radio Relays</English>
+            <German>Funkrelais</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_terminal">
+            <English>Radio Relay</English>
+            <German>Funkrelais</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_towerLarge">
+            <English>Radio Relay Tower (Large)</English>
+            <German>Funkrelais-Mast (Groß)</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_towerMedium">
+            <English>Radio Relay Tower (Medium)</English>
+            <German>Funkrelais-Mast (Mittel)</German>
+        </Key>
+    </Package>
+</Project>
