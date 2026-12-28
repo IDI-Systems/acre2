@@ -27,6 +27,11 @@ title: Class Names
 - `ACRE_VHF30108` - VHF30108 GSM
 - `ACRE_VHF30108MAST` - VHF30108 Mast
 
+### Radio Relays
+
+- `acre_sys_relay_towerMedium` - Radio Relay Tower (Medium)
+- `acre_sys_relay_towerLarge` - Radio Relay Tower (Large)
+
 ### Antennas
 
 - `ACRE_100CM_VHF_TNC` - 1M VHF TNC

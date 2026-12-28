@@ -34,7 +34,7 @@ The provided inputs are a bit lacking as they don't provide the position or any 
 - `acre_sys_radio_fnc_getRadioObject` - In ACRE2 every radio is typically associated with a game object this returns the associated object. e.g. `["ACRE_PRC343_ID_1"] call acre_sys_radio_fnc_getRadioObject;`
 - `acre_sys_radio_fnc_getRadioPos` - This will return the position (ASL) of a radio e.g. `["ACRE_PRC343_ID_1"] call acre_sys_radio_fnc_getRadioPos;`
 - `acre_sys_components_fnc_findAntenna` - This will return data on all the attached antennas to a specified radio `["ACRE_PRC343_ID_1"] call acre_sys_components_fnc_findAntenna;`. The return format is an array of antennas where each antenna contains data on the antenna class name, its position and its orientation.
-- `acre_sys_signal_fnc_getSignalCore` - This will call ACRE2's default implementation of the signal calculation in C++, with currently selected signal model. It will return Power and Maximum signal strenth (dBm) which can be further adjusted with custom processing.
+- `acre_sys_signal_fnc_getSignalCore` - This will call ACRE2's default implementation of the signal calculation in C++, with currently selected signal model. It will return Power and Maximum signal strenth (dBm) which can be further adjusted with custom processing. [Radio relays](radio-relays) are included, so a function that doesn't call this one works without them.
 
 
 ## Examples
