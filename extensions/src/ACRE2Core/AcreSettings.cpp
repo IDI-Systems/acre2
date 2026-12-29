@@ -2,6 +2,9 @@
 #include "Log.h"
 #include <fstream>
 
+// Relative to the working directory, only used if the configuration folder is not usable
+static const std::string fallbackPath{"acre2.ini"};
+
 acre::Result CAcreSettings::save(std::string filename) {
     // Write the shit out by hand for now
     std::ofstream iniFile;
@@ -26,12 +29,18 @@ acre::Result CAcreSettings::save(std::string filename) {
 }
 
 acre::Result CAcreSettings::load(std::string filename) {
+    // Remember path even if file does not exist yet, so later saves end up in the same file
+    this->m_Path = filename;
+
     // Write the shit out by hand for now
     ini_reader config(filename);
 
     if (config.ParseError() < 0) {
         LOG("Failed to load ACRE ini file. Using defaults...");
-        this->save(filename);
+        if (this->save(filename) != acre::Result::ok && filename != fallbackPath) {
+            LOG("Failed to create ACRE ini file. Using fallback file in the working directory...");
+            return this->load(fallbackPath);
+        }
         return acre::Result::error;
     } else {
         LOG("Successfully loaded ACRE ini file (any failures above can be ignored).");
@@ -45,7 +54,6 @@ acre::Result CAcreSettings::load(std::string filename) {
     this->m_DisableTS3ChannelSwitch = config.GetBoolean("acre2", "disableTS3ChannelSwitch", false);
 
     //LOG("Config Load: %f,%f", m_GlobalVolume, m_PremixGlobalVolume);
-    this->m_Path = filename;
 
     return acre::Result::ok;
 }
@@ -69,11 +77,11 @@ CAcreSettings::CAcreSettings() :
     m_DisableUnmuteClients(false),
     m_DisableTS3ChannelSwitch(false),
     m_LastVersion(ACRE_VERSION),
-    m_Path("acre2.ini")
+    m_Path(fallbackPath)
     {
     // Set defaults!
+    // Loaded by the engine once the configuration path is known
     //LOG("Config Singleton Initialized");
-    this->load();
 }
 
 
