@@ -118,6 +118,7 @@ class CfgFunctions {
             PATHTO_FNC(babelGetSpeakingLanguageId);
             PATHTO_FNC(babelSetSpeakingLanguage);
             PATHTO_FNC(babelAddLanguageType);
+            PATHTO_FNC(babelSetLanguageAbbreviation);
         };
 
         class Spectator {
