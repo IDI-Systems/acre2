@@ -26,7 +26,7 @@ private _playerOwnsRadio = acre_player == [_radio] call FUNC(getExternalRadioOwn
 private _isManpackRadio = [_radio] call EFUNC(sys_radio,isManpackRadio);
 
 if (_playerOwnsRadio) then {
-    private _text = [LLSTRING(giveHeadset), LLSTRING(giveHandset)] select _isManpackRadio;
+    private _text = localize ([LSTRING(giveHeadset), LSTRING(giveHandset)] select _isManpackRadio);
     private _icon = [QPATHTOEF(ace_interact,data\icons\give_headset.paa), QPATHTOEF(ace_interact,data\icons\give_phone.paa)] select _isManpackRadio;
 
     private _action = [
@@ -40,7 +40,7 @@ if (_playerOwnsRadio) then {
     ] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], _target];
 } else {
-    private _text = [LLSTRING(takeHeadset), LLSTRING(takeHandset)] select _isManpackRadio;
+    private _text = localize ([LSTRING(takeHeadset), LSTRING(takeHandset)] select _isManpackRadio);
     private _icon = [QPATHTOEF(ace_interact,data\icons\headset.paa), QPATHTOEF(ace_interact,data\icons\phone.paa)] select _isManpackRadio;
 
     private _action = [
@@ -57,7 +57,7 @@ if (_playerOwnsRadio) then {
 
 // Check if we are giving or returning the headset
 if ([_radio, _target] call FUNC(checkReturnGive)) then {
-    private _text = [LLSTRING(returnHeadset), LLSTRING(returnHandset)] select _isManpackRadio;
+    private _text = localize ([LSTRING(returnHeadset), LSTRING(returnHandset)] select _isManpackRadio);
     private _icon = [QPATHTOEF(ace_interact,data\icons\return_headset.paa), QPATHTOEF(ace_interact,data\icons\return_phone.paa)] select _isManpackRadio;
 
     private _action = [
@@ -71,7 +71,7 @@ if ([_radio, _target] call FUNC(checkReturnGive)) then {
     ] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], _target];
 } else {
-    private _text = [LLSTRING(giveHeadset), LLSTRING(giveHandset)] select _isManpackRadio;
+    private _text = localize ([LSTRING(giveHeadset), LSTRING(giveHandset)] select _isManpackRadio);
     private _icon = [QPATHTOEF(ace_interact,data\icons\give_headset.paa), QPATHTOEF(ace_interact,data\icons\give_phone.paa)] select _isManpackRadio;
 
     private _action = [
