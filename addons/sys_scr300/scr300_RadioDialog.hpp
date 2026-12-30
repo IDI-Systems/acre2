@@ -64,7 +64,7 @@ class SCR300_RadioDialog {
             h = QUOTE(safeZoneH * 0.15972223);
             colorBackground[] = {1, 0, 0, 0};
             text = "";
-            onMouseButtonUp = "[_this,0] call acre_fusprechf_scr300_fnc_onChannelKnobPress";
+            onMouseButtonUp = "[_this,0] call acre_sys_scr300_fnc_onChannelKnobPress";
             toolTip = ECSTRING(sys_radio,ui_ChangeChannel);
         END_CONTROL
 
@@ -86,7 +86,7 @@ class SCR300_RadioDialog {
             h = QUOTE(safeZoneH * 0.08680556);
             colorBackground[] = {0, 1, 0, 0};
             text = "";
-            onMouseButtonUp = "[_this,0] call acre_fusprechf_scr300_fnc_onSquelchKnobPress";
+            onMouseButtonUp = "[_this,0] call acre_sys_scr300_fnc_onSquelchKnobPress";
             toolTip = "Change Squelch";
         END_CONTROL
     };
