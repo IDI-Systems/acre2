@@ -30,7 +30,7 @@
  * List of usable transmissions <ARRAY>
  *
  * Example:
- * ["ACRE_BF888S_ID_1", "handleMultipleTransmissions", ["ACRE_FUSPRECHF_ID_2", "ACRE_FUSPRECHF_ID_3"], [], false] call acre_fusprechf_main_fnc_handleMultipleTransmissions
+ * ["ACRE_BF888S_ID_1", "handleMultipleTransmissions", ["ACRE_SCR300_ID_2", "ACRE_SCR300_ID_3"], [], false] call ACRE_SCR300_main_fnc_handleMultipleTransmissions
  *
  * Public: No
  */

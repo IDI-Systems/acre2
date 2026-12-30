@@ -14,7 +14,7 @@
  * Is External (Loudspeaker) Audio Active <BOOL>
  *
  * Example:
- * ["ACRE_FUSPRECHF_ID_1", "isExternalAudio", [], _radioData, false] call acre_sys_scr300_fnc_isExternalAudio
+ * ["ACRE_SCR300_ID_1", "isExternalAudio", [], _radioData, false] call acre_sys_scr300_fnc_isExternalAudio
  *
  * Public: No
  */

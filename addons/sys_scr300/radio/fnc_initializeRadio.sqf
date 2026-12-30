@@ -15,7 +15,7 @@
  * None
  *
  * Example:
- * ["ACRE_BF888S_ID_1", "initializeRadio", ["ACRE_FUSPRECHF_base", default1], [], false] call acre_sys_scr300_fnc_initializeRadio
+ * ["ACRE_BF888S_ID_1", "initializeRadio", ["ACRE_SCR300_base", default1], [], false] call acre_sys_scr300_fnc_initializeRadio
  *
  * Public: No
  */

@@ -14,7 +14,7 @@
  * None
  *
  * Example:
- * ["ACRE_FUSPRECHF_ID_1", "setOnOffState", 1, [], false] call acre_sys_scr300_fnc_setOnOffState
+ * ["ACRE_SCR300_ID_1", "setOnOffState", 1, [], false] call acre_sys_scr300_fnc_setOnOffState
  *
  * Public: No
  */

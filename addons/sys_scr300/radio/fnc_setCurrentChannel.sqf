@@ -14,7 +14,7 @@
  * None
  *
  * Example:
- * ["ACRE_FUSPRECHF_ID_1", "setCurrentChannel", 345, _radioData, false] call acre_sys_scr300_fnc_setCurrentChannel
+ * ["ACRE_SCR300_ID_1", "setCurrentChannel", 345, _radioData, false] call acre_sys_scr300_fnc_setCurrentChannel
  *
  * Public: No
  */

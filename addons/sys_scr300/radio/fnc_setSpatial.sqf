@@ -15,7 +15,7 @@
  * None
  *
  * Example:
- * ["ACRE_FUSPRECHF_ID_1", "setSpatial", -1, [], false] call acre_sys_scr300_fnc_setSpatial
+ * ["ACRE_SCR300_ID_1", "setSpatial", -1, [], false] call acre_sys_scr300_fnc_setSpatial
  *
  * Public: No
  */
