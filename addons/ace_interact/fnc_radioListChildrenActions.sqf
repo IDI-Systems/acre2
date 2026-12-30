@@ -43,14 +43,14 @@ private _pttAssign = [] call EFUNC(api,getMultiPushToTalkAssignment);
     _actions pushBack [_action, [], _target];
 } forEach _radioList;
 
-private _text = [LLSTRING(lowerHeadset), LLSTRING(raiseHeadset)] select EGVAR(sys_core,lowered);
+private _text = localize ([LSTRING(lowerHeadset), LSTRING(raiseHeadset)] select EGVAR(sys_core,lowered));
 private _icon = [QPATHTOF(data\icons\lower_headset.paa), QPATHTOF(data\icons\raise_headset.paa)] select EGVAR(sys_core,lowered);
 private _action = [QGVAR(toggleHeadset), _text, _icon, {[] call EFUNC(sys_core,toggleHeadset)}, {true}, {}, []] call ace_interact_menu_fnc_createAction;
 _actions pushBack [_action, [], _target];
 
 if (!EGVAR(sys_core,automaticAntennaDirection)) then {
     private _dir = acre_player getVariable [QEGVAR(sys_core,antennaDirUp), false];
-    private _text = [LLSTRING(bendAntenna), LLSTRING(straightenAntenna)] select _dir;
+    private _text = localize ([LSTRING(bendAntenna), LSTRING(straightenAntenna)] select _dir);
     private _icon = [QPATHTOF(data\icons\bend_antenna.paa), QPATHTOF(data\icons\straighten_antenna.paa)] select _dir;
 
     _action = [QGVAR(antennaDirUp), _text, _icon, {[] call EFUNC(sys_components,toggleAntennaDir)}, {true}, {}, []] call ace_interact_menu_fnc_createAction;
