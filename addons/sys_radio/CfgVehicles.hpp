@@ -17,6 +17,7 @@ class CfgVehicles {
             MACRO_ADDITEM(ACRE_SEM52SL,10);
             MACRO_ADDITEM(ACRE_SEM70,5);
             MACRO_ADDITEM(ACRE_BF888S,10);
+            MACRO_ADDITEM(ACRE_SCR300,5);
         };
     };
 
