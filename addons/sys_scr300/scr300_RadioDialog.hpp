@@ -87,7 +87,7 @@ class SCR300_RadioDialog {
             colorBackground[] = {0, 1, 0, 0};
             text = "";
             onMouseButtonUp = "[_this,0] call acre_sys_scr300_fnc_onSquelchKnobPress";
-            toolTip = "Change Squelch";
+            toolTip = ECSTRING(sys_radio,ui_ChangeSquelch);
         END_CONTROL
     };
 };
