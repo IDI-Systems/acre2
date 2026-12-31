@@ -1,7 +1,7 @@
 [
     QGVAR(postmixGlobalVolume),
     "SLIDER",
-    localize LSTRING(postmixGlobalVolume_displayName),
+    [localize LSTRING(postmixGlobalVolume_displayName), localize LSTRING(postmixGlobalVolume_description)],
     "ACRE2",
     [0, 3, 1, 2],
     false,
@@ -11,7 +11,7 @@
 [
     QGVAR(premixGlobalVolume),
     "SLIDER",
-    localize LSTRING(premixGlobalVolume_displayName),
+    [localize LSTRING(premixGlobalVolume_displayName), localize LSTRING(premixGlobalVolume_description)],
     "ACRE2",
     [0, 3, 1, 2],
     false,
