@@ -40,7 +40,9 @@ if (_ret != -1) then {
         TRACE_1("callback=",_callback);
         GVAR(unacknowledgedIds) pushBack _uniqueClass;
         HASH_SET(GVAR(unacknowledgedTable),_uniqueClass,time);
-        HASH_SET(GVAR(masterIdTable),_uniqueClass,[ARR_2(acre_player,acre_player)]);
+        // Racks and their radios are tracked on the vehicle. acre_player does not exist on a dedicated server.
+        private _holder = _entity getVariable [QEGVAR(sys_rack,rackVehicle), _entity];
+        HASH_SET(GVAR(masterIdTable),_uniqueClass,[ARR_2(_holder,_entity)]);
         [_callback, [_entity, _uniqueClass, _ret, _replacementId]] call CALLSTACK(CBA_fnc_globalEvent);
         // GVAR(waitingForIdAck) = true;
     };

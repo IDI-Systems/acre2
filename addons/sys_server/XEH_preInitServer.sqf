@@ -20,6 +20,7 @@ GVAR(waitingForIdAck) = false;
 GVAR(nextSearchTime) = diag_tickTime + 5;
 
 GVAR(unacknowledgedIds) = [];
+GVAR(unaccountedIds) = []; // IDs the last full search could not find
 GVAR(unacknowledgedTable) = HASH_CREATE;
 
 GVAR(radioOpenedBy) = HASH_CREATE;

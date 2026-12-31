@@ -24,7 +24,8 @@ if (diag_tickTime > GVAR(nextSearchTime)) then {
 // Short-scan checks that radios are with their last associated object.
 if (!GVAR(doFullSearch)) then {
     //private _start = diag_tickTime;
-    private _shortSearchList = HASH_KEYS(GVAR(masterIdTable))-GVAR(unacknowledgedIds);
+    // Radios the last full search could not find wait for the next timed one, otherwise they force a full search every second.
+    private _shortSearchList = HASH_KEYS(GVAR(masterIdTable)) - GVAR(unacknowledgedIds) - GVAR(unaccountedIds);
     {
         private _uniqueId = _x;
         private _mainObject = HASH_GET(GVAR(masterIdTable),_uniqueId) select 0;
@@ -92,7 +93,7 @@ if (GVAR(doFullSearch)) then {
             };
 
             {
-                private _item = _x;
+                private _item = toLower _x; // Container cargo uses config case, getGear returns lower case.
                 if (_idList pushBackUnique _item != -1) then { // Add to ID list and this condition returns true if it was not present in the _idList.
                     HASH_SET(_idTable,_item,[ARR_2(_mainObject,_object)]);
                 } else { // Already present in _idList
@@ -153,7 +154,13 @@ if (GVAR(doFullSearch)) then {
     {
         private _key = _x;
         if (HASH_HASKEY(GVAR(masterIdTable),_key)) then {
-            HASH_SET(_idTable,_key,HASH_GET(GVAR(masterIdTable),_key));
+            if (time > HASH_GET(GVAR(unacknowledgedTable),_key) + 60) then {
+                // Nobody claimed this ID within 60 seconds. Stop protecting it, so that it is garbage collected unless the radio exists.
+                GVAR(unacknowledgedIds) deleteAt (GVAR(unacknowledgedIds) find _key);
+                HASH_REM(GVAR(unacknowledgedTable),_key);
+            } else {
+                HASH_SET(_idTable,_key,HASH_GET(GVAR(masterIdTable),_key));
+            };
         } else {
             private _time = HASH_GET(GVAR(unacknowledgedTable),_key);
 
@@ -180,7 +187,7 @@ if (GVAR(doFullSearch)) then {
                 };
             };
         };
-    } forEach GVAR(unacknowledgedIds);
+    } forEach (+GVAR(unacknowledgedIds)); // Copy, as entries are removed while looping.
 
     {
         private _key = _x;
@@ -207,7 +214,17 @@ if (GVAR(doFullSearch)) then {
            } forEach _duplicates;
         };
     } forEach HASH_KEYS(_duplicateIdTable);
+
+    // Keep IDs that were issued during this search to replace duplicates.
+    {
+        private _entry = HASH_GET(GVAR(masterIdTable),_x);
+        if (!HASH_HASKEY(_idTable,_x) && {!isNil "_entry"}) then {
+            HASH_SET(_idTable,_x,_entry);
+        };
+    } forEach GVAR(unacknowledgedIds);
+
     private _unaccountedForIds = HASH_KEYS(GVAR(masterIdTable)) - HASH_KEYS(_idTable) - GVAR(unacknowledgedIds);
+    GVAR(unaccountedIds) = +_unaccountedForIds;
     {
         private _radio = _x;
 
