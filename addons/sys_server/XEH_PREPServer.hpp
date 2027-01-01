@@ -2,6 +2,7 @@ PREP(openRadioCheckRequest);
 PREP(openRadioUpdateState);
 PREP(doAddComponentCargo);
 PREP(getRadioId);
+PREP(getSearchContainers);
 PREP(setSpectator);
 PREP(masterIdTracker);
 PREP(collect);
