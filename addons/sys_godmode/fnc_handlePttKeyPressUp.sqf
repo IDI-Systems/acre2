@@ -19,6 +19,8 @@ params ["_group"];
 
 if !([_group] call FUNC(accessAllowed)) exitWith { false };
 
+GVAR(pressedGroup) = -1;
+
 [QGVAR(stopSpeaking), [EGVAR(sys_core,ts3id)], GVAR(targetUnits)] call CBA_fnc_targetEvent;
 GVAR(targetUnits) = [];
 

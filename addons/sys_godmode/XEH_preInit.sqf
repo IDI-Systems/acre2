@@ -10,6 +10,7 @@ PREP_RECOMPILE_END;
 
 if (hasInterface) then {
     GVAR(speaking) = false;
+    GVAR(pressedGroup) = -1; // Group with PTT key held, regardless of having any targets
     GVAR(targetUnits) = [];
     GVAR(groupPresets) = [[], [], []];
     GVAR(groupNames) = ["", "", ""];
