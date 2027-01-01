@@ -20,7 +20,14 @@ params ["_radioName"];
 if (_radioName != "" && {GVAR(currentRadioDialog) == ""}) then {
     [_radioName, "openGui"] call EFUNC(sys_data,interactEvent);
 } else {
-    closeDialog 0;
+    if (!isNull RADIO_DIALOG) then {
+        [RADIO_DIALOG] call EFUNC(sys_core,closeDialog);
+    } else {
+        // Radios from other mods might not set their dialog
+        if (GVAR(currentRadioDialog) != "") then {
+            closeDialog 0;
+        };
+    };
 };
 
 true

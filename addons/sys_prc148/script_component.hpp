@@ -65,4 +65,4 @@
 
 #define SET_TEXT(text, row, start, length) [_display, row, [start, start+length-1], text] call FUNC(setText)
 
-#define MAIN_DISPLAY (findDisplay 31337)
+#define MAIN_DISPLAY RADIO_DIALOG

@@ -19,7 +19,7 @@
 params [["_intercomNetwork", -1], ["_openMasterStation", false]];
 
 if (GVAR(guiOpened)) exitWith {
-    closeDialog 0;
+    [INTERCOM_DIALOG] call EFUNC(sys_core,closeDialog);
     true
 };
 

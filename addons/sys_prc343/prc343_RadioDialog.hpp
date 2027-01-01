@@ -14,7 +14,7 @@ class PRC343_RadioDialog {
     idd = 31337;
     MovingEnable = 0;
     onUnload = QUOTE(['closeGui'] call GUI_INTERACT_EVENT);
-    onLoad = QUOTE(_this call FUNC(render));
+    onLoad = QUOTE(SET_RADIO_DIALOG; _this call FUNC(render));
     controlsBackground[] = {"PRC343Background"};
     objects[] = {};
     class PRC343Background {

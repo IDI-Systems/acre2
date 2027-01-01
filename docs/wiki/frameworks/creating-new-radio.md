@@ -100,6 +100,29 @@ Antennas themselves are defined in the `sys_antennas` component of ACRE2. You ca
 
 The easiest approach for handling the artwork is to use a layer based system where all artwork is `.paa` files of size 2048x2048. Each control/knob should have its own set of textures with a texture for each state that will be rendered on top of a background image and alongside the other knobs/controls.
 
+### Saving the dialog
+
+ACRE2 has to know which display belongs to the open radio, so it only closes that one and not a dialog of another mod. Every radio dialog must therefore save its display in `onLoad`:
+
+```
+class RADIO_RadioDialog {
+    idd = 31337;
+    onLoad = "uiNamespace setVariable ['acre_sys_radio_dialog', _this select 0]; _this call RADIO_fnc_render;";
+    onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent;";
+    // ...
+};
+```
+
+Radios using ACRE2's `script_macros.hpp` can use the `SET_RADIO_DIALOG` macro instead:
+
+```
+onLoad = QUOTE(SET_RADIO_DIALOG; _this call FUNC(render));
+```
+
+Use the saved display (`RADIO_DIALOG` macro or `uiNamespace getVariable ["acre_sys_radio_dialog", displayNull]`) instead of `findDisplay 31337` to access the dialog, as several dialogs can use the same IDD.
+
+If the display is not saved, ACRE2 closes the topmost dialog when closing the radio with its key, even if that is not the radio, and does not close the radio on death.
+
 ### Graphical parts
 
 Typically `RADIOTYPE_RadioDialog.hpp` is used to define the radio dialog. A control should be defined for every graphical element that needs to be displayed and altered. All 'graphical' controls should be the same size and use the same positions/sizes in the config file. If you want to tweak the scale/size of the radio on screen tweak the `NEW_SCALE` macro. This is used to ensure compatibility with multi screen setups. Wide radios should be based off `safeZoneH` and Tall radios should be based off `safeZoneW` (for wide radios see the AN/PRC-117F or AN-PRC77 configs - for tall radios see the AN/PRC-343, AN/PRC-148 or AN/PRC-152 configs.

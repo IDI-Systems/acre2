@@ -19,6 +19,6 @@
 #define NAME_BF888S Beofeng 888S
 
 
-#define MAIN_DISPLAY (findDisplay 31337)
+#define MAIN_DISPLAY RADIO_DIALOG
 
 #include "\idi\acre\addons\sys_components\script_acre_component_defines.hpp"
