@@ -33,7 +33,15 @@ if (_unit == acre_player) then {
         };
     }] call CBA_fnc_execNextFrame;
 
+    private _fnc_resetRadio = {
+        // Nothing is left to do if onUnload did run
+        if (EGVAR(sys_radio,currentRadioDialog) != "") then {
+            ["closeGui"] call EFUNC(sys_data,guiInteractEvent);
+        };
+    };
+
     // A dialog below another one stays on screen, close it once nothing is on top of it and keep the radio marked as open until then
+    // Give up after a while, a dialog that never closes must not block opening radios
     [{
         private _openDialogs = allDisplays select {_x in _this};
         {
@@ -41,12 +49,7 @@ if (_unit == acre_player) then {
         } forEach (_openDialogs select {isNull (displayChild _x)});
 
         _openDialogs isEqualTo []
-    }, {
-        // Nothing is left to do if onUnload did run
-        if (EGVAR(sys_radio,currentRadioDialog) != "") then {
-            ["closeGui"] call EFUNC(sys_data,guiInteractEvent);
-        };
-    }, _dialogs] call CBA_fnc_waitUntilAndExecute;
+    }, _fnc_resetRadio, _dialogs, 60, _fnc_resetRadio] call CBA_fnc_waitUntilAndExecute;
 
     LOG("enter self death");
     // its ourself, reset our consistent values
