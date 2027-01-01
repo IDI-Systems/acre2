@@ -30,8 +30,7 @@ private _defaults = createHashMapFromArray [
     ["powerFactor", 0],
     ["preset", ""],
     ["radio", ""],
-    ["rackObject", objNull],
-    ["terminal", objNull] // Internal, see fnc_createTerminal
+    ["rackObject", objNull]
 ];
 
 private _valid = createHashMap;

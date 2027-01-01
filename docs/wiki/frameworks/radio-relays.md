@@ -4,17 +4,6 @@ title: Radio Relays
 
 This page is about relays for mission makers and scripters. See the [user guide](/wiki/user/radio-relays) for how they work in game.
 
-## Relay Towers in 3DEN
-
-The towers `acre_sys_relay_towerMedium` and `acre_sys_relay_towerLarge` have these attributes:
-
-| Attribute | Meaning | Default |
-| --------- | ------- | ------- |
-| Relay On | Whether the relay is switched on at the start | On |
-| Channel of Radio 1 to 3 | Channel of each radio at the start. A radio without that channel is switched off | 1, 2, 3 |
-
-The radios are set up by the first player who is ready, with that player's preset. Until then a tower doesn't forward anything.
-
 ## Relay Behaviour
 
 What relays forward is one CBA setting for all of them, **Relay Behaviour** (`acre_sys_relay_behaviour`). It can be changed during a mission.

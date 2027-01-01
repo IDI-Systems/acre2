@@ -58,8 +58,7 @@ _relay = createHashMapFromArray [
     ["powerFactor", 1],
     ["preset", ""],
     ["radio", ""],
-    ["rackObject", objNull],
-    ["terminal", objNull]
+    ["rackObject", objNull]
 ];
 _relay merge [_settings, true];
 [_relay] call FUNC(setRackPreset);

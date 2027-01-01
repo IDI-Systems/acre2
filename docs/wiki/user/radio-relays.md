@@ -6,28 +6,17 @@ A radio relay receives a transmission and sends it on. Radios that can't reach e
 
 Nothing has to be done on your own radio: if a relay in reach forwards the frequency, ACRE2 uses the better one of the direct signal and the way over relays.
 
-## Relay Towers
-
-Mission makers and Zeus can place two relay towers. They are found under **ACRE2 > Radio Relays**.
-
-| Tower | Antenna | Radios |
-| ----- | ------- | ------ |
-| Radio Relay Tower (Medium) | 12 m above the ground | 1 AN/PRC-117F |
-| Radio Relay Tower (Large) | 40 m above the ground, double transmit power | 3 AN/PRC-117F |
-
-The radios are in a terminal at the foot of the tower. They work like the radios in a [vehicle rack](/wiki/user/vehicle-racks) that is used from the outside.
-
-{% include important.html content="Using the radios of a tower requires ACE3 Interaction Menu! The relay itself works without it." %}
+Mission makers decide what is a relay. It can be any object, such as a vehicle or a building. A relay may use radios in its racks, which work like the radios in any [vehicle rack](/wiki/user/vehicle-racks).
 
 - A relay doesn't forward over a radio that is switched off.
-- A destroyed tower doesn't forward anything, and its radios are gone.
+- A destroyed relay doesn't forward anything.
 
 ## What a Relay Forwards
 
 The setting **Relay Behaviour** decides this for all relays:
 
 - **Simple - All Channels**: everything in the frequency range of its radios, whatever they are set to. For an AN/PRC-117F this is 30 to 512 MHz.
-- **Simple - Selected Channels**: only the channels its radios are set to. Someone has to set the right channel at the tower. Channels that receive and send on different frequencies are left out. A relay without a radio forwards the channels the mission maker has chosen.
+- **Simple - Selected Channels**: only the channels its radios are set to. Someone has to set the right channel there. Channels that receive and send on different frequencies are left out. A relay without a radio forwards the channels the mission maker has chosen.
 
 A relay sends on the frequency it receives. It doesn't connect two different channels.
 
