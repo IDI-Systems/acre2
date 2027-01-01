@@ -6,6 +6,7 @@ PREP(generateConnectors);
 PREP(generateConnectorActions);
 PREP(generateConnectorList);
 PREP(generateSpatialChildrenActions);
+PREP(handleUnconscious);
 PREP(radioChildrenActions);
 PREP(radioListChildrenActions);
 PREP(radioPTTChildrenActions);

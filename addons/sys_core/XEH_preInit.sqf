@@ -53,6 +53,7 @@ DGVAR(threadedExtCalls) = createHashMap; // Call ID -> [callback arguments, call
 DGVAR(nearRadios) = [];
 
 DGVAR(pttKeyDown) = false;
+DGVAR(headsetKeyDown) = false;
 
 DGVAR(speaking_cache_valid) = false;
 

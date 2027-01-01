@@ -89,9 +89,16 @@ if (!GVAR(aceLoaded)) then {
 }, "", [DIK_RIGHTARROW, [true, true, false]]] call CBA_fnc_addKeybind;
 
 // Keybinds - Head Set
-["ACRE2", "HeadSet", localize LSTRING(HeadSet), "", {
-    [] call FUNC(toggleHeadset)
-}, [DIK_DOWNARROW, [true, true, false]]] call CBA_fnc_addKeybind;
+// CBA misses the release if a display opens while the key is held and runs it later, skip it if the display already toggled
+["ACRE2", "HeadSet", localize LSTRING(HeadSet), {
+    GVAR(headsetKeyDown) = true;
+    false
+}, {
+    if (GVAR(headsetKeyDown)) then {
+        GVAR(headsetKeyDown) = false;
+        [] call FUNC(toggleHeadset);
+    };
+}, [DIK_DOWNARROW, [true, true, false]], true] call CBA_fnc_addKeybind;
 
 // Keybinds - Antenna Direction
 ["ACRE2", "acre_AntennaDirToggle", localize LSTRING(AntennaDirToggle), "", {

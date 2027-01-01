@@ -42,6 +42,20 @@ if (!hasInterface) exitWith {};
     TRACE_1("applied loadout filter on ace_respawn_saveGear",_filteredLoadout);
 }] call CBA_fnc_addEventHandler;
 
+// ACE blocks input with its own dialog while unconscious, which does not pass through CBA keybinds
+["ace_unconscious", {
+    params ["_unit", "_unconscious"];
+    if (_unit isEqualTo ACE_player) then {
+        [_unconscious] call FUNC(handleUnconscious);
+    };
+}] call CBA_fnc_addEventHandler;
+
+// Controlled unit can already be unconscious when switching to it (JIP, team switch, Zeus remote control)
+["unit", {
+    params ["_unit"];
+    [_unit getVariable ["ACE_isUnconscious", false]] call FUNC(handleUnconscious);
+}, true] call CBA_fnc_addPlayerEventHandler;
+
 // Notification displays
 [IDD_SPEC_DISPLAY] call EFUNC(api,addNotificationDisplay);
 [IDD_ace_arsenal] call EFUNC(api,addNotificationDisplay);
