@@ -15,6 +15,7 @@ class CfgPatches {
             "acre_sys_prc343",
             "acre_sys_core",
             "acre_sys_godmode",
+            "acre_sys_link",
             "acre_sys_radio"
         };
         author = ECSTRING(main,Author);
