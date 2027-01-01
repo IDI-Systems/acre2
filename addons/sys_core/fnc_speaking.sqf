@@ -29,6 +29,7 @@ private _radioParamsSorted = [[],[]];
 #endif
 
 private _sentMicRadios = [];
+private _sentRadioCounts = createHashMap; // TeamSpeak ID -> number of radios the speaker is heard on
 if (GVAR(keyedMicRadios) isNotEqualTo []) then {
 
     #ifdef ENABLE_PERFORMANCE_COUNTERS
@@ -218,7 +219,16 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
             _sentMicRadios pushBack _unit;
             private _params = HASH_GET(_compiledParams,_x);
             private _canUnderstand = [_unit] call FUNC(canUnderstand);
-            private _paramArray = ["r", GET_TS3ID(_unit), !_canUnderstand, count _params];
+            private _speakingId = GET_TS3ID(_unit);
+            private _radioCount = count _params;
+            _sentRadioCounts set [_speakingId, _radioCount];
+
+            // The plugin keeps playing radios it gets no more data for, silence those that are no longer heard
+            for "_i" from (_radioCount + 1) to (GVAR(sentRadioCounts) getOrDefault [_speakingId, 0]) do {
+                _params pushBack SILENT_RADIO_PARAMS;
+            };
+
+            private _paramArray = ["r", _speakingId, !_canUnderstand, count _params];
             _paramArray append (flatten _params);
             ["updateSpeakingData", _paramArray] call EFUNC(sys_rpc,callRemoteProcedure);
         };
@@ -230,6 +240,19 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
         END_COUNTER(speaking_loop_with_transmissions);
     #endif
 };
+
+// Silence speakers that are no longer heard on any radio (e.g. channel changed), direct speech does not stop their radios in the plugin
+// Has to be before direct speech is sent, as this sets the speaking type to radio
+{
+    if !(_x in _sentRadioCounts) then {
+        private _paramArray = ["r", _x, false, _y];
+        for "_i" from 1 to _y do {
+            _paramArray append (flatten SILENT_RADIO_PARAMS);
+        };
+        ["updateSpeakingData", _paramArray] call EFUNC(sys_rpc,callRemoteProcedure);
+    };
+} forEach GVAR(sentRadioCounts);
+GVAR(sentRadioCounts) = _sentRadioCounts;
 
 #ifdef ENABLE_PERFORMANCE_COUNTERS
     BEGIN_COUNTER(muting);

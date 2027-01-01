@@ -454,6 +454,22 @@
             <Chinesesimp>干扰模型</Chinesesimp>
             <Turkish>Parazit Modeli</Turkish>
         </Key>
+        <Key ID="STR_ACRE_sys_core_postmixGlobalVolume_description">
+            <English>Volume of everything ACRE2 plays: direct speech, radios and radio sounds such as clicks. Applied last, so it doesn't change the balance between them. 1 is normal.</English>
+            <Czech>Hlasitost všeho, co ACRE2 přehrává: přímé řeči, rádií i zvuků rádia, jako je cvaknutí. Použije se až nakonec, takže nemění poměr mezi nimi. 1 je normální hlasitost.</Czech>
+            <French>Volume de tout ce que ACRE2 diffuse : voix directe, radios et sons de radio comme les clics. Appliqué en dernier, il ne change donc pas l'équilibre entre eux. 1 est la valeur normale.</French>
+            <Spanish>Volumen de todo lo que reproduce ACRE2: voz directa, radios y sonidos de radio como los clics. Se aplica al final, por lo que no cambia el equilibrio entre ellos. 1 es el valor normal.</Spanish>
+            <Italian>Volume di tutto ciò che ACRE2 riproduce: voce diretta, radio e suoni della radio come i clic. Viene applicato per ultimo, quindi non cambia l'equilibrio tra di essi. 1 è il valore normale.</Italian>
+            <Polish>Głośność wszystkiego, co odtwarza ACRE2: mowy bezpośredniej, radiostacji i ich dźwięków, np. kliknięć. Stosowana na końcu, więc nie zmienia proporcji między nimi. 1 to normalna głośność.</Polish>
+            <Portuguese>Volume de tudo o que o ACRE2 reproduz: voz direta, rádios e sons de rádio, como cliques. É aplicado por último, por isso não altera o equilíbrio entre eles. 1 é o valor normal.</Portuguese>
+            <Russian>Громкость всего, что воспроизводит ACRE2: прямой речи, раций и их звуков, например щелчков. Применяется в последнюю очередь, поэтому не меняет баланс между ними. 1 — обычная громкость.</Russian>
+            <German>Lautstärke von allem, was ACRE2 wiedergibt: direkte Sprache, Funkgeräte und Funkgeräusche wie Klicks. Wird zuletzt angewendet und ändert daher nicht das Verhältnis zwischen ihnen. 1 ist normal.</German>
+            <Korean>ACRE2에서 재생하는 모든 소리(직접 대화, 무전기, 클릭음 같은 무전기 효과음)의 음량입니다. 마지막에 적용되므로 소리 간의 균형은 바뀌지 않습니다. 1이 기본 음량입니다.</Korean>
+            <Japanese>ACRE2が再生するすべての音（直接会話、無線、クリック音などの無線効果音）の音量です。最後に適用されるため、それぞれの音量バランスは変わりません。1が標準です。</Japanese>
+            <Chinese>ACRE2播放的所有聲音的音量：直接對話、無線電，以及按鍵聲等無線電音效。此設定最後才套用，因此不會改變各聲音之間的平衡。1為正常音量。</Chinese>
+            <Chinesesimp>ACRE2播放的所有声音的音量：直接对话、无线电，以及按键声等无线电音效。此设置最后才应用，因此不会改变各声音之间的平衡。1为正常音量。</Chinesesimp>
+            <Turkish>ACRE2 tarafından çalınan her şeyin ses seviyesi: doğrudan konuşma, telsizler ve tık sesi gibi telsiz sesleri. En son uygulandığı için aralarındaki dengeyi değiştirmez. 1 normal seviyedir.</Turkish>
+        </Key>
         <Key ID="STR_ACRE_sys_core_postmixGlobalVolume_displayName">
             <English>Post-Mix Global Volume</English>
             <Czech>Hlasitost Post-Mixu</Czech>
@@ -469,6 +485,22 @@
             <Chinese>後期混音 全域音量</Chinese>
             <Chinesesimp>后期混音 全域音量</Chinesesimp>
             <Turkish>Mix Sonrası Global Ses</Turkish>
+        </Key>
+        <Key ID="STR_ACRE_sys_core_premixGlobalVolume_description">
+            <English>Volume of other players' voices, before radio effects are added. Radio sounds such as clicks aren't affected. High values can distort voices, over the radio first. 1 is normal.</English>
+            <Czech>Hlasitost hlasů ostatních hráčů před přidáním rádiových efektů. Zvuky rádia, jako je cvaknutí, neovlivňuje. Vysoké hodnoty mohou hlasy zkreslit, nejdříve v rádiu. 1 je normální hlasitost.</Czech>
+            <French>Volume de la voix des autres joueurs, avant l'ajout des effets radio. Les sons de radio comme les clics ne sont pas affectés. Des valeurs élevées peuvent déformer les voix, d'abord à la radio. 1 est la valeur normale.</French>
+            <Spanish>Volumen de las voces de los demás jugadores, antes de añadir los efectos de radio. No afecta a los sonidos de radio como los clics. Los valores altos pueden distorsionar las voces, primero por radio. 1 es el valor normal.</Spanish>
+            <Italian>Volume delle voci degli altri giocatori, prima dell'aggiunta degli effetti radio. I suoni della radio come i clic non sono influenzati. Valori alti possono distorcere le voci, prima di tutto via radio. 1 è il valore normale.</Italian>
+            <Polish>Głośność głosów innych graczy przed dodaniem efektów radiowych. Nie wpływa na dźwięki radiostacji, np. kliknięcia. Wysokie wartości mogą zniekształcać głosy, najpierw przez radio. 1 to normalna głośność.</Polish>
+            <Portuguese>Volume das vozes dos outros jogadores, antes de os efeitos de rádio serem adicionados. Não afeta sons de rádio, como cliques. Valores altos podem distorcer as vozes, primeiro no rádio. 1 é o valor normal.</Portuguese>
+            <Russian>Громкость голосов других игроков до наложения радиоэффектов. Не влияет на звуки раций, например щелчки. Высокие значения могут искажать голоса, в первую очередь по рации. 1 — обычная громкость.</Russian>
+            <German>Lautstärke der Stimmen anderer Spieler, bevor Funkeffekte hinzugefügt werden. Funkgeräusche wie Klicks sind nicht betroffen. Hohe Werte können Stimmen verzerren, zuerst über Funk. 1 ist normal.</German>
+            <Korean>무전 효과가 적용되기 전 다른 플레이어 목소리의 음량입니다. 클릭음 같은 무전기 효과음에는 영향을 주지 않습니다. 값이 높으면 목소리가 왜곡될 수 있으며, 무전에서 먼저 나타납니다. 1이 기본 음량입니다.</Korean>
+            <Japanese>無線効果が加わる前の、他のプレイヤーの声の音量です。クリック音などの無線効果音には影響しません。値を高くすると声が歪むことがあり、無線の声から先に歪みます。1が標準です。</Japanese>
+            <Chinese>其他玩家語音在加入無線電效果之前的音量。不影響按鍵聲等無線電音效。數值過高可能使語音失真，無線電語音會最先失真。1為正常音量。</Chinese>
+            <Chinesesimp>其他玩家语音在加入无线电效果之前的音量。不影响按键声等无线电音效。数值过高可能使语音失真，无线电语音会最先失真。1为正常音量。</Chinesesimp>
+            <Turkish>Telsiz efektleri eklenmeden önce diğer oyuncuların ses seviyesi. Tık sesi gibi telsiz sesleri etkilenmez. Yüksek değerler sesleri bozabilir, önce telsizde. 1 normal seviyedir.</Turkish>
         </Key>
         <Key ID="STR_ACRE_sys_core_premixGlobalVolume_displayName">
             <English>Pre-Mix Global Volume</English>

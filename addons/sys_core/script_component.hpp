@@ -24,6 +24,9 @@
 #define MAX_DIRECT_RANGE 300
 #define NEAR_RADIO_RANGE 150
 
+// Volume, signal quality, signal model, is loudspeaker, position (same as one radio in "updateSpeakingData")
+#define SILENT_RADIO_PARAMS [0, 1, 0, false, [0, 0, 0]]
+
 #define ZEUS_INTERFACE_DISPLAY 312
 
 #define ROPE_HELPER QGVAR(connectorHelper)

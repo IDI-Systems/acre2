@@ -15,11 +15,10 @@
  * Public: No
  */
 
-// Always reset, GUI could not be opened again if it was closed after leaving the vehicle
+// Always reset, otherwise the UI can not be opened again if it is closed outside of a vehicle
 GVAR(guiOpened) = false;
 GVAR(activeIntercom) = -1;
 
-// The case of a player exiting a vehicle with UI opened is handled in the vehicle CBA EH
 private _vehiclePlayer = vehicle acre_player;
 if (_vehiclePlayer isEqualTo acre_player) exitWith {false};
 

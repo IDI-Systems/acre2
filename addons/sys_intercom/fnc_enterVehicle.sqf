@@ -25,6 +25,13 @@ if (!isNull _vehicleInfantryPhone) then {
     [_vehicleInfantryPhone, _unit, 0, _infantryPhoneNetwork] call FUNC(updateInfantryPhoneStatus);
 };
 
+// Close UI that was left open from the previous vehicle, must be done before the old seat is saved
+if (GVAR(guiOpened)) then {
+    GVAR(guiOpened) = false;
+    GVAR(activeIntercom) = -1;
+    closeDialog 0;
+};
+
 if ((_unit == _vehicle) || {GVAR(intercomPFH) > -1}) then {
     [GVAR(intercomPFH)] call CBA_fnc_removePerFrameHandler;
     TRACE_1("del intercom PFH",GVAR(intercomPFH));
