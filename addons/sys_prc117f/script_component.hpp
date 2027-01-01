@@ -20,7 +20,7 @@
 #define CHANNEL_NAME_MAX_LENGTH 12
 #define CHANNEL_PADDING_STRING "            " // Should be same length as CHANNEL_NAME_MAX_LENGTH
 
-#define MAIN_DISPLAY (findDisplay 31337)
+#define MAIN_DISPLAY RADIO_DIALOG
 
 #include "\idi\acre\addons\sys_prc117f\menus\script_menus.hpp"
 

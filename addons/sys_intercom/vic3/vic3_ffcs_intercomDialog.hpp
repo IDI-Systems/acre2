@@ -13,7 +13,7 @@ class VIC3FFCS_IntercomDialog {
     idd = 31337;
     MovingEnable = 0;
     onUnload = QUOTE(_this call FUNC(closeGui));
-    onLoad = QUOTE(_this call FUNC(vic3ffcsRender));
+    onLoad = QUOTE(SET_INTERCOM_DIALOG; _this call FUNC(vic3ffcsRender));
     controlsBackground[] = {};
     objects[] = {};
 

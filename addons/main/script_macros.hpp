@@ -36,6 +36,12 @@
 #define GUI_INTERACT_EVENT EFUNC(sys_data,guiInteractEvent)
 #define GUI_DATA_EVENT EFUNC(sys_data,guiDataEvent)
 
+// Displays of the open radio and intercom dialogs, must be set in onLoad of the dialog
+#define RADIO_DIALOG (uiNamespace getVariable [QEGVAR(sys_radio,dialog), displayNull])
+#define SET_RADIO_DIALOG with uiNamespace do {EGVAR(sys_radio,dialog) = _this select 0}
+#define INTERCOM_DIALOG (uiNamespace getVariable [QEGVAR(sys_intercom,dialog), displayNull])
+#define SET_INTERCOM_DIALOG with uiNamespace do {EGVAR(sys_intercom,dialog) = _this select 0}
+
 
 #define ACRE_DATA_NETPRIORITY_NONE 0
 #define ACRE_DATA_NETPRIORITY_HIGH 1

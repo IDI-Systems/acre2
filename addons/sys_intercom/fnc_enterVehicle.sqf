@@ -29,7 +29,7 @@ if (!isNull _vehicleInfantryPhone) then {
 if (GVAR(guiOpened)) then {
     GVAR(guiOpened) = false;
     GVAR(activeIntercom) = -1;
-    closeDialog 0;
+    [INTERCOM_DIALOG] call EFUNC(sys_core,closeDialog);
 };
 
 if ((_unit == _vehicle) || {GVAR(intercomPFH) > -1}) then {
