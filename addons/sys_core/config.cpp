@@ -14,6 +14,7 @@ class CfgPatches {
 };
 #include "CfgEden.hpp"
 #include "CfgEventHandlers.hpp"
+#include "CfgExtensions.hpp"
 #include "CfgSounds.hpp"
 #include "CfgVehicles.hpp"
 
