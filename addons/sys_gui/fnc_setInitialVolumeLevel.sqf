@@ -19,4 +19,5 @@
 GVAR(volumeLevel) = [GVAR(initialVolumeLevel), GVAR(initialVolumeLevelLeader)] select (acre_player isEqualTo leader acre_player);
 TRACE_1("initial volume level",GVAR(volumeLevel));
 
-[GVAR(volumeLevel)] call FUNC(setVoiceCurveLevel);
+// Force sending, as the plugin keeps the level from the previous mission
+[GVAR(volumeLevel), true] call FUNC(setVoiceCurveLevel);
