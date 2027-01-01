@@ -31,6 +31,8 @@
  * Public: Yes
  */
 
+if (canSuspend) exitWith {[FUNC(addRelay), _this] call CBA_fnc_directCall};
+
 params [
     ["_object", objNull, [objNull]],
     ["_settings", [], [[], createHashMap]]

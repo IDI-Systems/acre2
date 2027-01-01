@@ -16,6 +16,8 @@
  * Public: Yes
  */
 
+if (canSuspend) exitWith {[FUNC(setRelayActive), _this] call CBA_fnc_directCall};
+
 params [
     ["_object", objNull, [objNull]],
     ["_active", true, [true]]

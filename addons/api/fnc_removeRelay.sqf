@@ -15,6 +15,8 @@
  * Public: Yes
  */
 
+if (canSuspend) exitWith {[FUNC(removeRelay), _this] call CBA_fnc_directCall};
+
 params [["_object", objNull, [objNull]]];
 
 [_object] call EFUNC(sys_relay,removeRelay)
