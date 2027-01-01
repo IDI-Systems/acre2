@@ -4,6 +4,45 @@ title: Radio Relays
 
 This page is about relays for mission makers and scripters. See the [user guide](/wiki/user/radio-relays) for how they work in game.
 
+## Relay Stations in 3DEN and Zeus
+
+Everything is under **ACRE2 > Radio Relays**, the modules under **ACRE**.
+
+| Object | What it is |
+| ------ | ---------- |
+| Utility Rack | Cabinet with 1 to 5 radios, always a relay |
+| Connector Box | Sockets for the antennas of a tower |
+| Radio Mast, Radio Tower, Communication Tower | Tower with its connector box, without a utility rack |
+| Module Relay Tower | Tower, connector box and utility rack, already connected |
+| Module Edit Relay Station (Zeus) | Placed on a utility rack or connector box, changes the settings below |
+
+### Utility Rack
+
+| Attribute | Meaning | Default |
+| --------- | ------- | ------- |
+| Preset | Preset of its radios: `default` to `default4`, or the name of a preset of the mission | `default` |
+| Radio 1 to 5 | Radio in each slot, or none | One AN/PRC-117F |
+| Channel of Radio 1 to 5 | Channel at the start: 1 to 100 for the AN/PRC-117F and AN/PRC-152, 1 to 32 for the AN/PRC-148. Frequency in MHz for the AN/PRC-77 and SEM 70 | 1 to 5 |
+| Connect To | Variable name of the connector box, tower or ground spike on its mast to connect to | Empty: the nearest one |
+
+- A radio without the chosen channel or frequency is switched off, and there is a warning in the RPT file.
+- A new preset is only used for radios created after the change.
+- The radios are set up by the first player who is ready. Until then a utility rack doesn't forward anything.
+
+At the start, a utility rack connects to the nearest free ground spike on its mast or connector box within 10 m. To choose another one within reach, give it a variable name and enter that under **Connect To**. The connectors are on the right side of the cabinet, seen from its door. Turn that side to the antenna, otherwise the cable goes through the cabinet.
+
+### Connector Box
+
+| Attribute | Meaning | Default |
+| --------- | ------- | ------- |
+| Sockets | 2 to 6 | Depends on the tower, 4 without one |
+| Antenna Height | In metres, 0 for the height of the tower | 0, which is 12 m without a tower |
+| Antenna of Socket 1 to 6 | Tower antenna, ground spike or ground spike on its mast | Tower antenna |
+
+A box that is placed alone belongs to the nearest tower within 30 m. If that tower is destroyed, its antennas are gone.
+
+The tower antenna has the gain data of the 1.23 m whip antenna for now.
+
 ## Relay Behaviour
 
 What relays forward is one CBA setting for all of them, **Relay Behaviour** (`acre_sys_relay_behaviour`). It can be changed during a mission.
@@ -29,6 +68,7 @@ What relays forward is one CBA setting for all of them, **Relay Behaviour** (`ac
 | ------- | ---- | ------- | ------- |
 | `active` | BOOL | `true` | On from the start. Ignored for an object that already is a relay |
 | `antenna` | STRING | `"ACRE_643CM_VHF_TNC"` | Class of the antenna, see [Class Names](/wiki/class-names) |
+| `antennaObject` | OBJECT | `objNull` | The height is above this object, if the antenna isn't on the relay itself |
 | `channels` | ARRAY | `[]` | Channels, see [below](#preset-and-channels) |
 | `height` | NUMBER | `6` | Height of the antenna above the position of the object in m |
 | `power` | NUMBER | `5000` | Transmit power in mW, for a relay without radios |
@@ -56,7 +96,7 @@ Calling the function again for a relay changes only the given settings.
 
 - A preset has to exist on the machine of every player before the radios are created.
 - There is no replacement for a preset or channel that doesn't exist: the radio is switched off, or the channel isn't forwarded, and there is a warning in the RPT file.
-- The AN/PRC-77 and the SEM 70 are tuned by hand and have no channels to choose here. Leave `channels` out for them.
+- The AN/PRC-77 and the SEM 70 are tuned by hand. Use the frequency in MHz instead of a channel for them, `45.05` for example. Steps are 0.05 MHz for the AN/PRC-77 and 0.025 MHz for the SEM 70.
 - The channels are set once. Players can change them at the radios, and calling the function again with the same channels doesn't reset them.
 
 ## Other Functions

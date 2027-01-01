@@ -11,6 +11,24 @@ Mission makers decide what is a relay. It can be any object, such as a vehicle o
 - A relay doesn't forward over a radio that is switched off.
 - A destroyed relay doesn't forward anything.
 
+## Utility Rack
+
+The utility rack is a cabinet with 1 to 5 radios that only relays. Nobody can talk over its radios, but they can be opened and set to another channel. Mission makers and Zeus find it under **ACRE2 > Radio Relays**.
+
+- **Mount Radio** puts one of your radios into a free slot. It fits the AN/PRC-117F, AN/PRC-152, AN/PRC-148, AN/PRC-77 and SEM 70. The cabinet grows with the number of slots in use.
+- Under **Racks**, a radio can be opened or taken out again.
+- **Connect Antenna** connects it to a ground spike on its mast or to a connector box within 10 m. All of its radios use this antenna. Without one, it uses its own short antenna, which doesn't reach as far.
+
+If the antenna is destroyed or taken away, the utility rack goes on with its own antenna. A destroyed utility rack relays nothing.
+
+## Towers and the Connector Box
+
+A connector box makes the antennas of a tower usable. It has 2 to 6 sockets. A utility rack takes one socket, however many radios are in it.
+
+Your own radio can use a socket too: **Connect Radio** at the box works like a [ground spike antenna](/wiki/user/ground-spike-antenna), with the same 10 m of cable. A connector box alone doesn't relay anything.
+
+{% include important.html content="Using the utility rack and the connector box requires ACE3 Interaction Menu! What was set up in the editor or by Zeus works without it." %}
+
 ## What a Relay Forwards
 
 The setting **Relay Behaviour** decides this for all relays:
