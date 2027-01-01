@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: OverlordZorn
- * Takes the unit of a leaving player out of all voice links. A link with fewer than two units left is removed. Server only.
+ * Takes the unit of a leaving player out of all voice links and loudspeakers. A link with fewer than two units left is removed. Server only.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -37,3 +37,8 @@ private _links = GVAR(links);
         };
     };
 } forEach keys _links;
+
+{
+    private _sources = GVAR(loudspeakers) get _x get "sources";
+    [_x, createHashMapFromArray [["sources", _sources - [_unit]]]] call FUNC(serverUpdateLoudspeaker);
+} forEach keys GVAR(loudspeakers);

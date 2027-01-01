@@ -1,9 +1,17 @@
+PREP(getLoudspeakerSources);
 PREP(getSources);
 PREP(handleDisconnect);
+PREP(handleLoudspeakerRemoved);
+PREP(handleLoudspeakerState);
 PREP(handleRemoved);
 PREP(handleState);
 PREP(isLinked);
 PREP(parseChanges);
+PREP(parseLoudspeakerOptions);
+PREP(parseSources);
 PREP(serverCreate);
+PREP(serverCreateLoudspeaker);
 PREP(serverRemove);
+PREP(serverRemoveLoudspeaker);
 PREP(serverUpdate);
+PREP(serverUpdateLoudspeaker);

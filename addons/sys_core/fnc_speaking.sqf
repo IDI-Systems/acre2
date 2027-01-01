@@ -230,7 +230,7 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
     #endif
 };
 
-// Units that are heard through a voice link, but not on a radio
+// Units that are heard through a voice link or loudspeaker, but not on a radio
 {
     if !(_x in _sentMicRadios) then {
         private _params = [_x] call EFUNC(sys_link,getSources);

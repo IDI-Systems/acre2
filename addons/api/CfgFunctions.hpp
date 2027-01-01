@@ -144,10 +144,15 @@ class CfgFunctions {
         };
 
         class VoiceLinks {
+            PATHTO_FNC(createLoudspeaker);
             PATHTO_FNC(createVoiceLink);
+            PATHTO_FNC(getLoudspeaker);
             PATHTO_FNC(getVoiceLink);
             PATHTO_FNC(getVoiceLinks);
+            PATHTO_FNC(removeLoudspeaker);
             PATHTO_FNC(removeVoiceLink);
+            PATHTO_FNC(setLoudspeakerSource);
+            PATHTO_FNC(updateLoudspeaker);
             PATHTO_FNC(updateVoiceLink);
         };
     };
