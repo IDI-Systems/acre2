@@ -15,7 +15,8 @@ class CfgPatches {
             "acre_sys_prc343",
             "acre_sys_core",
             "acre_sys_godmode",
-            "acre_sys_radio"
+            "acre_sys_radio",
+            "acre_sys_relay"
         };
         author = ECSTRING(main,Author);
         authors[] = {"Jaynus", "Nou"};

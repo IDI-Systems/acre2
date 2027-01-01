@@ -32,6 +32,7 @@ if (_unit canAdd _mountedRadio) then {
 
     //Trigger event
     [_rackId, "unmountRadio", _mountedRadio] call EFUNC(sys_data,dataEvent);
+    [QGVAR(radioMounted), [_rackId, ""]] call CBA_fnc_serverEvent;
 } else {
     [[ICON_RADIO_CALL], [localize LSTRING(unableUnmount)]] call CBA_fnc_notify;
 };

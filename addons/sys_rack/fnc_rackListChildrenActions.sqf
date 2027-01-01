@@ -46,6 +46,8 @@ TRACE_7("rack actions",_accessibleRacks,_hearableRacks,_racks,_radios,_usableRad
     _actions pushBack [_action, [], _target];
 } forEach _accessibleRacks;
 
+if (getNumber (configOf _target >> QGVAR(relayOnly)) == 1) exitWith {_actions};
+
 if (_usableInaccessibleRadios isNotEqualTo []) then {
     private _action = [
         QGVAR(useAllRacks),

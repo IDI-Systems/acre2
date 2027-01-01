@@ -19,7 +19,10 @@
 params ["_gsa", "_radioId"];
 
 private _baseClass = toLower BASE_CLASS_CONFIG(_radioID);
-private _componentName = toLower (getText (configOf _gsa >> "AcreComponents" >> "componentName"));
-private _compatibleRadios = (getArray (configFile >> "CfgAcreComponents" >> _componentName >> "compatibleRadios")) apply {toLower _x};
+private _config = configOf _gsa >> "AcreComponents"; // The socket of a connector box has its own list
+if (!isArray (_config >> "compatibleRadios")) then {
+    _config = configFile >> "CfgAcreComponents" >> ([_gsa] call FUNC(getAntennaComponent));
+};
+private _compatibleRadios = (getArray (_config >> "compatibleRadios")) apply {toLower _x};
 
 _baseClass in _compatibleRadios

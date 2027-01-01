@@ -74,4 +74,9 @@ if (ACRE_SIGNAL_DEBUGGING > 0) then {
     missionNamespace setVariable [_transmitterClass + "_signal_trace", _signalTrace];
 };
 
+// Set by sys_relay on clients: returns the better one of the direct signal and the way over relays
+if (!isNil QGVAR(relayFunc)) exitWith {
+    [_this, [_Px, _maxSignal]] call GVAR(relayFunc)
+};
+
 [_Px, _maxSignal]

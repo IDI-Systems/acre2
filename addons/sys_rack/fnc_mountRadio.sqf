@@ -28,3 +28,6 @@ SET_STATE_RACK(_rackId,"mountedRadio",_radioId);
 
 //Send event to do rack specific actions.
 [_rackId, "mountRadio", _radioId] call EFUNC(sys_data,dataEvent);
+
+// The server doesn't know the data of a rack
+[QGVAR(radioMounted), [_rackId, _radioId]] call CBA_fnc_serverEvent;
