@@ -30,6 +30,6 @@ if (ACRE_ACTIVE_RADIO isEqualTo _radioId) then {
 
         // Switch active radio, but first reset it
         ACRE_ACTIVE_RADIO = "";
-        ACRE_ACTIVE_RADIO = ([] call EFUNC(sys_data,getPlayerRadioList)) select 0;
+        ACRE_ACTIVE_RADIO = ([] call EFUNC(sys_data,getPlayerRadioList)) param [0, ""];
     };
 };
