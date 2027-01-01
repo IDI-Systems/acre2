@@ -46,6 +46,7 @@ PREP(remoteStartSpeaking);
 PREP(remoteStopSpeaking);
 PREP(removeGear);
 PREP(replaceGear);
+PREP(sendRadioSpeaker);
 PREP(setPluginSetting);
 PREP(setSpeakingLanguage);
 PREP(setSpokenLanguages);

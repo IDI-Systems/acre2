@@ -218,19 +218,8 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
         if (!isNull _unit) then {
             _sentMicRadios pushBack _unit;
             private _params = HASH_GET(_compiledParams,_x);
-            private _canUnderstand = [_unit] call FUNC(canUnderstand);
-            private _speakingId = GET_TS3ID(_unit);
-            private _radioCount = count _params;
-            _sentRadioCounts set [_speakingId, _radioCount];
-
-            // The plugin keeps playing radios it gets no more data for, silence those that are no longer heard
-            for "_i" from (_radioCount + 1) to (GVAR(sentRadioCounts) getOrDefault [_speakingId, 0]) do {
-                _params pushBack SILENT_RADIO_PARAMS;
-            };
-
-            private _paramArray = ["r", _speakingId, !_canUnderstand, count _params];
-            _paramArray append (flatten _params);
-            ["updateSpeakingData", _paramArray] call EFUNC(sys_rpc,callRemoteProcedure);
+            _params append ([_unit] call EFUNC(sys_link,getSources));
+            [_unit, _params, _sentRadioCounts] call FUNC(sendRadioSpeaker);
         };
     } forEach HASH_KEYS(_compiledParams);
 
@@ -240,6 +229,17 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
         END_COUNTER(speaking_loop_with_transmissions);
     #endif
 };
+
+// Units that are heard through a voice link, but not on a radio
+{
+    if !(_x in _sentMicRadios) then {
+        private _params = [_x] call EFUNC(sys_link,getSources);
+        if (_params isNotEqualTo []) then {
+            _sentMicRadios pushBack _x;
+            [_x, _params, _sentRadioCounts] call FUNC(sendRadioSpeaker);
+        };
+    };
+} forEach EGVAR(sys_link,speakers);
 
 // Silence speakers that are no longer heard on any radio (e.g. channel changed), direct speech does not stop their radios in the plugin
 // Has to be before direct speech is sent, as this sets the speaking type to radio
