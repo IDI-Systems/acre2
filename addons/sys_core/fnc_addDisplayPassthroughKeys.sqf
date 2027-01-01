@@ -22,10 +22,11 @@ params ["_display", ["_addGodMode", true]];
 if (isNull _display) exitWith {false};
 
 // Toggle Headset on release like the CBA keybind, KeyDown repeats while the key is held
+// Repeated KeyDown can still report a modifier that was already released, ignore the key until it is released as well
 _display displayAddEventHandler ["KeyDown", {
-    params ["", "_key", "_shift", "_ctrl", "_alt"];
+    params ["_display", "_key", "_shift", "_ctrl", "_alt"];
 
-    if ([_key, [_shift, _ctrl, _alt]] in ((["ACRE2", "HeadSet"] call CBA_fnc_getKeybind) select 8)) then {
+    if (_key != (_display getVariable [QGVAR(headsetIgnoredKey), -1]) && {[_key, [_shift, _ctrl, _alt]] in ((["ACRE2", "HeadSet"] call CBA_fnc_getKeybind) select 8)}) then {
         GVAR(headsetKeyDown) = true;
     };
 
@@ -34,10 +35,15 @@ _display displayAddEventHandler ["KeyDown", {
 
 // Releasing either the key or one of its modifiers counts, same as in CBA
 _display displayAddEventHandler ["KeyUp", {
-    params ["", "_key"];
+    params ["_display", "_key"];
 
-    if (GVAR(headsetKeyDown) && {
-        (((["ACRE2", "HeadSet"] call CBA_fnc_getKeybind) select 8) findIf {
+    if (_key == (_display getVariable [QGVAR(headsetIgnoredKey), -1])) then {
+        _display setVariable [QGVAR(headsetIgnoredKey), -1];
+    };
+
+    if (GVAR(headsetKeyDown)) then {
+        private _keybinds = (["ACRE2", "HeadSet"] call CBA_fnc_getKeybind) select 8;
+        private _index = _keybinds findIf {
             _x params ["_bindKey", "_bindModifiers"];
             _bindModifiers params ["_bindShift", "_bindCtrl", "_bindAlt"];
 
@@ -45,10 +51,17 @@ _display displayAddEventHandler ["KeyUp", {
             || {_bindShift && {_key in [DIK_LSHIFT, DIK_RSHIFT]}}
             || {_bindCtrl && {_key in [DIK_LCONTROL, DIK_RCONTROL]}}
             || {_bindAlt && {_key in [DIK_LMENU, DIK_RMENU]}}
-        }) != -1
-    }) then {
-        GVAR(headsetKeyDown) = false;
-        [] call FUNC(toggleHeadset);
+        };
+
+        if (_index != -1) then {
+            private _bindKey = (_keybinds select _index) select 0;
+            if (_key != _bindKey) then {
+                _display setVariable [QGVAR(headsetIgnoredKey), _bindKey];
+            };
+
+            GVAR(headsetKeyDown) = false;
+            [] call FUNC(toggleHeadset);
+        };
     };
 
     false
