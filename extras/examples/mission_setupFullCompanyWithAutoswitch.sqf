@@ -29,85 +29,85 @@ if (!hasInterface || {_unit != player}) exitWith {false};
 
     switch (_localUnitType) do {
         case "ftl_leader_1": {
-            [["ACRE_PRC343"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "ftl_leader_2": {
-            [["ACRE_PRC343"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
         };
         case "ftl_leader_3": {
-            [["ACRE_PRC343"] call getRadioByType, 3] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 3] call acre_api_fnc_setRadioChannel;
         };
         case "ftl_leader_4": {
-            [["ACRE_PRC343"] call getRadioByType, 4] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 4] call acre_api_fnc_setRadioChannel;
         };
         case "ftl_leader_5": {
-            [["ACRE_PRC343"] call getRadioByType, 5] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 5] call acre_api_fnc_setRadioChannel;
         };
         case "ftl_leader_6": {
-            [["ACRE_PRC343"] call getRadioByType, 6] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 6] call acre_api_fnc_setRadioChannel;
         };
 
         case "squad_leader_1": {
-            [["ACRE_PRC343"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "squad_leader_2": {
-            [["ACRE_PRC343"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "squad_leader_3": {
-            [["ACRE_PRC343"] call getRadioByType, 3] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 3] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "squad_leader_4": {
-            [["ACRE_PRC343"] call getRadioByType, 4] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 4] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
         };
         case "squad_leader_5": {
-            [["ACRE_PRC343"] call getRadioByType, 5] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 5] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
         };
         case "squad_leader_6": {
-            [["ACRE_PRC343"] call getRadioByType, 6] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 6] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
         };
 
         case "platoon_hq_1": {
-            [["ACRE_PRC343"] call getRadioByType, 7] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 7] call acre_api_fnc_setRadioChannel;
         };
         case "platoon_hq_2": {
-            [["ACRE_PRC343"] call getRadioByType, 8] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 8] call acre_api_fnc_setRadioChannel;
          };
         case "company_hq": {
-            [["ACRE_PRC343"] call getRadioByType, 9] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 9] call acre_api_fnc_setRadioChannel;
          };
 
         case "company_rto": {
-            [["ACRE_PRC343"] call getRadioByType, 9] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC117F"] call getRadioByType, 4] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 9] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC117F"] call acre_api_fnc_getRadioByType, 4] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "company_commander": {
-            [["ACRE_PRC343"] call getRadioByType, 9] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 4] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 9] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 4] call acre_api_fnc_setRadioChannel;
         };
         case "platoon_leader_1": {
-            [["ACRE_PRC343"] call getRadioByType, 7] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 7] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "platoon_leader_2": {
-            [["ACRE_PRC343"] call getRadioByType, 8] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 8] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
         };
         case "platoon_rto_1": {
-            [["ACRE_PRC343"] call getRadioByType, 7] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC117F"] call getRadioByType, 4] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 1] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 7] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC117F"] call acre_api_fnc_getRadioByType, 4] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 1] call acre_api_fnc_setRadioChannel;
         };
         case "platoon_rto_2": {
-            [["ACRE_PRC343"] call getRadioByType, 8] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC117F"] call getRadioByType, 4] call acre_api_fnc_setRadioChannel;
-            [["ACRE_PRC152"] call getRadioByType, 2] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC343"] call acre_api_fnc_getRadioByType, 8] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC117F"] call acre_api_fnc_getRadioByType, 4] call acre_api_fnc_setRadioChannel;
+            [["ACRE_PRC152"] call acre_api_fnc_getRadioByType, 2] call acre_api_fnc_setRadioChannel;
         };
     };
 }, _this] call CBA_fnc_waitUntilAndExecute;
