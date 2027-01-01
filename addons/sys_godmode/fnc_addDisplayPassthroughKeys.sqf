@@ -85,6 +85,8 @@ _display displayAddEventHandler ["Unload", {
     if (_display getVariable [QGVAR(pressed), false] && {GVAR(pressedGroup) != -1}) then {
         [GVAR(pressedGroup)] call FUNC(handlePttKeyPressUp);
     };
+
+    false // Returning true can keep other handlers of the display from running
 }];
 
 true
