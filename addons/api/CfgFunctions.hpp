@@ -142,6 +142,14 @@ class CfgFunctions {
             PATHTO_FNC(getVOIPServerUID);
             PATHTO_FNC(isVOIPConnected);
         };
+
+        class VoiceLinks {
+            PATHTO_FNC(createVoiceLink);
+            PATHTO_FNC(getVoiceLink);
+            PATHTO_FNC(getVoiceLinks);
+            PATHTO_FNC(removeVoiceLink);
+            PATHTO_FNC(updateVoiceLink);
+        };
     };
 
 

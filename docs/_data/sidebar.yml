@@ -209,6 +209,10 @@ entries:
       url: /wiki/frameworks/god-mode
       output: web, pdf
 
+    - title: Voice Links
+      url: /wiki/frameworks/voice-links
+      output: web, pdf
+
   - title: Development
     output: web, pdf
     folderitems:
