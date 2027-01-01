@@ -142,4 +142,22 @@ class CfgAcreComponents {
         binaryGainFile = QPATHTOF(binary\na-701_gain.aba);
         compatibleRadios[] = {"ACRE_BF888S"};
     };
+
+    class ACRE_AN_130_A_VH : ACRE_BaseAntenna {
+        name = "AN-130-A Whip Antenna";
+        shortName = "AN-130-A";
+        connector = ACRE_CONNECTOR_SMA;
+        height = 0.84;
+        binaryGainFile = QPATHTOF(binary\AN130A_gain.aba);
+        compatibleRadios[] = {"ACRE_SCR300"};
+    };
+
+    class ACRE_AN_131_A_VH : ACRE_BaseAntenna {
+        name = "AN-131-A Whip Antenna";
+        shortName = "AN-131-A";
+        connector = ACRE_CONNECTOR_SMA;
+        height = 3.25;
+        binaryGainFile = QPATHTOF(binary\AN131A_gain.aba);
+        compatibleRadios[] = {"ACRE_SCR300"};
+    };
 };

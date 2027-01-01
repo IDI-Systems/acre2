@@ -290,5 +290,15 @@
             <Japanese>ハンドルを外す</Japanese>
             <Chinesesimp>取下手柄</Chinesesimp>
         </Key>
+        <Key ID="STR_ACRE_sys_radio_ui_ChangeSquelch">
+            <English>Change squelch</English>
+            <Czech>Změnit squelch</Czech>
+            <French>Modifier le squelch</French>
+            <Spanish>Cambiar silenciador</Spanish>
+            <Italian>Cambia squelch</Italian>
+            <German>Rauschsperre einstellen</German>
+            <Japanese>スケルチ変更</Japanese>
+            <Chinesesimp>调整静噪</Chinesesimp>
+        </Key>
     </Package>
 </Project>
