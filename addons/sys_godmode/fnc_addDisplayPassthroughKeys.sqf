@@ -25,7 +25,8 @@ _display displayAddEventHandler ["KeyDown", {
     params ["_display", "_key", "_shift", "_ctrl", "_alt"];
 
     // KeyDown repeats while the key is held
-    if (GVAR(pressedGroup) == -1) then {
+    // It can still report a modifier that was already released, ignore the key until it is released as well
+    if (GVAR(pressedGroup) == -1 && {_key != (_display getVariable [QGVAR(ignoredKey), -1])}) then {
         private _category = format ["ACRE2 %1", localize LSTRING(godMode)];
         private _group = KEYBIND_ACTIONS findIf {
             [_key, [_shift, _ctrl, _alt]] in (([_category, _x] call CBA_fnc_getKeybind) select 8)
@@ -45,11 +46,15 @@ _display displayAddEventHandler ["KeyDown", {
 _display displayAddEventHandler ["KeyUp", {
     params ["_display", "_key"];
 
+    if (_key == (_display getVariable [QGVAR(ignoredKey), -1])) then {
+        _display setVariable [QGVAR(ignoredKey), -1];
+    };
+
     if (GVAR(pressedGroup) != -1) then {
         private _category = format ["ACRE2 %1", localize LSTRING(godMode)];
         private _keybinds = ([_category, KEYBIND_ACTIONS select GVAR(pressedGroup)] call CBA_fnc_getKeybind) select 8;
 
-        if ((_keybinds findIf {
+        private _index = _keybinds findIf {
             _x params ["_bindKey", "_bindModifiers"];
             _bindModifiers params ["_bindShift", "_bindCtrl", "_bindAlt"];
 
@@ -57,7 +62,14 @@ _display displayAddEventHandler ["KeyUp", {
             || {_bindShift && {_key in [DIK_LSHIFT, DIK_RSHIFT]}}
             || {_bindCtrl && {_key in [DIK_LCONTROL, DIK_RCONTROL]}}
             || {_bindAlt && {_key in [DIK_LMENU, DIK_RMENU]}}
-        }) != -1) then {
+        };
+
+        if (_index != -1) then {
+            private _bindKey = (_keybinds select _index) select 0;
+            if (_key != _bindKey) then {
+                _display setVariable [QGVAR(ignoredKey), _bindKey];
+            };
+
             _display setVariable [QGVAR(pressed), false];
             [GVAR(pressedGroup)] call FUNC(handlePttKeyPressUp);
         };
