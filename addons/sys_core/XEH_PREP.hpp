@@ -4,6 +4,7 @@ PREP(addLanguageType);
 PREP(aliveMonitor);
 PREP(callExt);
 PREP(canUnderstand);
+PREP(checkPlayerRadios);
 PREP(cycleLanguage);
 PREP(findOcclusion);
 PREP(getAlive);

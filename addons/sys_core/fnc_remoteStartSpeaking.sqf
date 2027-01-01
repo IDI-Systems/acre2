@@ -122,14 +122,16 @@ private _result = false;
                     ACRE_BROADCASTING_RADIOID = _radioId;
                     // diag_log text format["ASSIGNED ACRE_BROADCASTING_RADIOID REMOTE START: %1", ACRE_BROADCASTING_RADIOID];
                 };
-                private _okRadios = [[_radioId], _personalRadioList + GVAR(nearRadios), false] call EFUNC(sys_modes,checkAvailability);
+                private _okRadios = [[_radioId], [_personalRadioList] call FUNC(checkPlayerRadios), false] call EFUNC(sys_modes,checkAvailability);
                 _okRadios = (_okRadios select 0) select 1;
 
                 //_okRadios = _okRadios - [ACRE_BROADCASTING_RADIOID];
                 if (_okRadios isNotEqualTo []) then {
                     missionNamespace setVariable [_radioId + "_signal_startTime", diag_tickTime];
                     _result = true;
-                    GVAR(speaking_cache_valid) = false;
+                    // Only this speaker has to be recalculated
+                    HASH_SET(GVAR(coreCache),"okRadios"+_radioId,_okRadios);
+                    HASH_REM(GVAR(coreCache),"modefunction"+_radioId);
                     GVAR(keyedMicRadios) pushBack _unit;
                     {
                         [_x, "handleBeginTransmission", [_radioId]] call EFUNC(sys_data,transEvent);

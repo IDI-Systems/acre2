@@ -40,18 +40,25 @@ private _params = [];
     BEGIN_COUNTER(okradio_check);
 #endif
 private _returns = [];
-if (!GVAR(speaking_cache_valid)) then {
-    _okRadios = [[_radioId], _playerRadios, false] call EFUNC(sys_modes,checkAvailability);
+// Entries are missing for a new speaker and after the whole cache was dropped (see acre_sys_core_fnc_speaking)
+private _recalculate = !HASH_HASKEY(GVAR(coreCache),"modefunction"+_radioId);
+if (_recalculate) then {
+    // Already known when the transmission has just started (see acre_sys_core_fnc_remoteStartSpeaking)
+    if (HASH_HASKEY(GVAR(coreCache),"okRadios"+_radioId)) then {
+        _okRadios = HASH_GET(GVAR(coreCache),"okRadios"+_radioId);
+    } else {
+        _okRadios = [[_radioId], _playerRadios, false] call EFUNC(sys_modes,checkAvailability);
+        _okRadios = (_okRadios select 0) select 1;
+        HASH_SET(GVAR(coreCache),"okRadios"+_radioId,_okRadios);
+    };
 
     #ifdef ENABLE_PERFORMANCE_COUNTERS
         END_COUNTER(okradio_check);
     #endif
-    _okRadios = (_okRadios select 0) select 1;
 
     private _transmittingRadioData = [_radioId, "getCurrentChannelData"] call EFUNC(sys_data,dataEvent);
     private _mode = HASH_GET(_transmittingRadioData,"mode");
     _functionName = getText(configFile >> "CfgAcreRadioModes" >> _mode >> "speaking");
-    HASH_SET(GVAR(coreCache),"okRadios"+_radioId,_okRadios);
     HASH_SET(GVAR(coreCache),"modefunction"+_radioId,_functionName);
 
 } else {
@@ -67,7 +74,7 @@ if (_okRadios isNotEqualTo []) then {
     {
         private _cachedSampleTime = _unit getVariable [format["ACRE_%1CachedSampleTime", _x], -1];
 
-        if (time > _cachedSampleTime || {!GVAR(speaking_cache_valid)}) then {
+        if (_recalculate || {time > _cachedSampleTime}) then {
             #ifdef ENABLE_PERFORMANCE_COUNTERS
                 BEGIN_COUNTER(signal_mode_function);
             #endif
@@ -83,7 +90,8 @@ if (_okRadios isNotEqualTo []) then {
             _unit setVariable [format["ACRE_%1CachedSampleData", _x], _returnData];
             _returnData params ["_transmittingRadioId","_receivingRadioid","_signalQuality","_signalDb","_signalModel"];
 
-            private _nextTime = time + 0.2;
+            // After a recalculation of all speakers they would otherwise all expire in the same loop, again and again
+            private _nextTime = time + ([0.2, random 0.2] select _recalculate);
             if (_signalDb isEqualTo -992) then { _nextTime = 0; }; // force recheck next time as data hasn't returned yet.
             _unit setVariable [format["ACRE_%1CachedSampleTime", _x], _nextTime];
 

@@ -46,7 +46,8 @@ _speakingId = parseNumber _speakingId;
                 };
 
                 if (_unit in GVAR(keyedMicRadios)) then {
-                    GVAR(speaking_cache_valid) = false;
+                    HASH_REM(GVAR(coreCache),"okRadios"+_radioId);
+                    HASH_REM(GVAR(coreCache),"modefunction"+_radioId);
                     // clear out their signal caches from sys_signal call backs.
                     missionNamespace setVariable [_radioId + "_best_signal", -992];
                     missionNamespace setVariable [_radioId + "_best_px", 0];
@@ -58,7 +59,7 @@ _speakingId = parseNumber _speakingId;
                         INFO_5("ACRE TX from %1 (on radio: %2 distance at end: %3 m) duration %4s: %5",name _unit,_radioId,_unit distance acre_player,diag_tickTime-_signalStartTime,_signalTrace);
                     };
                     missionNamespace setVariable [_radioId + "_signal_trace", []];
-                    private _okRadios = [[_radioId], ([] call EFUNC(sys_data,getPlayerRadioList)) + GVAR(nearRadios), false] call EFUNC(sys_modes,checkAvailability);
+                    private _okRadios = [[_radioId], [[] call EFUNC(sys_data,getPlayerRadioList)] call FUNC(checkPlayerRadios), false] call EFUNC(sys_modes,checkAvailability);
                     _okRadios = (_okRadios select 0) select 1;
                     //_okRadios = _okRadios - [ACRE_BROADCASTING_RADIOID];
                     if (_okRadios isNotEqualTo []) then {
