@@ -1,4 +1,5 @@
 #include "script_component.hpp"
+#include "\a3\ui_f\hpp\defineDIKCodes.inc"
 /*
  * Author: ACRE2Team
  * Adds key handling compatibility to a custom display, which otherwise does not pass through CBA keybinds.
@@ -20,11 +21,33 @@ params ["_display", ["_addGodMode", true]];
 
 if (isNull _display) exitWith {false};
 
-// Toggle Headset
+// Toggle Headset on release like the CBA keybind, KeyDown repeats while the key is held
 _display displayAddEventHandler ["KeyDown", {
     params ["", "_key", "_shift", "_ctrl", "_alt"];
 
     if ([_key, [_shift, _ctrl, _alt]] in ((["ACRE2", "HeadSet"] call CBA_fnc_getKeybind) select 8)) then {
+        GVAR(headsetKeyDown) = true;
+    };
+
+    false
+}];
+
+// Releasing either the key or one of its modifiers counts, same as in CBA
+_display displayAddEventHandler ["KeyUp", {
+    params ["", "_key"];
+
+    if (GVAR(headsetKeyDown) && {
+        (((["ACRE2", "HeadSet"] call CBA_fnc_getKeybind) select 8) findIf {
+            _x params ["_bindKey", "_bindModifiers"];
+            _bindModifiers params ["_bindShift", "_bindCtrl", "_bindAlt"];
+
+            _key == _bindKey
+            || {_bindShift && {_key in [DIK_LSHIFT, DIK_RSHIFT]}}
+            || {_bindCtrl && {_key in [DIK_LCONTROL, DIK_RCONTROL]}}
+            || {_bindAlt && {_key in [DIK_LMENU, DIK_RMENU]}}
+        }) != -1
+    }) then {
+        GVAR(headsetKeyDown) = false;
         [] call FUNC(toggleHeadset);
     };
 
