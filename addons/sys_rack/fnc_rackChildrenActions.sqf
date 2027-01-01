@@ -83,6 +83,9 @@ if (_mountedRadio == "") then { // Empty
     ] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], _target];
 
+    // The radios of a relay station can be set, but nobody talks over them
+    if (getNumber (configOf _target >> QGVAR(relayOnly)) == 1) exitWith {};
+
     if (_mountedRadio in ACRE_ACCESSIBLE_RACK_RADIOS) then {
         // User radio configuration (only if currently accessible)
         private _pttAssign = [] call EFUNC(api,getMultiPushToTalkAssignment);

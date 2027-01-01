@@ -22,5 +22,7 @@ if (isNull _unit || {isNull _gsa}) exitWith {
     false
 };
 
+if (alive (_gsa getVariable [QEGVAR(sys_station,station), objNull])) exitWith {false}; // Used by a relay station
+
 private _radioList = [] call EFUNC(sys_data,getPlayerRadioList);
 _radioList findIf {[_gsa, _x] call FUNC(isRadioCompatible)} != -1

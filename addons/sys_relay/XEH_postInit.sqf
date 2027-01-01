@@ -9,6 +9,7 @@ if (!hasInterface) exitWith {};
 EGVAR(sys_signal,relayFunc) = LINKFUNC(getSignal);
 
 [QGVAR(setStartChannels), LINKFUNC(setStartChannels)] call CBA_fnc_addEventHandler;
+[QGVAR(setRadioChannel), LINKFUNC(setRadioChannel)] call CBA_fnc_addEventHandler;
 
 // Tells the server that this machine can set up racks
 [{ACRE_DATA_SYNCED}, {

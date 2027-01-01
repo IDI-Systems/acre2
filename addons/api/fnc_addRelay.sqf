@@ -9,7 +9,8 @@
  * Settings:
  * "active": On from the start, ignored for an object that already is a relay <BOOL> (default: true)
  * "antenna": Class of the antenna in CfgAcreComponents <STRING> (default: "ACRE_643CM_VHF_TNC")
- * "channels": Channel of each radio in the racks. Without radios, the preset channels it forwards <ARRAY> (default: [])
+ * "antennaObject": Object the height is measured from, if the antenna isn't on the relay itself <OBJECT> (default: objNull)
+ * "channels": Channel of each radio in the racks, the frequency in MHz for an AN/PRC-77 or SEM 70. Without radios, the preset channels it forwards <ARRAY> (default: [])
  * "height": Height of the antenna above the object's position in m <NUMBER> (default: 6)
  * "power": Transmit power in mW, only without radios <NUMBER> (default: 5000)
  * "powerFactor": Factor for the transmit power of its radios <NUMBER> (default: 1)

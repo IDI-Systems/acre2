@@ -29,6 +29,10 @@ _nodes = [];
 
     _forward params ["_radio", "_power", "_frequencyTX"];
     private _object = _x get "object";
+    private _antennaObject = _x get "antennaObject";
+    if (!isNull _antennaObject) then {
+        _object = _antennaObject;
+    };
     private _antenna = [(getPosASL _object) vectorAdd [0, 0, _x get "height"], vectorDir _object, _x get "antenna"];
 
     _nodes pushBack [_x get "id", _radio, _power, _antenna, _radios, _frequencyTX];

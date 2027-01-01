@@ -51,6 +51,7 @@ _relay = createHashMapFromArray [
     ["object", _object],
     ["active", true],
     ["antenna", DEFAULT_ANTENNA],
+    ["antennaObject", objNull], // The height is above this object, if it isn't the relay itself
     ["channels", []],
     ["channelsPending", true], // Not yet set on the radios in its racks, see fnc_checkRelays
     ["height", DEFAULT_HEIGHT],

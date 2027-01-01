@@ -40,31 +40,11 @@ private _fnc_getMounted = {
 
     if (isNull _rackObject) exitWith {};
 
-    private _switchedOff = +(_rackObject getVariable [QGVAR(switchedOff), []]);
     {
         if (_forEachIndex >= count _channels) exitWith {};
 
-        private _channel = _channels select _forEachIndex;
-        private _count = 0;
-        if !(BASECLASS(_x) in HAND_TUNED_RADIOS) then {
-            _count = count ([_x, "getState", "channels"] call EFUNC(sys_data,dataEvent));
-        };
-
-        if (_channel < 1 || {_channel > _count}) then {
-            WARNING_2("Relay radio %1 has no channel %2 and is switched off",_x,_channel);
-            if (([_x, "getOnOffState"] call EFUNC(sys_data,dataEvent)) isEqualTo 1) then {
-                [_x, "setOnOffState", 0] call EFUNC(sys_data,dataEvent);
-                _switchedOff pushBackUnique _x;
-            };
-        } else {
-            [_x, _channel] call EFUNC(api,setRadioChannel);
-            if (_x in _switchedOff) then {
-                [_x, "setOnOffState", 1] call EFUNC(sys_data,dataEvent);
-                _switchedOff = _switchedOff - [_x];
-            };
-        };
+        [_rackObject, _x, _channels select _forEachIndex] call FUNC(setRadioChannel);
     } forEach (([_rackObject] call _fnc_getMounted) select {_x != ""});
-    _rackObject setVariable [QGVAR(switchedOff), _switchedOff, true];
 }, [_rackObject, _channels, _fnc_getMounted], START_CHANNELS_TIMEOUT, {
     WARNING_1("The radios of the relay racks on %1 were not ready in time, they keep their channels",_this select 0);
 }] call CBA_fnc_waitUntilAndExecute;

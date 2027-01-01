@@ -30,5 +30,7 @@ PREP(requestSignal);
 PREP(searchWay);
 PREP(sendLinks);
 PREP(setRackPreset);
+PREP(setRadioChannel);
 PREP(setRelayActive);
 PREP(setStartChannels);
+PREP(tuneRadio);

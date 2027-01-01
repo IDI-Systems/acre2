@@ -45,6 +45,6 @@ private _frequencies = [];
     private _channel = _presetChannels select (_x - 1);
     private _frequencyTX = _channel getVariable ["frequencyTX", -1];
     _frequencies pushBack [_channel getVariable ["frequencyRX", _frequencyTX], _frequencyTX];
-} forEach _channels;
+} forEach (_channels apply {round _x});
 
 _frequencies

@@ -24,6 +24,7 @@ if (_settings isEqualType []) then {
 private _defaults = createHashMapFromArray [
     ["active", true],
     ["antenna", ""],
+    ["antennaObject", objNull],
     ["channels", []],
     ["height", 0],
     ["power", 0],
@@ -46,7 +47,7 @@ private _valid = createHashMap;
     };
 
     if (_isValid) then {
-        _valid set [_x, if (_x == "channels") then {_y apply {round _x}} else {_y}];
+        _valid set [_x, _y];
     } else {
         WARNING_1("Unknown relay setting or invalid value: %1",_x);
     };
