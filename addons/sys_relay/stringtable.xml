@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACRE">
+    <Package name="sys_relay">
+        <Key ID="STR_ACRE_sys_relay_behaviour_all">
+            <English>Simple - All Channels</English>
+            <German>Einfach - Alle Kanäle</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_description">
+            <English>What all relays forward.\nAll Channels: everything the radios of a relay can receive.\nSelected Channels: only the channels its radios are set to. A relay without a radio forwards the channels the mission has set for it.</English>
+            <German>Was alle Relais weiterleiten.\nAlle Kanäle: alles, was die Funkgeräte eines Relais empfangen können.\nAusgewählte Kanäle: nur die Kanäle, auf die seine Funkgeräte eingestellt sind. Ein Relais ohne Funkgerät leitet die Kanäle weiter, die die Mission dafür festgelegt hat.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_displayName">
+            <English>Relay Behaviour</English>
+            <German>Relais-Verhalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_behaviour_selected">
+            <English>Simple - Selected Channels</English>
+            <German>Einfach - Ausgewählte Kanäle</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_enabled_description">
+            <English>Relays forward transmissions that would not reach a radio directly.</English>
+            <German>Relais leiten Funksprüche weiter, die ein Funkgerät direkt nicht erreichen würden.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_enabled_displayName">
+            <English>Enable radio relays</English>
+            <German>Funkrelais aktivieren</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_loss_description">
+            <English>How much worse a transmission sounds after each relay.</English>
+            <German>Wie viel schlechter ein Funkspruch nach jedem Relais klingt.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_loss_displayName">
+            <English>Signal loss per relay</English>
+            <German>Signalverlust je Relais</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_maxRelays_description">
+            <English>How many relays a transmission can go over at most. 1 means that relays do not forward to each other.</English>
+            <German>Über wie viele Relais ein Funkspruch höchstens geht. Bei 1 leiten Relais nicht aneinander weiter.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_maxRelays_displayName">
+            <English>Relays per transmission</English>
+            <German>Relais je Funkspruch</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_relay_relays">
+            <English>Radio Relays</English>
+            <German>Funkrelais</German>
+        </Key>
+    </Package>
+</Project>

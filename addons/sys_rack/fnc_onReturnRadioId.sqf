@@ -62,7 +62,15 @@ if (_condition) then {
         if (_preset isEqualTo "") then {
             _preset = [BASECLASS(_class)] call EFUNC(sys_data,getRadioPresetName);
         };
+        private _isPresetMissing = isNil {[_baseRadio, _preset] call EFUNC(sys_data,getPresetData)};
+        if (_isPresetMissing) then {
+            WARNING_2("Preset %1 doesn't exist for %2, the radio in the rack is switched off",_preset,_baseRadio);
+            _preset = [_baseRadio] call EFUNC(sys_data,getRadioPresetName);
+        };
         [_class, _preset] call EFUNC(sys_radio,initDefaultRadio);
+        if (_isPresetMissing) then {
+            [_class, "setOnOffState", 0] call EFUNC(sys_data,dataEvent);
+        };
 
         //Mount the radio into the rack.
         [_rackId, _class] call FUNC(mountRadio);

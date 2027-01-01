@@ -142,6 +142,14 @@ class CfgFunctions {
             PATHTO_FNC(getVOIPServerUID);
             PATHTO_FNC(isVOIPConnected);
         };
+
+        class Relay {
+            PATHTO_FNC(addRelay);
+            PATHTO_FNC(removeRelay);
+            PATHTO_FNC(setRelayActive);
+            PATHTO_FNC(isRelayActive);
+            PATHTO_FNC(getRelayStatus);
+        };
     };
 
 
