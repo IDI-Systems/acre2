@@ -22,11 +22,10 @@ params ["_rackObject", "_class", "_returnIdNumber"];
 private _dataHash = HASH_CREATE;
 
 HASH_SET(EGVAR(sys_data,radioData),_class,_dataHash);
-private _idRelation = [_rackObject, _rackObject];
+// Same relation as on the server. The rack object itself is far away from the vehicle.
+private _vehicle = _rackObject getVariable [QGVAR(rackVehicle), _rackObject];
+private _idRelation = [_vehicle, _rackObject];
 HASH_SET(EGVAR(sys_server,objectIdRelationTable),_class,_idRelation);
-
-private _vehicle = _rackObject;
-_vehicle = _rackObject getVariable [QGVAR(rackVehicle), _rackObject];
 
 // To further check. No isses found.
 private _crewPlayers =  [_vehicle] call EFUNC(sys_core,getPlayersInVehicle);

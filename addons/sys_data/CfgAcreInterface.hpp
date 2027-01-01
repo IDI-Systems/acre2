@@ -159,7 +159,7 @@ class CfgAcreDataInterface {
         };
 
         class setState : DefaultSetter {
-            priority = ACRE_DATA_NETPRIORITY_LOW;
+            priority = ACRE_DATA_NETPRIORITY_HIGH;
             uniqueKey = 1;
             required = 1;
         };
