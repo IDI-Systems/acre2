@@ -27,6 +27,19 @@ title: Class Names
 - `ACRE_VHF30108` - VHF30108 GSM
 - `ACRE_VHF30108MAST` - VHF30108 Mast
 
+### Radio Relays
+
+- `acre_sys_station_utilityRack` - Utility Rack
+- `acre_sys_station_deskStation` - Desk Station
+- `acre_sys_station_portableStation` - Portable Station
+- `ACRE_PortableStation` - Portable Station, as an item
+- `acre_sys_station_connectorBox` - Connector Box
+- `acre_sys_station_towerSmall1` - Radio Mast, 12 m
+- `acre_sys_station_towerSmall2` - Radio Mast, 16 m
+- `acre_sys_station_towerBig1` - Radio Tower, 40 m
+- `acre_sys_station_towerBig2` - Radio Tower, 48 m
+- `acre_sys_station_towerCommunication` - Communication Tower, 30 m
+
 ### Antennas
 
 - `ACRE_100CM_VHF_TNC` - 1M VHF TNC

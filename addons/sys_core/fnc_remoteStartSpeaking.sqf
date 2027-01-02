@@ -112,7 +112,7 @@ private _result = false;
                     _nearRadios = _nearRadios arrayIntersect _nearRadios;
                 };
                 {
-                    if ([_x, "isExternalAudio"] call EFUNC(sys_data,dataEvent)) then {
+                    if ([_x] call EFUNC(sys_rack,isExternalAudio)) then {
                         _speakerRadio pushBack _x;
                     };
                 } forEach _nearRadios;

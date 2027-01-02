@@ -5,6 +5,7 @@ PREP(deploy);
 PREP(disconnect);
 PREP(disconnectServer);
 PREP(externalAntennaPFH);
+PREP(getAntennaComponent);
 PREP(getConnectedGsa);
 PREP(handleMast);
 PREP(hasCompatibleRadios);

@@ -18,6 +18,10 @@ PREP(getVehicleFromRack);
 PREP(rackPFH);
 
 PREP(isRadioRemovable);
+PREP(hasSpeaker);
+PREP(isExternalAudio);
+PREP(getExternalAudioPosition);
+PREP(isRelayOnly);
 PREP(isRackAccessible);
 PREP(isRackHearable);
 PREP(isRadioAccessible);

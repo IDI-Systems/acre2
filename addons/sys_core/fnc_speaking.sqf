@@ -145,8 +145,8 @@ if (GVAR(keyedMicRadios) isNotEqualTo []) then {
                 private _radioPos = [0,0,0];
                 private _attenuate = 1;
                 private _occlusion = 1;
-                if ([_recRadio, "isExternalAudio"] call EFUNC(sys_data,dataEvent)) then {
-                    _radioPos = [_recRadio, "getExternalAudioPosition"] call EFUNC(sys_data,physicalEvent);
+                if ([_recRadio] call EFUNC(sys_rack,isExternalAudio)) then {
+                    _radioPos = [_recRadio] call EFUNC(sys_rack,getExternalAudioPosition);
                     // there needs to be handling of vehicle attenuation too
                     private _recRadioObject = [_recRadio] call EFUNC(sys_radio,getRadioObject);
                     _attenuate = [_recRadioObject] call EFUNC(sys_attenuate,getUnitAttenuate);

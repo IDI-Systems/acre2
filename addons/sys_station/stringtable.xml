@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACRE">
+    <Package name="sys_station">
+        <Key ID="STR_ACRE_sys_station_antenna1">
+            <English>Antenna of Socket 1</English>
+            <German>Antenne von Buchse 1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antenna2">
+            <English>Antenna of Socket 2</English>
+            <German>Antenne von Buchse 2</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antenna3">
+            <English>Antenna of Socket 3</English>
+            <German>Antenne von Buchse 3</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antenna4">
+            <English>Antenna of Socket 4</English>
+            <German>Antenne von Buchse 4</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antenna5">
+            <English>Antenna of Socket 5</English>
+            <German>Antenne von Buchse 5</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antenna6">
+            <English>Antenna of Socket 6</English>
+            <German>Antenne von Buchse 6</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antennaGroundSpike">
+            <English>Ground Spike, 2.43 m</English>
+            <German>Erdspieß, 2,43 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antennaGroundSpikeMast">
+            <English>Ground Spike on Mast, 6.43 m</English>
+            <German>Erdspieß auf Mast, 6,43 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antennaHeight">
+            <English>Antenna Height</English>
+            <German>Antennenhöhe</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antennaHeight_tooltip">
+            <English>Height of the antennas in metres.\n0: the height of the tower, or 12 m without one.</English>
+            <German>Höhe der Antennen in Metern.\n0: die Höhe des Turms, ohne Turm 12 m.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antennaTower">
+            <English>Tower Antenna</English>
+            <German>Turmantenne</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_antenna_tooltip">
+            <English>Antenna a radio or station has at this socket.</English>
+            <German>Antenne, die ein Funkgerät oder eine Station an dieser Buchse hat.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_automatic">
+            <English>Automatic</English>
+            <German>Automatisch</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_channel1">
+            <English>Channel of Radio 1</English>
+            <German>Kanal von Funkgerät 1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_channel2">
+            <English>Channel of Radio 2</English>
+            <German>Kanal von Funkgerät 2</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_channel3">
+            <English>Channel of Radio 3</English>
+            <German>Kanal von Funkgerät 3</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_channel4">
+            <English>Channel of Radio 4</English>
+            <German>Kanal von Funkgerät 4</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_channel5">
+            <English>Channel of Radio 5</English>
+            <German>Kanal von Funkgerät 5</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_channel_tooltip">
+            <English>Channel the radio starts with: 1 to 100 for the AN/PRC-117F and AN/PRC-152, 1 to 32 for the AN/PRC-148.\nFrequency in MHz for the AN/PRC-77 and SEM 70.\nA radio without this channel is switched off.</English>
+            <German>Kanal, mit dem das Funkgerät startet: 1 bis 100 beim AN/PRC-117F und AN/PRC-152, 1 bis 32 beim AN/PRC-148.\nFrequenz in MHz beim AN/PRC-77 und SEM 70.\nEin Funkgerät ohne diesen Kanal wird ausgeschaltet.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_closeDoor">
+            <English>Close Door</English>
+            <German>Tür schließen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_closeLid">
+            <English>Close Lid</English>
+            <German>Deckel schließen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_connectAntenna">
+            <English>Connect Antenna</English>
+            <German>Antenne verbinden</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_connectRadio">
+            <English>Connect Radio</English>
+            <German>Funkgerät verbinden</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_connectorBox">
+            <English>Connector Box</English>
+            <German>Anschlusskasten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_deskStation">
+            <English>Desk Station</English>
+            <German>Tischstation</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_disconnectAntenna">
+            <English>Disconnect Antenna</English>
+            <German>Antenne trennen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_disconnectRadio">
+            <English>Disconnect Radio</English>
+            <German>Funkgerät trennen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_edit_nothing">
+            <English>No relay station or connector box here</English>
+            <German>Hier ist keine Relaisstation und kein Anschlusskasten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_linkName">
+            <English>Connect To</English>
+            <German>Verbinden mit</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_linkName_tooltip">
+            <English>Variable name of a connector box, a tower or a ground spike on its mast within 10 m. Empty: the nearest one with a free socket.</English>
+            <German>Variablenname eines Anschlusskastens, eines Turms oder eines Erdspießes mit Mast im Umkreis von 10 m. Leer: der nächste mit freiem Anschluss.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_mode">
+            <English>Mode</English>
+            <German>Modus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_modeOperator">
+            <English>Radio Operator Mode</English>
+            <German>Funkbetrieb</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_modeRelay">
+            <English>Relay Mode</English>
+            <German>Relaisbetrieb</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_mode_tooltip">
+            <English>Relay Mode: the station passes on transmissions. Radio Operator Mode: players use its radio like a shared one.</English>
+            <German>Relaisbetrieb: Die Station gibt Funksprüche weiter. Funkbetrieb: Spieler nutzen ihr Funkgerät wie ein geteiltes.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_moduleEdit">
+            <English>Edit Relay Station</English>
+            <German>Relaisstation bearbeiten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_moduleEdit_description">
+            <English>Changes the radios, channels, preset and mode of a station, or the sockets and antennas of a connector box.</English>
+            <German>Ändert Funkgeräte, Kanäle, Preset und Modus einer Station oder die Buchsen und Antennen eines Anschlusskastens.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_moduleTower">
+            <English>Relay Tower</English>
+            <German>Relaisturm</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_moduleTower_description">
+            <English>Creates a tower with a connector box and a utility rack that is connected to it.</English>
+            <German>Erstellt einen Turm mit Anschlusskasten und einem damit verbundenen Geräteschrank.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_mountRadio">
+            <English>Mount Radio</English>
+            <German>Funkgerät einbauen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_none">
+            <English>None</English>
+            <German>Keins</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_openDoor">
+            <English>Open Door</English>
+            <German>Tür öffnen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_openLid">
+            <English>Open Lid</English>
+            <German>Deckel öffnen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_packUp">
+            <English>Pack Up</English>
+            <German>Einpacken</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_packUp_notEmpty">
+            <English>Take out the radio and disconnect the antenna first</English>
+            <German>Zuerst das Funkgerät herausnehmen und die Antenne trennen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_portableStation">
+            <English>Portable Station</English>
+            <German>Tragbare Station</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_portableStation_description">
+            <English>Case for one radio, as a relay or as a shared radio. Set up with ACE3 Self Interaction, under Equipment.</English>
+            <German>Koffer für ein Funkgerät, als Relais oder als geteiltes Funkgerät. Aufbauen mit der ACE3-Selbstinteraktion, unter Ausrüstung.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_preset">
+            <English>Preset</English>
+            <German>Preset</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_preset_tooltip">
+            <English>Preset of the radios: default, default2, default3, default4 or the name of a preset of the mission.</English>
+            <German>Preset der Funkgeräte: default, default2, default3, default4 oder der Name eines Presets der Mission.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_radio1">
+            <English>Radio 1</English>
+            <German>Funkgerät 1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_radio2">
+            <English>Radio 2</English>
+            <German>Funkgerät 2</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_radio3">
+            <English>Radio 3</English>
+            <German>Funkgerät 3</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_radio4">
+            <English>Radio 4</English>
+            <German>Funkgerät 4</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_radio5">
+            <English>Radio 5</English>
+            <German>Funkgerät 5</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_radio_tooltip">
+            <English>Radio in this slot at the start.</English>
+            <German>Funkgerät in diesem Einschub zu Beginn.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_relays">
+            <English>Radio Relays</English>
+            <German>Funkrelais</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_setOperatorMode">
+            <English>Switch to Radio Operator Mode</English>
+            <German>Auf Funkbetrieb umschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_setRelayMode">
+            <English>Switch to Relay Mode</English>
+            <German>Auf Relaisbetrieb umschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_setUp">
+            <English>Set Up Portable Station</English>
+            <German>Tragbare Station aufbauen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_slot">
+            <English>Slot %1</English>
+            <German>Einschub %1</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_socketCount">
+            <English>Sockets</English>
+            <German>Buchsen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_socketCount_tooltip">
+            <English>Number of stations and radios that can be connected at the same time.\nAutomatic: depends on the tower.</English>
+            <German>Anzahl der Stationen und Funkgeräte, die gleichzeitig verbunden sein können.\nAutomatisch: hängt vom Turm ab.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_speakerOff">
+            <English>Turn Speaker Off</English>
+            <German>Lautsprecher ausschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_speakerOn">
+            <English>Turn Speaker On</English>
+            <German>Lautsprecher einschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerBig1">
+            <English>Radio Tower, 40 m</English>
+            <German>Funkturm, 40 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerBig2">
+            <English>Radio Tower, 48 m</English>
+            <German>Funkturm, 48 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerClass">
+            <English>Tower</English>
+            <German>Turm</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerClass_tooltip">
+            <English>Tower the antennas are on.</English>
+            <German>Turm, auf dem die Antennen sind.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerCommunication">
+            <English>Communication Tower, 30 m</English>
+            <German>Kommunikationsturm, 30 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerSmall1">
+            <English>Radio Mast, 12 m</English>
+            <German>Funkmast, 12 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_towerSmall2">
+            <English>Radio Mast, 16 m</English>
+            <German>Funkmast, 16 m</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_utilityRack">
+            <English>Utility Rack</English>
+            <German>Geräteschrank</German>
+        </Key>
+    </Package>
+</Project>
