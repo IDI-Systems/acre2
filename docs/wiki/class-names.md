@@ -30,6 +30,9 @@ title: Class Names
 ### Radio Relays
 
 - `acre_sys_station_utilityRack` - Utility Rack
+- `acre_sys_station_deskStation` - Desk Station
+- `acre_sys_station_portableStation` - Portable Station
+- `ACRE_PortableStation` - Portable Station, as an item
 - `acre_sys_station_connectorBox` - Connector Box
 - `acre_sys_station_towerSmall1` - Radio Mast, 12 m
 - `acre_sys_station_towerSmall2` - Radio Mast, 16 m

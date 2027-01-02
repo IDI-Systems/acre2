@@ -21,13 +21,31 @@ The utility rack is a cabinet with 1 to 5 radios that only relays. Nobody can ta
 
 If the antenna is destroyed or taken away, the utility rack goes on with its own antenna. A destroyed utility rack relays nothing.
 
+## Desk Station and Portable Station
+
+Both hold one radio and can be used in two ways. Players change this at the station, and it can be set in the editor and by Zeus.
+
+- **Relay Mode**: the station relays, like a utility rack with one radio. Nobody can talk over it.
+- **Radio Operator Mode**: the station doesn't relay. Players near it use its radio like a shared one: **Racks**, the radio, then **Use**. Who switches the station to Relay Mode ends this for everyone.
+
+In both modes the radio uses the antenna the station is connected to, or the short one of the station. The cable of the desk station is 20 m long, that of the portable station 10 m.
+
+In Radio Operator Mode, **Turn Speaker On** lets everyone nearby hear the radio, enemies too. Right after a radio is put in, this can take up to 10 seconds to work.
+
+The desk station stays where it was placed. The portable station is a case that is carried as an item:
+
+- It only fits into a larger backpack.
+- **Set Up Portable Station** is in the self interaction under **Equipment**. The case is placed in front of you, without a radio and in Relay Mode.
+- Put a radio in with **Mount Radio** and connect an antenna with **Connect Antenna**.
+- **Pack Up** turns it into an item again. The radio has to be taken out and the antenna disconnected before.
+
 ## Towers and the Connector Box
 
-A connector box makes the antennas of a tower usable. It has 2 to 6 sockets. A utility rack takes one socket, however many radios are in it.
+A connector box makes the antennas of a tower usable. It has 2 to 6 sockets. A station takes one socket, however many radios are in it.
 
 Your own radio can use a socket too: **Connect Radio** at the box works like a [ground spike antenna](/wiki/user/ground-spike-antenna), with the same 10 m of cable. A connector box alone doesn't relay anything.
 
-{% include important.html content="Using the utility rack and the connector box requires ACE3 Interaction Menu! What was set up in the editor or by Zeus works without it." %}
+{% include important.html content="Using the stations and the connector box requires ACE3 Interaction Menu! What was set up in the editor or by Zeus works without it." %}
 
 ## What a Relay Forwards
 

@@ -11,10 +11,12 @@ Everything is under **ACRE2 > Radio Relays**, the modules under **ACRE**.
 | Object | What it is |
 | ------ | ---------- |
 | Utility Rack | Cabinet with 1 to 5 radios, always a relay |
+| Desk Station | One radio, as a relay or used by players |
+| Portable Station | The same as a case that players can carry |
 | Connector Box | Sockets for the antennas of a tower |
 | Radio Mast, Radio Tower, Communication Tower | Tower with its connector box, without a utility rack |
 | Module Relay Tower | Tower, connector box and utility rack, already connected |
-| Module Edit Relay Station (Zeus) | Placed on a utility rack or connector box, changes the settings below |
+| Module Edit Relay Station (Zeus) | Placed on a station or connector box, changes the settings below |
 
 ### Utility Rack
 
@@ -30,6 +32,19 @@ Everything is under **ACRE2 > Radio Relays**, the modules under **ACRE**.
 - The radios are set up by the first player who is ready. Until then a utility rack doesn't forward anything.
 
 At the start, a utility rack connects to the nearest free ground spike on its mast or connector box within 10 m. To choose another one within reach, give it a variable name and enter that under **Connect To**. The connectors are on the right side of the cabinet, seen from its door. Turn that side to the antenna, otherwise the cable goes through the cabinet.
+
+### Desk Station and Portable Station
+
+They have the attributes of a utility rack for one radio, and one more:
+
+| Attribute | Meaning | Default |
+| --------- | ------- | ------- |
+| Mode | Relay Mode, or Radio Operator Mode: players use its radio like a shared one and it doesn't relay | Relay Mode |
+| Radio 1 | Radio in it, or none | Desk station: AN/PRC-117F. Portable station: none |
+
+- At the start, they connect to the nearest free antenna as a utility rack does, the desk station within 20 m. A portable station that a player has set up is connected by hand.
+- The speaker is off at the start. `_station setVariable ["acre_sys_rack_speaker", true, true]` turns it on.
+- The item for players is `ACRE_PortableStation`. It has a mass of 180 and needs a larger backpack.
 
 ### Connector Box
 
