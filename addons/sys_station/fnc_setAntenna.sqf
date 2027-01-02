@@ -27,23 +27,11 @@ _station setVariable [QGVAR(antenna), _antenna, true];
 _station setVariable [QGVAR(isConnected), !isNull _antenna];
 _station setVariable [QGVAR(connectTries), 0];
 
-private _component = OWN_ANTENNA;
-private _height = OWN_ANTENNA_HEIGHT;
-private _object = objNull;
 if (!isNull _antenna) then {
     _antenna setVariable [QGVAR(station), _station, true];
-    _component = [_antenna] call EFUNC(sys_gsa,getAntennaComponent);
-
-    private _box = _antenna getVariable [QGVAR(box), objNull];
-    if (isNull _box) then {
-        _object = _antenna;
-        _height = getNumber (configFile >> "CfgAcreComponents" >> _component >> "height");
-    } else {
-        _object = _box getVariable [QGVAR(tower), _box];
-        _height = _box getVariable [QGVAR(height), DEFAULT_BOX_HEIGHT];
-    };
 };
 
+([_station] call FUNC(getAntenna)) params ["_component", "_object", "_height"];
 [_station, [
     ["antenna", _component],
     ["antennaObject", _object],

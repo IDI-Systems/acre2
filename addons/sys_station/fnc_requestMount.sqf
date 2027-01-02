@@ -19,7 +19,7 @@
 
 params ["_station", "_radioId", "_unit"];
 
-if (!alive _station || {!alive _unit}) exitWith {};
+if (!alive _station || {!alive _unit} || {_station getVariable [QGVAR(isPacked), false]}) exitWith {};
 
 private _jobs = _station getVariable [QGVAR(jobs), []];
 if (_jobs findIf {(_x get "radio") == _radioId} != -1) exitWith {};

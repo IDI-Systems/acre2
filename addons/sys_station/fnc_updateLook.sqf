@@ -18,8 +18,9 @@
 params ["_station"];
 
 private _classes = [_station] call FUNC(getRadioClasses);
-if (_classes isEqualTo [] || {!isClass (configOf _station >> "AnimationSources" >> "size_1")}) exitWith {}; // The module has the same attributes
+if (_classes isEqualTo []) exitWith {}; // The module has the same attributes, but no slots
 
+private _hasSizes = isClass (configOf _station >> "AnimationSources" >> "size_1");
 private _size = [_station] call FUNC(getSize);
 private _radios = "true" configClasses (configFile >> QGVAR(radios));
 
@@ -37,9 +38,11 @@ private _fnc_show = {
     private _number = _forEachIndex + 1;
     private _class = _x;
 
-    [format ["size_%1", _number], _number == _size] call _fnc_show;
-    if (!is3DEN) then {
-        [format ["door_%1_hide", _number], _number == _size] call _fnc_show; // Has the same source as the size
+    if (_hasSizes) then {
+        [format ["size_%1", _number], _number == _size] call _fnc_show;
+        if (!is3DEN) then {
+            [format ["door_%1_hide", _number], _number == _size] call _fnc_show; // Has the same source as the size
+        };
     };
 
     [format ["mount_%1_empty", _number], _number <= _size && {_class == ""}] call _fnc_show;

@@ -94,7 +94,14 @@ private _searchFunction = {
 
 private _rackId = [_radioId] call EFUNC(sys_rack,getRackFromRadio);
 if (_rackId != "") then {
-    [_rackId] call _searchFunction;
+    // A relay station has one antenna for all its racks
+    private _vehicle = [_rackId] call EFUNC(sys_rack,getVehicleFromRack);
+    private _function = getText (configOf _vehicle >> "acre_rackAntennaFnc");
+    if (_function != "") then {
+        _foundAntennas pushBack ([_vehicle] call (missionNamespace getVariable _function));
+    } else {
+        [_rackId] call _searchFunction;
+    };
 } else {
     [_radioId] call _searchFunction;
 };

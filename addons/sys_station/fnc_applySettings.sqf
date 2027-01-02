@@ -21,7 +21,13 @@ params ["_object", "_changes"];
 if (!alive _object) exitWith {};
 
 {
-    _object setVariable [_x select 0, _x select 1, true];
+    _x params ["_name", "_value"];
+
+    if (_name == QGVAR(mode)) then {
+        [_object, _value] call FUNC(setMode);
+    } else {
+        _object setVariable [_name, _value, true];
+    };
 } forEach _changes;
 
 if (_object in GVAR(boxes)) exitWith {
@@ -35,8 +41,8 @@ if (QGVAR(preset) in _names) then {
 };
 
 private _players = ([] call CBA_fnc_players) select {[_x] call EFUNC(sys_relay,isPlayerReady)};
-for "_i" from 1 to MAX_SLOTS do {
-    private _class = _object getVariable [format [QGVAR(radio%1), _i], ["", DEFAULT_RADIO] select (_i == 1)];
+for "_i" from 1 to SLOT_COUNT(_object) do {
+    private _class = _object getVariable [format [QGVAR(radio%1), _i], ["", DEFAULT_RADIO(_object)] select (_i == 1)];
     private _channel = _object getVariable [format [QGVAR(channel%1), _i], _i];
     private _radioId = ((_object getVariable QGVAR(slots)) select (_i - 1)) select SLOT_RADIO;
 

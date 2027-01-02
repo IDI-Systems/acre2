@@ -5,6 +5,8 @@ class CfgPatches {
         name = COMPONENT_NAME;
         units[] = {
             QGVAR(utilityRack),
+            QGVAR(deskStation),
+            QGVAR(portableStation),
             QGVAR(connectorBox),
             QGVAR(towerSmall1),
             QGVAR(towerSmall2),
@@ -14,7 +16,7 @@ class CfgPatches {
             QGVAR(moduleTower),
             QGVAR(moduleEdit)
         };
-        weapons[] = {};
+        weapons[] = {QUOTE(PORTABLE_ITEM)};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"acre_main", "acre_api", "acre_sys_core", "acre_sys_gsa", "acre_sys_rack", "acre_sys_relay"};
         author = ECSTRING(main,Author);
@@ -27,4 +29,5 @@ class CfgPatches {
 #include "CfgEventHandlers.hpp"
 #include "CfgStations.hpp"
 #include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"
 #include "RscEdit.hpp"

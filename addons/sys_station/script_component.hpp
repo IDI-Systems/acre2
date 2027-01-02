@@ -16,8 +16,9 @@
 
 #include "\idi\acre\addons\main\script_macros.hpp"
 
-#define MAX_SLOTS 5
-#define DEFAULT_RADIO "ACRE_PRC117F"
+#define MAX_SLOTS 5 // Of the utility rack. A station has as many as its config says
+#define SLOT_COUNT(station) getNumber (configOf station >> QGVAR(slots))
+#define DEFAULT_RADIO(station) getText (configOf station >> QGVAR(defaultRadio))
 
 // Slot of a station: [rack ID, radio class, radio ID, channel or frequency it starts with], "" for what it doesn't have
 #define SLOT_RACK 0
@@ -29,8 +30,16 @@
 #define OWN_ANTENNA "ACRE_123CM_VHF_TNC"
 #define OWN_ANTENNA_HEIGHT 2 // m
 #define MAST_CLASS "vhf30108Item"
-#define CABLE_REACH 10 // m
+#define CABLE_REACH(station) getNumber (configOf station >> QGVAR(cableLength)) // m
 #define CABLE_TOLERANCE 1 // m, for an object that settles after the start
+
+// What a station does
+#define MODE_RELAY "relay"
+#define MODE_OPERATOR "operator" // Players use it like a shared radio
+
+// Portable station
+#define PORTABLE_ITEM ACRE_PortableStation
+#define SETUP_DISTANCE 1.2 // m in front of the player
 
 // Connector box
 #define MIN_SOCKETS 2

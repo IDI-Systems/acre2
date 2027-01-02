@@ -30,8 +30,8 @@ if (_on == 0) then {
 private _attenuate = 1;
 private _position = [0, 0, 0];
 
-if ([_radioId, "isExternalAudio"] call EFUNC(sys_data,dataEvent)) then {
-    _position = [_radioId, "getExternalAudioPosition"] call EFUNC(sys_data,physicalEvent);
+if ([_radioId] call EFUNC(sys_rack,isExternalAudio)) then {
+    _position = [_radioId] call EFUNC(sys_rack,getExternalAudioPosition);
     _isWorld = true;
     private _args = [_position, ACRE_LISTENER_POS, acre_player];
     private _radioObject = [_radioId] call FUNC(getRadioObject);

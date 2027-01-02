@@ -18,6 +18,6 @@
 
 params ["_station", "_antenna"];
 
-if (!alive _station || {!([_antenna] call FUNC(isAntennaFree))} || {_station distance _antenna > CABLE_REACH + CABLE_TOLERANCE}) exitWith {};
+if (!alive _station || {!([_antenna] call FUNC(isAntennaFree))} || {_station distance _antenna > CABLE_REACH(_station) + CABLE_TOLERANCE}) exitWith {};
 
 [_station, _antenna] call FUNC(setAntenna);

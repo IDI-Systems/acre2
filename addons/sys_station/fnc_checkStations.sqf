@@ -61,7 +61,7 @@ GVAR(readyPlayers) = _readyPlayers;
             !alive _station
             || {!([_antenna] call FUNC(isAntennaWorking))}
             || {(_antenna getVariable [QGVAR(station), objNull]) != _station}
-            || {_station distance _antenna > CABLE_REACH + CABLE_TOLERANCE}
+            || {_station distance _antenna > CABLE_REACH(_station) + CABLE_TOLERANCE}
         ) then {
             [_station, objNull] call FUNC(setAntenna);
         } else {

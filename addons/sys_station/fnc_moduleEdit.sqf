@@ -22,12 +22,11 @@ params ["_logic", "", ["_activated", true]];
 if (!_activated || {!local _logic} || {!hasInterface}) exitWith {};
 
 private _object = attachedTo _logic;
-private _classes = [QGVAR(utilityRack), QGVAR(connectorBox)];
-if !(typeOf _object in _classes) then {
+if !(_object isKindOf QGVAR(base)) then {
     _object = _object getVariable [QGVAR(box), objNull]; // A tower
 };
 if (isNull _object) then {
-    _object = (nearestObjects [_logic, _classes, EDIT_DISTANCE]) param [0, objNull];
+    _object = (nearestObjects [_logic, [QGVAR(base)], EDIT_DISTANCE]) param [0, objNull];
 };
 deleteVehicle _logic;
 

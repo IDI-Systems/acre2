@@ -26,12 +26,12 @@ if (is3DEN) exitWith {};
     if (isNull _station || {!isNil {_station getVariable QGVAR(slots)}}) exitWith {};
 
     private _slots = [];
-    for "_i" from 1 to MAX_SLOTS do {
+    for "_i" from 1 to SLOT_COUNT(_station) do {
         _slots pushBack ["", "", "", 0];
     };
     _station setVariable [QGVAR(slots), _slots, true];
     _station setVariable [QGVAR(jobs), []];
-    _station setVariable [QGVAR(connectTries), CONNECT_TRIES];
+    _station setVariable [QGVAR(connectTries), _station getVariable [QGVAR(connectTries), CONNECT_TRIES]];
     GVAR(stations) pushBack _station;
     _station addEventHandler ["Deleted", {
         params ["_station"];
@@ -41,15 +41,25 @@ if (is3DEN) exitWith {};
 
     private _preset = _station getVariable [QGVAR(preset), "default"];
     _station setVariable [QGVAR(preset), _preset, true];
+
+    private _isRelay = true;
+    if (getNumber (configOf _station >> QGVAR(hasModes)) == 1) then {
+        private _mode = _station getVariable [QGVAR(mode), MODE_RELAY];
+        _isRelay = _mode != MODE_OPERATOR;
+        _station setVariable [QGVAR(mode), [MODE_OPERATOR, MODE_RELAY] select _isRelay, true];
+        _station setVariable [QEGVAR(sys_rack,relayOnly), _isRelay, true];
+    };
+
     [_station, [
+        ["active", _isRelay],
         ["antenna", OWN_ANTENNA],
         ["height", OWN_ANTENNA_HEIGHT],
         ["preset", _preset],
         ["rackObject", _station]
     ]] call EFUNC(sys_relay,addRelay);
 
-    for "_i" from 1 to MAX_SLOTS do {
-        private _class = _station getVariable [format [QGVAR(radio%1), _i], ["", DEFAULT_RADIO] select (_i == 1)];
+    for "_i" from 1 to SLOT_COUNT(_station) do {
+        private _class = _station getVariable [format [QGVAR(radio%1), _i], ["", DEFAULT_RADIO(_station)] select (_i == 1)];
         private _channel = _station getVariable [format [QGVAR(channel%1), _i], _i];
         _station setVariable [format [QGVAR(channel%1), _i], _channel, true]; // For Zeus
         if (_class != "") then {

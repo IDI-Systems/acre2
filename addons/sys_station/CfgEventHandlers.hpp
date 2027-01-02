@@ -22,6 +22,8 @@ class Extended_InitPost_EventHandlers {
             serverInit = QUOTE(call FUNC(initStation));
         };
     };
+    class GVAR(deskStation): GVAR(utilityRack) {};
+    class GVAR(portableStation): GVAR(utilityRack) {};
     class GVAR(connectorBox) {
         class ADDON {
             serverInit = QUOTE(call FUNC(initBox));

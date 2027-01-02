@@ -25,6 +25,6 @@ private _antennas = [];
     if (_index != -1) then {
         _antennas pushBack (_places select _index);
     };
-} forEach (nearestObjects [_station, [QGVAR(connectorBox), MAST_CLASS], CABLE_REACH]);
+} forEach (nearestObjects [_station, [QGVAR(connectorBox), MAST_CLASS], CABLE_REACH(_station)]);
 
 _antennas

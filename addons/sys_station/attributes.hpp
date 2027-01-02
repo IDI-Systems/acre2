@@ -32,7 +32,22 @@
         expression = QUOTE(_this setVariable [ARR_2(QQGVAR(channel##slot),_value)]); \
     }
 
-#define STATION_ATTRIBUTES \
+#define MODE_ATTRIBUTE \
+    class GVAR(mode) { \
+        displayName = CSTRING(mode); \
+        tooltip = CSTRING(mode_tooltip); \
+        property = QGVAR(mode); \
+        control = "Combo"; \
+        typeName = "STRING"; \
+        defaultValue = "'relay'"; \
+        expression = QUOTE(_this setVariable [ARR_2(QQGVAR(mode),_value)]); \
+        class Values { \
+            class relay { name = CSTRING(modeRelay); value = MODE_RELAY; }; \
+            class operator { name = CSTRING(modeOperator); value = MODE_OPERATOR; }; \
+        }; \
+    }
+
+#define PRESET_ATTRIBUTE \
     class GVAR(preset) { \
         displayName = CSTRING(preset); \
         tooltip = CSTRING(preset_tooltip); \
@@ -41,7 +56,10 @@
         typeName = "STRING"; \
         defaultValue = "'default'"; \
         expression = QUOTE(_this setVariable [ARR_2(QQGVAR(preset),_value)]); \
-    }; \
+    }
+
+#define STATION_ATTRIBUTES \
+    PRESET_ATTRIBUTE; \
     RADIO_ATTRIBUTE(1,"'ACRE_PRC117F'"); \
     CHANNEL_ATTRIBUTE(1); \
     RADIO_ATTRIBUTE(2,"''"); \

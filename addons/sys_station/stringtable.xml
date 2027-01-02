@@ -81,6 +81,10 @@
             <English>Close Door</English>
             <German>Tür schließen</German>
         </Key>
+        <Key ID="STR_ACRE_sys_station_closeLid">
+            <English>Close Lid</English>
+            <German>Deckel schließen</German>
+        </Key>
         <Key ID="STR_ACRE_sys_station_connectAntenna">
             <English>Connect Antenna</English>
             <German>Antenne verbinden</German>
@@ -92,6 +96,10 @@
         <Key ID="STR_ACRE_sys_station_connectorBox">
             <English>Connector Box</English>
             <German>Anschlusskasten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_deskStation">
+            <English>Desk Station</English>
+            <German>Tischstation</German>
         </Key>
         <Key ID="STR_ACRE_sys_station_disconnectAntenna">
             <English>Disconnect Antenna</English>
@@ -113,13 +121,29 @@
             <English>Variable name of a connector box, a tower or a ground spike on its mast within 10 m. Empty: the nearest one with a free socket.</English>
             <German>Variablenname eines Anschlusskastens, eines Turms oder eines Erdspießes mit Mast im Umkreis von 10 m. Leer: der nächste mit freiem Anschluss.</German>
         </Key>
+        <Key ID="STR_ACRE_sys_station_mode">
+            <English>Mode</English>
+            <German>Modus</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_modeOperator">
+            <English>Radio Operator Mode</English>
+            <German>Funkbetrieb</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_modeRelay">
+            <English>Relay Mode</English>
+            <German>Relaisbetrieb</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_mode_tooltip">
+            <English>Relay Mode: the station passes on transmissions. Radio Operator Mode: players use its radio like a shared one.</English>
+            <German>Relaisbetrieb: Die Station gibt Funksprüche weiter. Funkbetrieb: Spieler nutzen ihr Funkgerät wie ein geteiltes.</German>
+        </Key>
         <Key ID="STR_ACRE_sys_station_moduleEdit">
             <English>Edit Relay Station</English>
             <German>Relaisstation bearbeiten</German>
         </Key>
         <Key ID="STR_ACRE_sys_station_moduleEdit_description">
-            <English>Changes the radios, channels and preset of a utility rack, or the sockets and antennas of a connector box.</English>
-            <German>Ändert Funkgeräte, Kanäle und Preset eines Geräteschranks oder die Buchsen und Antennen eines Anschlusskastens.</German>
+            <English>Changes the radios, channels, preset and mode of a station, or the sockets and antennas of a connector box.</English>
+            <German>Ändert Funkgeräte, Kanäle, Preset und Modus einer Station oder die Buchsen und Antennen eines Anschlusskastens.</German>
         </Key>
         <Key ID="STR_ACRE_sys_station_moduleTower">
             <English>Relay Tower</English>
@@ -140,6 +164,26 @@
         <Key ID="STR_ACRE_sys_station_openDoor">
             <English>Open Door</English>
             <German>Tür öffnen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_openLid">
+            <English>Open Lid</English>
+            <German>Deckel öffnen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_packUp">
+            <English>Pack Up</English>
+            <German>Einpacken</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_packUp_notEmpty">
+            <English>Take out the radio and disconnect the antenna first</English>
+            <German>Zuerst das Funkgerät herausnehmen und die Antenne trennen</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_portableStation">
+            <English>Portable Station</English>
+            <German>Tragbare Station</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_portableStation_description">
+            <English>Case for one radio, as a relay or as a shared radio. Set up with ACE3 Self Interaction, under Equipment.</English>
+            <German>Koffer für ein Funkgerät, als Relais oder als geteiltes Funkgerät. Aufbauen mit der ACE3-Selbstinteraktion, unter Ausrüstung.</German>
         </Key>
         <Key ID="STR_ACRE_sys_station_preset">
             <English>Preset</English>
@@ -177,6 +221,18 @@
             <English>Radio Relays</English>
             <German>Funkrelais</German>
         </Key>
+        <Key ID="STR_ACRE_sys_station_setOperatorMode">
+            <English>Switch to Radio Operator Mode</English>
+            <German>Auf Funkbetrieb umschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_setRelayMode">
+            <English>Switch to Relay Mode</English>
+            <German>Auf Relaisbetrieb umschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_setUp">
+            <English>Set Up Portable Station</English>
+            <German>Tragbare Station aufbauen</German>
+        </Key>
         <Key ID="STR_ACRE_sys_station_slot">
             <English>Slot %1</English>
             <German>Einschub %1</German>
@@ -188,6 +244,14 @@
         <Key ID="STR_ACRE_sys_station_socketCount_tooltip">
             <English>Number of stations and radios that can be connected at the same time.\nAutomatic: depends on the tower.</English>
             <German>Anzahl der Stationen und Funkgeräte, die gleichzeitig verbunden sein können.\nAutomatisch: hängt vom Turm ab.</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_speakerOff">
+            <English>Turn Speaker Off</English>
+            <German>Lautsprecher ausschalten</German>
+        </Key>
+        <Key ID="STR_ACRE_sys_station_speakerOn">
+            <English>Turn Speaker On</English>
+            <German>Lautsprecher einschalten</German>
         </Key>
         <Key ID="STR_ACRE_sys_station_towerBig1">
             <English>Radio Tower, 40 m</English>

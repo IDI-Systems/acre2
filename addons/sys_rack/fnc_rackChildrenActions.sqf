@@ -84,7 +84,7 @@ if (_mountedRadio == "") then { // Empty
     _actions pushBack [_action, [], _target];
 
     // The radios of a relay station can be set, but nobody talks over them
-    if (getNumber (configOf _target >> QGVAR(relayOnly)) == 1) exitWith {};
+    if ([_target] call FUNC(isRelayOnly)) exitWith {};
 
     if (_mountedRadio in ACRE_ACCESSIBLE_RACK_RADIOS) then {
         // User radio configuration (only if currently accessible)

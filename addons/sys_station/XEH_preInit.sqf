@@ -16,12 +16,18 @@ if (isServer) then {
     [QGVAR(requestMount), LINKFUNC(requestMount)] call CBA_fnc_addEventHandler;
     [QGVAR(connect), LINKFUNC(connect)] call CBA_fnc_addEventHandler;
     [QGVAR(disconnect), LINKFUNC(disconnect)] call CBA_fnc_addEventHandler;
+    [QGVAR(setMode), LINKFUNC(setMode)] call CBA_fnc_addEventHandler;
+    [QGVAR(createPortable), LINKFUNC(createPortable)] call CBA_fnc_addEventHandler;
+    [QGVAR(packUp), LINKFUNC(packUpServer)] call CBA_fnc_addEventHandler;
     [QGVAR(applySettings), LINKFUNC(applySettings)] call CBA_fnc_addEventHandler;
 };
+
+[QGVAR(giveItem), LINKFUNC(giveItem)] call CBA_fnc_addEventHandler;
 
 if (hasInterface) then {
     [QGVAR(mountRadio), LINKFUNC(mountRadio)] call CBA_fnc_addEventHandler;
     [QGVAR(showRadios), LINKFUNC(showRadios)] call CBA_fnc_addEventHandler;
+    [QGVAR(stopUsing), LINKFUNC(stopUsing)] call CBA_fnc_addEventHandler;
 };
 
 ADDON = true;
