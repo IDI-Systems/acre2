@@ -97,7 +97,7 @@ class Maps:
                 z, h = it["splash"]
                 self.mud[k] = np.clip(1 - (p[:, 2] - z) / h, 0, 1)
         self.painted = self.mask(*PAINTED)
-        self.care = .15 if atlas == "radios" else 1
+        self.care = .15 if atlas in ("radios", "case") else 1
 
     def mask(self, *names):
         return np.isin(self.id, [MATS.index(n) for n in names]).astype("f")
@@ -112,7 +112,7 @@ class Maps:
         w = WEAR[wear]
         f = self.chip * .62 + self.mid * .25 + self.fine * .13 + self.rim * .10 + self.touch * .05 + (self.large - .5) * .22
         f = f - np.clip(blur(np.clip(self.print, 0, 1), 6) * 12, 0, 1) * 2      # the labels stay readable
-        # the radios have little painted metal: fewer chips, or they'd all sit on one small panel
+        # the radios and the case have little painted metal: fewer chips, or they'd all sit on one small panel
         t = self.level(f, w["chips"] * self.care)
         chip = ramp(f, t, t + .010) if w["chips"] else np.zeros_like(f)
         core = ramp(f, t + .012, t + .030) if w["chips"] else np.zeros_like(f)
@@ -309,6 +309,9 @@ def write(work, data, convert=True):
     atlas_textures(work, data, "cabinet", "utility_rack", "gray", "light", convert)
     atlas_textures(work, data, "radios", "radios", convert=convert)
     atlas_textures(work, data, "box", "box", convert=convert)
+    atlas_textures(work, data, "desk", "desk_station", "gray", "light", convert)
+    atlas_textures(work, data, "case", "portable_station", "olive", "light", convert)
     fire_rvmat(os.path.join(data, "fire_metal.rvmat"), "metal_plate")
+    fire_rvmat(os.path.join(data, "fire_plastic.rvmat"), "plastic_plate")
     rvmat(os.path.join(data, "lamp_on.rvmat"), emissive="18,28,5,1", specular=.3, power=80)
     rvmat(os.path.join(data, "lamp_off.rvmat"), specular=.6, power=80)

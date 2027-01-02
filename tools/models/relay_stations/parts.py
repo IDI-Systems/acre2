@@ -291,30 +291,37 @@ def connector_panel():
 # cable start in the ring at its end (acre_sys_station_fnc_createCable)
 PLUG_SLEEVE = .064
 PLUG_END = PLUG_SLEEVE + .055
+PLUG_SHORT_END = .060        # desk and case: one sleeve down to the thickness of the cable, which starts in its end
 
 
 def plug_items():
     """Origin: the middle of the socket, where it meets the floor of its box."""
-    for atlas in ("cabinet", "box"):
+    for atlas in ("cabinet", "box", "desk", "case"):
         k = item(f"plug_{atlas}", atlas, 1.5)
         k.cyl(.0105, .019, (0, 0, -.0155), "galv", "z", 14, None, "+-", lod=2)
         for j in range(5):
             k.cyl(.0110, .0016, (0, 0, -.0085 - j * .0034), "galv", "z", 14, None, "+-")
-        long = PLUG_SLEEVE - .024
-        k.cyl(.0072, long, (0, 0, -.024 - long / 2), "black", "z", 12, .0092, "-", lod=3)
-        k.cyl(.0084, .012, (0, 0, -PLUG_END), "black", "z", 12, None, "+-", lod=2)
+        if atlas in ("cabinet", "box"):
+            long = PLUG_SLEEVE - .024
+            k.cyl(.0072, long, (0, 0, -.024 - long / 2), "black", "z", 12, .0092, "-", lod=3)
+            k.cyl(.0084, .012, (0, 0, -PLUG_END), "black", "z", 12, None, "+-", lod=2)
+        else:
+            k.cyl(.0094, .010, (0, 0, -.029), "black", "z", 12, None, "+-", lod=2)
+            long = PLUG_SHORT_END - .033
+            k.cyl(.0066, long, (0, 0, -.033 - long / 2), "black", "z", 12, .0088, "-", lod=3)
     w = item("plug_wire", "wire")
     w.cyl(.0063, PLUG_END - PLUG_SLEEVE + .004, (0, 0, -(PLUG_END + PLUG_SLEEVE - .004) / 2), "cable", "z", 10, None, "-", lod=3)
 
 
 def plug(m, atlas, name, at):
     """Puts a plug on a socket: selection <name>, hidden by the source of the same name."""
-    m["parts"] += [("plug_" + atlas, at, [name]), ("plug_wire", at, [name])]
+    short = atlas in ("desk", "case")
+    m["parts"] += [("plug_" + atlas, at, [name])] + ([] if short else [("plug_wire", at, [name])])
     m.setdefault("hide", {})[name] = name
     pt = m["points"]
     pt["bone_" + name] = at @ Vector((0, 0, 0))
     m.setdefault("psel", {})["bone_" + name] = [name]
-    pt[name + "_end"] = at @ Vector((0, 0, -PLUG_END))
+    pt[name + "_end"] = at @ Vector((0, 0, .002 - PLUG_SHORT_END if short else -PLUG_END))
 
 
 def cabinet_items(name, size):

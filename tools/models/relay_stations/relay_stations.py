@@ -10,7 +10,7 @@ Makes everything in addons/sys_station/data: the models, model.cfg, textures and
 
 --no-paa leaves out the conversion to PAA, --out <folder> writes to another folder.
 
-parts.py: the shapes and models. geo.py: mesh building. build.py: unwrap, bake and p3d (runs in Blender). textures.py: the
+parts.py and stations.py: the shapes and models. lid_cable.py: the cable in the portable station. geo.py: mesh building. build.py: unwrap, bake and p3d (runs in Blender). textures.py: the
 paint. mlod.py: reads and writes p3d files.
 Needs Windows, Blender 5.3 (or its path in BLENDER), Arma 3 Tools (or their folder in ARMA3TOOLS) and Python with numpy and
 Pillow. Working files go to .hemttout/relay_stations.

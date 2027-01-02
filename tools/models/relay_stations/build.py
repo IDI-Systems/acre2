@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mlod  # noqa: E402
 import parts  # noqa: E402
+import stations  # noqa: E402
 from geo import MATS, to_arma  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -33,6 +34,8 @@ ATLAS = {
     "cabinet": (2048, "utility_rack_gray_light_co.paa", "utility_rack_light.rvmat"),
     "radios": (1024, "radios_co.paa", "radios.rvmat"),
     "box": (1024, "box_co.paa", "box.rvmat"),
+    "desk": (2048, "desk_station_gray_light_co.paa", "desk_station_light.rvmat"),
+    "case": (2048, "portable_station_olive_light_co.paa", "portable_station_light.rvmat"),
 }
 # not painted: one colour. The wire looks like ACRE2's rope (sys_core/data/wire.p3d)
 PLAIN = {
@@ -657,9 +660,12 @@ def model_cfg(models):
         # The plugs come next: they are in the memory LOD and in all visual ones
         # With a parent, the game counts its children right after it, so the loose bones have to come first
         parent, loose = m.get("parent", ("", ()))
+        shown = m.get("shown", {})
         shadow, geo = ({s for _, _, s, *_ in m[k] if s} for k in ("shadow", "geo"))
         bones = sorted({s for _, _, sels in m["parts"] for s in sels if s != "lamp"},
-                       key=lambda b: (b not in m.get("first", ()), b not in geo, bool(parent) and not b.startswith(loose), b != parent, not b.startswith("plug_"), b not in shadow, b))
+                       key=lambda b: (b not in m.get("first", ()), b not in geo, bool(parent) and not b.startswith(loose), b != parent, not b.startswith("plug_"), b not in shadow,
+                                      # last the shapes of the lid's cable, first those that the second LOD has too
+                                      b in shown, None not in shown.get(b, (None,)), b))
         m["bones"] = bones
         out += [f"    class acre_sys_station_{m['name']}_skeleton: Default {{", "        skeletonBones[] = {" +
                 ", ".join(f'"{b}", "{parent if b != parent and not b.startswith(loose or ("-",)) else ""}"' for b in bones) + "};", "    };"]
@@ -676,6 +682,17 @@ def model_cfg(models):
                         f'                end = "{b}_axis_end";', "                memory = 1;",
                         "                minValue = 0;", "                maxValue = 1;",
                         "                offset0 = 0;", "                offset1 = 1;", "            };"]
+                continue
+            if b in m.get("shown", {}):     # (source, from, to): only in its place between these, else at <name>_axis_end
+                source, start, end = m["shown"][b]
+                name, e = b.rsplit("_", 1)[0], .002
+                for part, at, o0, o1 in (("in", start, 1, 0), ("out", end, 0, 1)):
+                    if at is not None:
+                        out += [f"            class {b}_{part} {{", '                type = "translation";', f'                source = "{source}";',
+                                f'                selection = "{b}";', f'                begin = "{name}_axis";',
+                                f'                end = "{name}_axis_end";', "                memory = 1;",
+                                f"                minValue = {at - e:.4f};", f"                maxValue = {at:.4f};",
+                                f"                offset0 = {o0};", f"                offset1 = {o1};", "            };"]
                 continue
             t = m.get("turn", {}).get(b)        # degrees, or (source, degrees): the axis goes by the source's name
             hider = m.get("hide", {}).get(b)    # the source that hides a turning part
@@ -706,7 +723,7 @@ def main():
     sc.cycles.device = "CPU"
     sc.render.threads_mode, sc.render.threads = "FIXED", 10
     sc.world = bpy.data.worlds.new("world")
-    models = parts.build_all()
+    models = parts.build_all() + stations.build_all()
     share_texture()
     for a in ATLAS:
         its = [i for i in parts.items.values() if i.atlas == a and i.f]

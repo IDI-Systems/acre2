@@ -66,6 +66,13 @@ class Item:
         self.prints.append((s, self.xf @ Matrix.Translation(loc) @ _rot(rot), size, align))
 
     # ---- shapes
+    def ticks(self, loc, r, n=11, span=270, size=.007):
+        """Scale marks around a knob on a face that looks to -y."""
+        for k in range(n):
+            a = -span / 2 + span * k / (n - 1)
+            q = math.radians(a)
+            self.text("I", (loc[0] + r * math.sin(q), loc[1], loc[2] + r * math.cos(q)), size * (1.25 if k % 5 == 0 else .8), (90, a, 0))
+
     def box(self, size, loc, mat, bev=0.0, rot=(0, 0, 0), skip=(), lod=1):
         """A box with chamfered edges. skip: faces to leave out ('+x', '-z', ...), their chamfers stay."""
         hx, hy, hz = (s / 2 for s in size)
@@ -222,6 +229,12 @@ class Item:
             f.append([(len(loops) - 1) * n + k for k in range(n)])
             s.append(False)
         self.add(v, f, mat, s, lod)
+
+    def prism(self, pts, z0, z1, mat, lod=1):
+        """A convex outline (x, y), extruded from z0 to z1."""
+        if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) < 0:
+            pts = pts[::-1]
+        self.loft([[(x, y, z) for x, y in pts] for z in (z0, z1)], mat, True, True, False, lod)
 
 
 class _At:
